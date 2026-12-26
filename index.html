@@ -531,10 +531,10 @@ button:active,.btn:active{transform:translateY(0) scale(.98)}
   background:rgba(7,14,22,.82);border:1px solid var(--line);
 }
 .tab-slider{
-  position:absolute;top:.35rem;bottom:.35rem;left:0;width:0;border-radius:.65rem;
+  position:absolute;top:0;left:0;width:0;height:0;border-radius:.65rem;
   background:linear-gradient(135deg,#0f766e,var(--acc));
   box-shadow:0 4px 18px rgba(13,148,136,.42);
-  transition:transform .38s var(--ease-spring), width .38s var(--ease-spring);
+  transition:transform .38s var(--ease-spring), width .38s var(--ease-spring), height .38s var(--ease-spring);
   pointer-events:none;z-index:0;
 }
 .skill-tabs button{
@@ -2197,7 +2197,8 @@ then suggest one improvement.</code></pre>
   function moveSlider(btn) {
     if (!slider || !btn) return;
     slider.style.width = btn.offsetWidth + 'px';
-    slider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+    slider.style.height = btn.offsetHeight + 'px';
+    slider.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
   }
 
   function typeCode(text) {
@@ -2720,7 +2721,8 @@ then suggest one improvement.</code></pre>
   function moveQuizSlider(btn) {
     if (!quizSlider || !btn) return;
     quizSlider.style.width = btn.offsetWidth + 'px';
-    quizSlider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+    quizSlider.style.height = btn.offsetHeight + 'px';
+    quizSlider.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
   }
   function getTrackPool(track = activeTrack) {
     return track === 'all' ? allTemplates : allTemplates.filter(t => t.lang === track);
