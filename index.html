@@ -117,7 +117,7 @@ body.is-loading{overflow:hidden}
 }
 .cursor-glow.active{opacity:1}
 
-/* Preloader curtain — cinematic SANJAYKUMAR intro (5.7s) */
+/* Preloader curtain — sweet-spot SANJAYKUMAR intro (~2.1s) */
 .preloader{
   position:fixed;inset:0;z-index:100;overflow:hidden;
   display:grid;place-items:center;
@@ -125,7 +125,7 @@ body.is-loading{overflow:hidden}
     radial-gradient(circle at 50% 48%, rgba(13,148,136,.20), transparent 46%),
     radial-gradient(circle at 20% 80%, rgba(14,116,144,.14), transparent 45%),
     #03070c;
-  transition:opacity .75s var(--ease-out), transform .95s cubic-bezier(.7,0,.2,1), visibility .95s;
+  transition:opacity .55s var(--ease-out), transform .7s var(--ease-out), visibility .7s;
 }
 .preloader.done{
   opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none;
@@ -152,7 +152,7 @@ body.is-loading{overflow:hidden}
   font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.72rem;
   letter-spacing:.28em;text-transform:uppercase;color:var(--acc-bright);
   opacity:0;transform:translateY(-8px);
-  animation:fadeSlideIn .8s var(--ease-out) .2s forwards;
+  animation:fadeSlideIn .45s var(--ease-out) .08s forwards;
 }
 .loader-mark{
   font-family:'Audiowide',system-ui,sans-serif;
@@ -166,7 +166,7 @@ body.is-loading{overflow:hidden}
   display:inline-block;opacity:0;
   transform:translate3d(0,28px,0) rotateX(-72deg) scale(.88);
   animation:
-    letterFlip .65s var(--ease-spring) forwards,
+    letterFlip .5s var(--ease-spring) forwards,
     letterWave 2.2s ease-in-out infinite;
 }
 @keyframes letterFlip{
@@ -180,13 +180,13 @@ body.is-loading{overflow:hidden}
   width:0;height:1px;border-radius:99px;
   background:linear-gradient(90deg, transparent, var(--acc-glow), transparent);
   box-shadow:0 0 14px rgba(45,212,191,.6);
-  animation:ruleGrow 1.2s var(--ease-out) 1.05s forwards;
+  animation:ruleGrow .75s var(--ease-out) .55s forwards;
 }
 @keyframes ruleGrow{to{width:min(24rem, 78vw)}}
 .loader-sub{
   font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);
   opacity:0;transform:translateY(10px);
-  animation:fadeSlideIn .8s var(--ease-out) 1.35s forwards;
+  animation:fadeSlideIn .6s var(--ease-out) .72s forwards;
 }
 @keyframes fadeSlideIn{to{opacity:1;transform:none}}
 .loader-progress-wrap{
@@ -344,7 +344,7 @@ aside>p{
 .side-links a.now::before{width:14px}
 
 .mail-link{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:.45rem;
   padding:.62rem .85rem;border-radius:.72rem;overflow:hidden;
   color:#e2f8f5;text-decoration:none;font-size:.83rem;font-weight:600;word-break:break-word;
   background:rgba(13,148,136,.14);border:1px solid rgba(45,212,191,.3);
@@ -1055,6 +1055,20 @@ footer{
 @media(max-width:34rem){
   .cmd-trigger kbd{display:none}
 }
+
+/* Subtle Web Audio sound toggle */
+.sfx-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.15rem;height:2.15rem;padding:0!important;border-radius:999px!important;
+  background:rgba(10,22,32,.78)!important;border:1px solid var(--line)!important;
+  color:var(--acc-bright)!important;box-shadow:none!important;margin-left:.15rem;
+  transition:border-color .25s ease, color .25s ease, background .25s ease, transform .25s var(--ease-out)!important;
+}
+.sfx-btn svg{width:1rem;height:1rem;pointer-events:none}
+.sfx-btn:hover{border-color:var(--acc-glow)!important;color:#fff!important;background:rgba(13,148,136,.18)!important;transform:translateY(-1px)!important}
+.sfx-btn.muted{color:var(--mut)!important;border-color:rgba(148,163,184,.18)!important}
+
+.mode-tag{font-size:.76rem;font-weight:600;padding:.24rem .68rem;border-radius:999px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.3);color:var(--acc-bright)}
 </style>
 </head>
 <body class="is-loading">
@@ -1069,7 +1083,7 @@ footer{
   <div class="loader-inner">
     <div class="loader-eyebrow">Portfolio · Initializing</div>
     <div class="loader-mark" aria-label="Sanjay Kumar">
-      <span style="animation-delay:0.25s, 1.40s">S</span><span style="animation-delay:0.36s, 1.52s">A</span><span style="animation-delay:0.47s, 1.64s">N</span><span style="animation-delay:0.58s, 1.76s">J</span><span style="animation-delay:0.69s, 1.88s">A</span><span style="animation-delay:0.80s, 2.00s">Y</span><span style="animation-delay:0.91s, 2.12s">K</span><span style="animation-delay:1.02s, 2.24s">U</span><span style="animation-delay:1.13s, 2.36s">M</span><span style="animation-delay:1.24s, 2.48s">A</span><span style="animation-delay:1.35s, 2.60s">R</span>
+      <span style="animation-delay:0.060s, 0.95s">S</span><span style="animation-delay:0.135s, 1.01s">A</span><span style="animation-delay:0.210s, 1.07s">N</span><span style="animation-delay:0.285s, 1.13s">J</span><span style="animation-delay:0.360s, 1.19s">A</span><span style="animation-delay:0.435s, 1.25s">Y</span><span style="animation-delay:0.510s, 1.31s">K</span><span style="animation-delay:0.585s, 1.37s">U</span><span style="animation-delay:0.660s, 1.43s">M</span><span style="animation-delay:0.735s, 1.49s">A</span><span style="animation-delay:0.810s, 1.55s">R</span>
     </div>
     <div class="loader-rule"></div>
     <div class="loader-sub">AI · Python · SQL · HTML</div>
@@ -1105,6 +1119,9 @@ footer{
       <a href="#projects">Projects</a>
       <a href="#demo">Challenge</a>
       <button type="button" class="cmd-trigger" id="cmdOpen" aria-label="Open quick search menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Quick Jump</span><kbd id="cmdKey">⌘K</kbd></button>
+      <button type="button" class="sfx-btn" id="sfxToggle" aria-label="Mute sounds" title="Sound effects on">
+        <svg id="sfxIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
       <a class="cta-pill magnet" href="#contact">Contact</a>
     </nav>
   </div>
@@ -1117,7 +1134,7 @@ footer{
   <a href="#process" aria-label="Process"><span>Process</span></a>
   <a href="#examples" aria-label="Examples"><span>Examples</span></a>
   <a href="#habits" aria-label="AI Habits"><span>Standards</span></a>
-  <a href="#demo" aria-label="Python Challenge"><span>Challenge</span></a>
+  <a href="#demo" aria-label="Coding Challenge"><span>Challenge</span></a>
   <a href="#projects" aria-label="Projects"><span>Projects</span></a>
   <a href="#faq" aria-label="FAQ"><span>FAQ</span></a>
   <a href="#words" aria-label="Glossary"><span>Glossary</span></a>
@@ -1220,7 +1237,6 @@ footer{
             <h3 id="st">AI tools</h3>
             <div style="display:flex;align-items:center;gap:.65rem">
               <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <button type="button" class="copy-btn" data-copy-target="sc">Copy</button>
             </div>
           </div>
           <p id="sd"></p>
@@ -1250,25 +1266,25 @@ footer{
       </div>
       <div class="grid-2">
         <div class="box tilt reveal reveal-scale" style="--delay:.04s">
-          <div class="code-head"><h3>Python: total a list</h3><button type="button" class="copy-btn" data-copy-target="ex-py">Copy</button></div>
+          <div class="code-head"><h3>Python: total a list</h3></div>
           <pre><code id="ex-py">marks = [72, 88, 95]
 print(sum(marks) / len(marks))</code></pre>
         </div>
         <div class="box tilt reveal reveal-scale" style="--delay:.10s">
-          <div class="code-head"><h3>SQL: count by group</h3><button type="button" class="copy-btn" data-copy-target="ex-sql">Copy</button></div>
+          <div class="code-head"><h3>SQL: count by group</h3></div>
           <pre><code id="ex-sql">SELECT city, COUNT(*)
 FROM students
 GROUP BY city;</code></pre>
         </div>
         <div class="box tilt reveal reveal-scale" style="--delay:.16s">
-          <div class="code-head"><h3>HTML: a list</h3><button type="button" class="copy-btn" data-copy-target="ex-html">Copy</button></div>
+          <div class="code-head"><h3>HTML: a list</h3></div>
           <pre><code id="ex-html">&lt;ul&gt;
   &lt;li&gt;Python&lt;/li&gt;
   &lt;li&gt;SQL&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
         </div>
         <div class="box tilt reveal reveal-scale" style="--delay:.22s">
-          <div class="code-head"><h3>AI prompt</h3><button type="button" class="copy-btn" data-copy-target="ex-ai">Copy</button></div>
+          <div class="code-head"><h3>AI prompt</h3></div>
           <pre><code id="ex-ai">Explain this query line by line,
 then suggest one improvement.</code></pre>
         </div>
@@ -1291,25 +1307,33 @@ then suggest one improvement.</code></pre>
       <div class="reveal">
         <span class="badge"><span class="idx">06</span> Challenge</span>
         <h2>Python Challenge</h2>
-        <p>Beat the clock in your head. Pick the right answer and watch the page react.</p>
+        <p>15 varied questions every round — Python, SQL, HTML &amp; AI with fresh random values.</p>
       </div>
       <div class="beam-card game-wrap reveal reveal-scale" style="--delay:.1s" id="gamebox">
         <div class="beam-card-inner">
           <div id="gstart" class="game-start">
-            <h3>Ready to code?</h3>
-            <p>15 randomized Python questions per round from 30 templates — fresh numbers every time you play.</p>
-            <button type="button" class="play-btn magnet" id="pstart">Start Challenge</button>
+            <h3>Choose your challenge track</h3>
+            <div class="skill-tabs quiz-tabs" id="quizTabs" role="tablist" aria-label="Challenge track">
+              <div class="tab-slider" id="quizTabSlider" aria-hidden="true"></div>
+              <button type="button" data-track="py" aria-pressed="true">Python</button>
+              <button type="button" data-track="sql" aria-pressed="false">SQL</button>
+              <button type="button" data-track="html" aria-pressed="false">HTML</button>
+              <button type="button" data-track="all" aria-pressed="false">All Mixed</button>
+            </div>
+            <p id="quizBankInfo">15 quick Python questions with fresh values every round.</p>
+            <button type="button" class="play-btn magnet" id="pstart">Start Python Challenge</button>
           </div>
           <div id="gplay" hidden>
             <div class="game-hud">
               <span class="hud-pill" id="scorePill">Score <b id="pscore">0</b></span>
               <span class="hud-pill" id="streakPill">Streak <b id="pstreak">0</b></span>
-              <span class="hud-pill">Q <b id="pnum">1</b>/15</span>
+              <span class="hud-pill">Q <b id="pnum">1</b>/<span id="ptotal">15</span></span>
+              <span class="mode-tag" id="modeBadge">Python</span>
             </div>
             <div class="quiz-progress" aria-hidden="true"><i id="qprog"></i></div>
             <div id="qstage">
               <h3 id="pq"></h3>
-              <pre><code id="pc"></code></pre>
+              <pre id="pcWrap"><code id="pc"></code></pre>
               <div id="opts"></div>
               <p id="pfb" role="status"></p>
             </div>
@@ -1321,10 +1345,14 @@ then suggest one improvement.</code></pre>
                 <div class="summary-stat"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
                 <div class="summary-stat"><strong id="sumStreak">0</strong><span>Best Streak</span></div>
               </div>
-              <button type="button" class="play-btn magnet" id="prestart">Play again</button>
+              <div class="row" style="justify-content:center">
+                <button type="button" class="play-btn magnet" id="prestart">Play again</button>
+                <button type="button" class="btn-ghost magnet" id="pSwitchEnd">Switch Track</button>
+              </div>
             </div>
             <div class="game-actions">
               <button type="button" class="btn-primary magnet" id="pnext" hidden>Next question →</button>
+              <button type="button" class="btn-ghost magnet" id="pSwitchPlay" style="margin-left:auto">← Tracks</button>
             </div>
           </div>
         </div>
@@ -1432,11 +1460,15 @@ then suggest one improvement.</code></pre>
           </div>
           <div class="draft-status" id="draftStatus" aria-live="polite">Fill in your name or message to prepare your Gmail draft.</div>
         </div>
-        <div class="box tilt">
+        <div class="box">
           <h3>Direct email</h3>
-          <p>Prefer your own mail app? Reach me straight away at:</p>
-          <p style="margin-top:.85rem"><a class="mail-link" href="mailto:sanjaykumar17june@gmail.com">sanjaykumar17june@gmail.com</a></p>
-          <p style="font-size:.86rem;margin-top:.95rem">Typically best for small scripts, SQL queries, cleanup tasks, and simple landing pages.</p>
+          <p>Reach me in your mail app, in Gmail, or copy the address with one click:</p>
+          <p style="margin-top:.85rem"><a class="mail-link" id="directMailLink" href="mailto:sanjaykumar17june@gmail.com">sanjaykumar17june@gmail.com</a></p>
+          <div class="row" style="margin:.75rem 0 0">
+            <button type="button" class="btn-ghost" id="copyEmailDirect" style="flex:1;min-width:8rem">Copy email</button>
+            <a class="btn btn-primary" id="directGmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@gmail.com" style="flex:1;min-width:9rem">Open Gmail →</a>
+          </div>
+          <p style="font-size:.84rem;margin-top:.85rem">If your device has no default mail app, clicking the address above also copies it so you can paste anywhere.</p>
         </div>
       </div>
     </section>
@@ -1489,11 +1521,176 @@ then suggest one improvement.</code></pre>
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  /* 1b. Studio-clear Web Audio SFX engine (auto-unlock + compressor + clear volume) */
+  const SFX_KEY = 'sk_sfx_muted_v1';
+  let sfxMuted = false;
+  try { sfxMuted = localStorage.getItem(SFX_KEY) === '1'; } catch {}
+  let audioCtx = null, masterNode = null;
+  function initAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      audioCtx = new AC();
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -6;
+      comp.knee.value = 12;
+      comp.ratio.value = 3;
+      const master = audioCtx.createGain();
+      master.gain.value = 1.65;
+      comp.connect(master);
+      master.connect(audioCtx.destination);
+      masterNode = comp;
+    }
+    return audioCtx;
+  }
+  function unlockAudio() {
+    if (sfxMuted) return;
+    const ctx = initAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    try {
+      const b = ctx.createBuffer(1, 1, ctx.sampleRate);
+      const src = ctx.createBufferSource();
+      src.buffer = b; src.connect(ctx.destination); src.start(0);
+    } catch {}
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    addEventListener(ev, unlockAudio, { passive: true })
+  );
+  function playNote(ctx, freq, dur, type, vol, delay, freqEnd) {
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.009);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(masterNode || ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.04);
+  }
+  function tone(freq, dur, type = 'triangle', vol = 0.22, delay = 0, freqEnd = null) {
+    if (sfxMuted) return;
+    const ctx = initAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => playNote(ctx, freq, dur, type, vol, delay, freqEnd)).catch(() => {});
+    } else {
+      playNote(ctx, freq, dur, type, vol, delay, freqEnd);
+    }
+  }
+  const jitter = (f, pct = 0.025) => f * (1 + (Math.random() * 2 - 1) * pct);
+  const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+  let lastHoverAt = 0;
+  const sfx = {
+    // Tactile precision click: warm body + crisp micro-transient (organic pitch variation)
+    click: () => {
+      const f = jitter(420, 0.03);
+      tone(f, 0.075, 'triangle', 0.45, 0, f * 0.58);
+      tone(jitter(980, 0.03), 0.04, 'sine', 0.24, 0, 640);
+    },
+    // Subtle hover tick (throttled, audible)
+    hover: () => {
+      const now = performance.now();
+      if (now - lastHoverAt < 85) return;
+      lastHoverAt = now;
+      tone(jitter(1180, 0.03), 0.035, 'triangle', 0.14, 0, 1480);
+    },
+    // Airy upward fifth for navigation / scroll jumps
+    nav: () => {
+      tone(493.88, 0.10, 'triangle', 0.36, 0, 739.99);
+      tone(739.99, 0.13, 'sine', 0.26, 0.04);
+    },
+    // Musical glass/marimba tap for switching tabs or tracks
+    tab: () => {
+      const base = jitter(587.33, 0.015);
+      tone(base, 0.11, 'triangle', 0.42, 0);
+      tone(base * 1.5, 0.15, 'sine', 0.30, 0.035);
+    },
+    // Satisfying two-note "captured" chime for copy / draft ready
+    copy: () => {
+      tone(698.46, 0.13, 'triangle', 0.45, 0);
+      tone(1046.5, 0.24, 'sine', 0.42, 0.065);
+    },
+    // Rising octave swell for opening modals & command palette
+    open: () => {
+      tone(392.0, 0.14, 'triangle', 0.38, 0, 783.99);
+      tone(783.99, 0.18, 'sine', 0.28, 0.05);
+    },
+    // Gentle downward settle for closing
+    close: () => {
+      tone(587.33, 0.14, 'triangle', 0.36, 0, 293.66);
+    },
+    // FAQ accordion expand/collapse
+    accordion: (opening) => {
+      if (opening) {
+        tone(440.0, 0.11, 'triangle', 0.36, 0, 659.25);
+      } else {
+        tone(523.25, 0.11, 'triangle', 0.32, 0, 349.23);
+      }
+    },
+    // Energetic challenge launch arpeggio
+    start: () => {
+      tone(523.25, 0.13, 'triangle', 0.42, 0);
+      tone(659.25, 0.13, 'triangle', 0.42, 0.06);
+      tone(783.99, 0.15, 'triangle', 0.44, 0.12);
+      tone(1046.5, 0.30, 'sine', 0.48, 0.18);
+    },
+    // Crisp forward blip for next question
+    next: () => {
+      tone(587.33, 0.09, 'triangle', 0.38, 0, 880.0);
+    },
+    // Pentatonic dopamine escalation on streaks
+    correct: (streakCount = 1) => {
+      const idx = Math.min(Math.max(0, (typeof streakCount === 'number' ? streakCount : (streakCount ? 3 : 1)) - 1), pentatonic.length - 1);
+      const root = pentatonic[idx];
+      tone(root, 0.18, 'triangle', 0.48, 0);
+      tone(root * 1.5, 0.28, 'sine', 0.44, 0.075);
+      if (idx >= 2) tone(root * 2, 0.34, 'sine', 0.32, 0.14);
+    },
+    // Warm, empathetic low interval (never harsh)
+    wrong: () => {
+      tone(293.66, 0.16, 'triangle', 0.38, 0, 220.0);
+      tone(220.0, 0.24, 'triangle', 0.34, 0.09, 164.81);
+    },
+    // Celebratory major-9th completion chord
+    fanfare: () => {
+      tone(523.25, 0.22, 'triangle', 0.44, 0);
+      tone(659.25, 0.22, 'triangle', 0.44, 0.09);
+      tone(783.99, 0.24, 'triangle', 0.46, 0.18);
+      tone(1046.5, 0.50, 'sine', 0.50, 0.28);
+      tone(1174.66, 0.48, 'sine', 0.30, 0.34);
+    }
+  };
+  const sfxBtn = $('sfxToggle'), sfxIcon = $('sfxIcon');
+  function syncSfxUI() {
+    if (!sfxBtn || !sfxIcon) return;
+    sfxBtn.classList.toggle('muted', sfxMuted);
+    sfxBtn.setAttribute('aria-label', sfxMuted ? 'Unmute sounds' : 'Mute sounds');
+    sfxBtn.title = sfxMuted ? 'Sound effects off' : 'Sound effects on';
+    sfxIcon.innerHTML = sfxMuted
+      ? '<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+      : '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+  }
+  syncSfxUI();
+  sfxBtn?.addEventListener('click', () => {
+    sfxMuted = !sfxMuted;
+    try { localStorage.setItem(SFX_KEY, sfxMuted ? '1' : '0'); } catch {}
+    syncSfxUI();
+    if (!sfxMuted) sfx.copy();
+    toast(sfxMuted ? 'Sound effects muted' : 'Sound effects enabled');
+  });
+
   /* 2. Cinematic SANJAYKUMAR preloader curtain (5.7s total) */
   const preloader = $('preloader');
   const loaderFill = $('loaderFill');
   const loaderPct = $('loaderPct');
-  const INTRO_MS = 5700;
+  const INTRO_MS = 2100;
   let introDone = false;
   function revealSite() {
     if (introDone) return;
@@ -1519,7 +1716,7 @@ then suggest one improvement.</code></pre>
       if (loaderFill) loaderFill.style.width = (eased * 100).toFixed(1) + '%';
       if (loaderPct) loaderPct.textContent = pct + '%';
       if (p < 1) requestAnimationFrame(tickLoader);
-      else setTimeout(revealSite, 180);
+      else setTimeout(revealSite, 140);
     };
     requestAnimationFrame(tickLoader);
     $('loaderSkip')?.addEventListener('click', revealSite);
@@ -1875,10 +2072,41 @@ then suggest one improvement.</code></pre>
     });
   }
 
-  /* 9. Click ripple on buttons */
+  /* 9. Click ripple on buttons & universal psychoacoustic click/hover SFX */
+  document.addEventListener('pointerenter', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const el = e.target.closest('button, .btn, .topnav a, .side-links a, .section-dots a, summary, .project-card');
+    if (el && !el.disabled) sfx.hover();
+  }, true);
+
   document.addEventListener('click', e => {
-    const btn = e.target.closest('button, .btn');
-    if (!btn || btn.disabled) return;
+    const navLink = e.target.closest('.topnav a, .side-links a, .section-dots a, .brand, #top, .mail-link');
+    const btn = e.target.closest('button, .btn, summary');
+    const card = e.target.closest('.project-card');
+
+    if (navLink && !btn) {
+      sfx.nav();
+    } else if (btn && !btn.disabled) {
+      if (btn.id === 'sfxToggle' || btn.classList.contains('opt-btn') || btn.dataset.copyTarget || btn.id === 'copyEmail' || btn.id === 'copyDraft' || btn.id === 'cmdOpen' || btn.id === 'pstart' || btn.id === 'prestart' || btn.id === 'pnext') {
+        // Dedicated handler plays its own tailored sound
+      } else if (btn.tagName === 'SUMMARY') {
+        const det = btn.closest('details');
+        sfx.accordion(det ? !det.open : true);
+      } else if (btn.dataset.s || btn.dataset.track) {
+        sfx.tab();
+      } else {
+        sfx.click();
+      }
+    } else if (card) {
+      // Project card open sound handled by openProject()
+    } else if (e.target.closest('input, textarea')) {
+      sfx.click();
+    } else {
+      // Gentle tactile micro-click for any other click on the page
+      sfx.click();
+    }
+
+    if (!btn || btn.disabled || btn.tagName === 'SUMMARY') return;
     const r = btn.getBoundingClientRect();
     const s = Math.max(r.width, r.height);
     const rip = document.createElement('span');
@@ -1894,10 +2122,10 @@ then suggest one improvement.</code></pre>
       const target = $(btn.dataset.copyTarget);
       if (!target) return;
       try {
-        await navigator.clipboard.writeText(target.textContent);
+        const ok = await copyText(target.textContent); if (!ok) throw new Error('copy fail');
         btn.textContent = 'Copied ✓';
         btn.classList.add('copied');
-        toast('Snippet copied to clipboard');
+        sfx.copy(); toast('Snippet copied to clipboard');
         setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
       } catch {
         toast('Select the code to copy');
@@ -1905,13 +2133,43 @@ then suggest one improvement.</code></pre>
     });
   });
 
-  $('copyEmail')?.addEventListener('click', async () => {
+  async function copyText(str) {
     try {
-      await navigator.clipboard.writeText('sanjaykumar17june@gmail.com');
-      toast('Email copied: sanjaykumar17june@gmail.com');
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(str);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
     } catch {
-      toast('sanjaykumar17june@gmail.com');
+      return false;
     }
+  }
+  const EMAIL = 'sanjaykumar17june@gmail.com';
+  async function handleCopyEmail() {
+    const ok = await copyText(EMAIL);
+    if (ok) { sfx.copy(); toast('Email copied: ' + EMAIL); }
+    else toast(EMAIL);
+  }
+  $('copyEmail')?.addEventListener('click', handleCopyEmail);
+  $('copyEmailDirect')?.addEventListener('click', handleCopyEmail);
+  // Give clear visual feedback whenever any mailto: link is clicked (even if PC has no mail app)
+  document.querySelectorAll('a.mail-link').forEach(a => {
+    a.addEventListener('click', () => {
+      copyText(EMAIL).then(() => {
+        sfx.copy();
+        toast('Opening mail app · email also copied');
+      });
+    });
   });
 
   /* 11. Subtle ambient floating glyphs */
@@ -2163,24 +2421,375 @@ then suggest one improvement.</code></pre>
     }}
   ];
 
-  // Track recently seen template IDs so rounds feel fresh and avoid frequent repeats
-  const SEEN_KEY = 'sk_pyq_seen_v1';
-  let seenIds = [];
-  try { seenIds = JSON.parse(sessionStorage.getItem(SEEN_KEY) || '[]'); } catch { seenIds = []; }
-  function buildQuizDeck(size = 15) {
-    let fresh = shuffle(pyTemplates.filter(t => !seenIds.includes(t.id)));
-    if (fresh.length < size) {
-      // Top up from the oldest-seen templates (with brand-new random numbers!)
-      const older = shuffle(pyTemplates.filter(t => seenIds.includes(t.id)));
-      fresh = fresh.concat(older);
-      seenIds = [];
-    }
-    const chosen = fresh.slice(0, size);
-    seenIds = seenIds.concat(chosen.map(t => t.id));
-    if (seenIds.length >= pyTemplates.length - 5) seenIds = chosen.map(t => t.id);
-    try { sessionStorage.setItem(SEEN_KEY, JSON.stringify(seenIds)); } catch {}
-    return chosen.map(t => t.gen());
+  // Mark Python templates with lang: 'py'
+  pyTemplates.forEach(t => { t.lang = 'py'; });
+
+  // 16 dynamic SQL question templates (randomized cities, marks, names & clauses)
+  const sqlTemplates = [
+    { id: 'sql_where', lang: 'sql', gen: () => {
+      const n = pick([60, 70, 75, 80, 85]);
+      return { q: 'What does this SQL query do?', c: `SELECT name FROM students\nWHERE marks > ${n};`, lang: 'sql', ...makeOpts(`Returns names with marks above ${n}`, [`Updates marks above ${n}`, `Counts all students`, `Deletes marks below ${n}`]), why: `WHERE filters rows so only students with marks > ${n} are returned.` };
+    }},
+    { id: 'sql_count_group', lang: 'sql', gen: () => {
+      const col = pick(['city', 'subject', 'grade', 'dept']);
+      return { q: 'What does this query return?', c: `SELECT ${col}, COUNT(*)\nFROM students\nGROUP BY ${col};`, lang: 'sql', ...makeOpts(`Student count per ${col}`, [`Only unique ${col} names`, `Total marks in table`, `One grand total row`]), why: `GROUP BY groups rows by ${col} and COUNT(*) counts rows in each group.` };
+    }},
+    { id: 'sql_order_desc', lang: 'sql', gen: () => {
+      const k = rand(3, 5);
+      return { q: 'Which rows come back?', c: `SELECT name, marks FROM students\nORDER BY marks DESC\nLIMIT ${k};`, lang: 'sql', ...makeOpts(`Top ${k} highest marks`, [`Bottom ${k} lowest marks`, `First ${k} rows alphabetically`, `All rows sorted ascending`]), why: `ORDER BY marks DESC sorts highest to lowest, and LIMIT ${k} keeps the top ${k}.` };
+    }},
+    { id: 'sql_order_asc', lang: 'sql', gen: () => {
+      const k = rand(2, 4);
+      return { q: 'What does this query return?', c: `SELECT name, marks FROM students\nORDER BY marks ASC\nLIMIT ${k};`, lang: 'sql', ...makeOpts(`${k} lowest marks`, [`${k} highest marks`, `Average of ${k} rows`, `Random ${k} rows`]), why: `ASC sorts smallest to largest, so LIMIT ${k} returns the lowest ${k}.` };
+    }},
+    { id: 'sql_distinct', lang: 'sql', gen: () => {
+      const col = pick(['city', 'subject', 'country']);
+      return { q: 'What does DISTINCT do here?', c: `SELECT DISTINCT ${col}\nFROM students;`, lang: 'sql', ...makeOpts(`Removes duplicate ${col} values`, [`Sorts ${col} alphabetically`, `Deletes rows from table`, `Counts NULL values`]), why: `DISTINCT returns each unique ${col} only once.` };
+    }},
+    { id: 'sql_between', lang: 'sql', gen: () => {
+      const lo = pick([50, 60, 65, 70]), hi = lo + pick([15, 20, 25]);
+      return { q: 'Which marks match this condition?', c: `SELECT * FROM students\nWHERE marks BETWEEN ${lo} AND ${hi};`, lang: 'sql', ...makeOpts(`${lo} to ${hi} inclusive`, [`Strictly between ${lo} and ${hi}`, `Below ${lo} or above ${hi}`, `Only ${lo} and ${hi}`]), why: `In SQL, BETWEEN is inclusive — it includes both ${lo} and ${hi}.` };
+    }},
+    { id: 'sql_avg_city', lang: 'sql', gen: () => {
+      const city = pick(['Delhi', 'Pune', 'Jaipur', 'Mumbai', 'Kochi']);
+      return { q: 'What does this query calculate?', c: `SELECT AVG(marks)\nFROM students\nWHERE city = '${city}';`, lang: 'sql', ...makeOpts(`Average marks for ${city}`, [`Highest mark in ${city}`, `Total students in ${city}`, `Average marks across all cities`]), why: `WHERE limits rows to '${city}', and AVG(marks) computes their mean.` };
+    }},
+    { id: 'sql_like_start', lang: 'sql', gen: () => {
+      const ch = pick(['A', 'R', 'S', 'M', 'P']);
+      return { q: 'Which names match LIKE here?', c: `SELECT name FROM students\nWHERE name LIKE '${ch}%';`, lang: 'sql', ...makeOpts(`Names starting with ${ch}`, [`Names ending with ${ch}`, `Names with only 2 letters`, `Exact name '${ch}'`]), why: `The % wildcard matches zero or more characters after '${ch}'.` };
+    }},
+    { id: 'sql_like_end', lang: 'sql', gen: () => {
+      const suf = pick(['a', 'n', 'i', 'r']);
+      return { q: 'Which names match this filter?', c: `SELECT name FROM students\nWHERE name LIKE '%${suf}';`, lang: 'sql', ...makeOpts(`Names ending with '${suf}'`, [`Names starting with '${suf}'`, `Names without '${suf}'`, `Exact string '%${suf}'`]), why: `Putting % before '${suf}' matches any name ending in '${suf}'.` };
+    }},
+    { id: 'sql_in_list', lang: 'sql', gen: () => {
+      const pair = pick([["'Delhi'", "'Pune'"], ["'SQL'", "'Python'"], ["'Math'", "'Science'"]]);
+      return { q: 'What does the IN clause do?', c: `SELECT * FROM records\nWHERE tag IN (${pair[0]}, ${pair[1]});`, lang: 'sql', ...makeOpts(`Matches either ${pair[0]} or ${pair[1]}`, [`Matches both values at once`, `Excludes both values`, `Sorts by those two values`]), why: `IN checks whether a column equals any value in the list.` };
+    }},
+    { id: 'sql_null', lang: 'sql', gen: () => {
+      return { q: 'How do you correctly check for missing values in SQL?', c: '', lang: 'sql', ...makeOpts('WHERE email IS NULL', ['WHERE email = NULL', 'WHERE email == None', 'WHERE email IN NULL']), why: 'SQL requires IS NULL (or IS NOT NULL) because NULL cannot be compared with =.' };
+    }},
+    { id: 'sql_sum_math', lang: 'sql', gen: () => {
+      const a = rand(10, 25), b = rand(15, 30), c = rand(10, 20), ans = a + b + c;
+      return { q: `Table sales has amounts: ${a}, ${b}, ${c}. What returns?`, c: 'SELECT SUM(amount) FROM sales;', lang: 'sql', ...makeOpts(ans, [Math.max(a, b, c), 3, Math.round(ans / 3)]), why: `SUM() adds every value in the column: ${a}+${b}+${c}=${ans}.` };
+    }},
+    { id: 'sql_count_where', lang: 'sql', gen: () => {
+      const t = rand(50, 75);
+      const vals = [t - 10, t + 5, t + 12, t - 4, t + 20];
+      const ans = vals.filter(v => v > t).length;
+      return { q: `Scores are [${vals.join(', ')}]. What does this return?`, c: `SELECT COUNT(*) FROM scores\nWHERE val > ${t};`, lang: 'sql', ...makeOpts(ans, [vals.length, vals.length - ans, Math.max(...vals)]), why: `Exactly ${ans} values are greater than ${t}.` };
+    }},
+    { id: 'sql_max_val', lang: 'sql', gen: () => {
+      const vals = shuffle([rand(40, 55), rand(56, 70), rand(71, 85), rand(86, 99)]);
+      const ans = Math.max(...vals);
+      return { q: `Marks are [${vals.join(', ')}]. What returns?`, c: 'SELECT MAX(marks) FROM students;', lang: 'sql', ...makeOpts(ans, [Math.min(...vals), vals[0], vals.length]), why: `MAX() returns the highest value: ${ans}.` };
+    }},
+    { id: 'sql_having', lang: 'sql', gen: () => {
+      const k = rand(2, 5);
+      return { q: 'Why use HAVING instead of WHERE here?', c: `SELECT city, COUNT(*)\nFROM students\nGROUP BY city\nHAVING COUNT(*) > ${k};`, lang: 'sql', ...makeOpts('HAVING filters grouped results', ['HAVING is faster than WHERE', 'WHERE only works on strings', 'HAVING sorts the table'],), why: 'WHERE filters rows before grouping; HAVING filters groups after GROUP BY.' };
+    }},
+    { id: 'sql_join', lang: 'sql', gen: () => {
+      return { q: 'What does INNER JOIN return?', c: 'SELECT * FROM students s\nINNER JOIN marks m ON s.id = m.sid;', lang: 'sql', ...makeOpts('Only matching rows from both tables', ['Every row from both tables', 'Only unmatched rows', 'A single row count'],), why: 'INNER JOIN keeps only rows that have a matching key in both tables.' };
+    }}
+  ];
+
+  // 10 HTML & Web question templates
+  const htmlTemplates = [
+    { id: 'html_ul', lang: 'html', gen: () => ({ q: 'Which tag creates an unordered (bulleted) list?', c: '', ...makeOpts('<ul>', ['<ol>', '<li>', '<list>']), why: '<ul> creates a bulleted list; <ol> makes a numbered list.' }) },
+    { id: 'html_ol', lang: 'html', gen: () => ({ q: 'Which tag creates a numbered list?', c: '', ...makeOpts('<ol>', ['<ul>', '<nl>', '<dl>']), why: '<ol> stands for ordered (numbered) list.' }) },
+    { id: 'html_link', lang: 'html', gen: () => ({ q: 'Which attribute sets the URL of a link?', c: '<a ___="https://example.com">Visit</a>', ...makeOpts('href', ['src', 'link', 'url']), why: '<a> tags use href to point to the destination URL.' }) },
+    { id: 'html_img_alt', lang: 'html', gen: () => ({ q: 'Which attribute gives fallback text for an image?', c: '<img src="photo.png" ___="Sunset">', ...makeOpts('alt', ['title', 'label', 'caption']), why: 'alt provides accessible fallback text if the image fails to load.' }) },
+    { id: 'html_heading', lang: 'html', gen: () => ({ q: 'Which tag represents the main top-level heading?', c: '', ...makeOpts('<h1>', ['<h6>', '<head>', '<title>']), why: '<h1> is the primary main heading on a web page.' }) },
+    { id: 'html_br', lang: 'html', gen: () => ({ q: 'Which tag inserts a single line break?', c: '', ...makeOpts('<br>', ['<lb>', '<break>', '<hr>']), why: '<br> breaks to a new line; <hr> draws a horizontal divider.' }) },
+    { id: 'html_semantic', lang: 'html', gen: () => ({ q: 'Which semantic tag wraps navigation links?', c: '', ...makeOpts('<nav>', ['<menu>', '<links>', '<bar>']), why: '<nav> marks a block of major navigation links.' }) },
+    { id: 'html_table_row', lang: 'html', gen: () => ({ q: 'Inside <table>, which tag defines a table row?', c: '', ...makeOpts('<tr>', ['<td>', '<th>', '<row>']), why: '<tr> creates a row, while <td> and <th> create cells inside it.' }) },
+    { id: 'html_btn', lang: 'html', gen: () => {
+      const label = pick(['Submit', 'Start', 'Save', 'Send']);
+      return { q: 'What does this HTML render?', c: `<button>${label}</button>`, ...makeOpts(`A clickable "${label}" button`, [`A heading "${label}"`, `A text input box`, `A bullet point`]), why: '<button> renders an interactive clickable button.' };
+    }},
+    { id: 'html_input_type', lang: 'html', gen: () => {
+      const t = pick([
+        { attr: 'password', desc: 'Hides typed characters as dots' },
+        { attr: 'checkbox', desc: 'A tickable on/off box' },
+        { attr: 'email', desc: 'Validates an email address format' }
+      ]);
+      return { q: `What does <input type="${t.attr}"> create?`, c: `<input type="${t.attr}">`, ...makeOpts(t.desc, ['A submit button', 'A multi-line text area', 'A horizontal line']), why: `type="${t.attr}" configures the input: ${t.desc.toLowerCase()}.` };
+    }}
+  ];
+
+  // 8 AI & Prompting question templates
+  const aiTemplates = [
+    { id: 'ai_clear_prompt', lang: 'ai', gen: () => ({ q: 'What makes an AI prompt most effective?', c: '', ...makeOpts('Clear goal, context, and expected output format', ['One vague word', 'Putting passwords in the prompt', 'Skipping all examples']), why: 'Specific goal + background + example output gives the best AI results.' }) },
+    { id: 'ai_verify', lang: 'ai', gen: () => ({ q: 'What should you always do after AI writes code?', c: '', ...makeOpts('Test and verify the code before using it', ['Assume it has zero bugs', 'Skip reading it', 'Deploy straight to users untested']), why: 'AI can make mistakes or invent wrong details — always run and verify.' }) },
+    { id: 'ai_privacy', lang: 'ai', gen: () => ({ q: 'What should you KEEP OUT of AI prompts?', c: '', ...makeOpts('Passwords, API keys, and private details', ['The programming language name', 'A small sample input', 'The goal of the script']), why: 'Never paste secrets, passwords, or confidential data into prompts.' }) },
+    { id: 'ai_fewshot', lang: 'ai', gen: () => ({ q: 'Giving 2–3 input/output examples in a prompt helps AI to:', c: '', ...makeOpts('Match your exact format and style', ['Forget your question', 'Run offline automatically', 'Delete old files']), why: 'Few-shot examples show the model exactly what "good output" looks like.' }) },
+    { id: 'ai_debug_step', lang: 'ai', gen: () => ({ q: 'When debugging an error with AI, what helps most?', c: '', ...makeOpts('Paste the exact error message and relevant lines', ['Just say "it broke"', 'Hide the error message', 'Guess random fixes first']), why: 'The exact traceback and minimal code snippet let AI pinpoint the real bug.' }) },
+    { id: 'ai_hallucination', lang: 'ai', gen: () => ({ q: 'In AI tools, what is a "hallucination"?', c: '', ...makeOpts('A confident-sounding answer that is actually wrong', ['A fast GPU upgrade', 'A CSS animation', 'A database backup']), why: 'Models can occasionally invent fake facts or functions that do not exist.' }) },
+    { id: 'ai_iterate', lang: 'ai', gen: () => ({ q: 'If the first AI answer is close but not right, what is best?', c: '', ...makeOpts('Follow up with specific feedback on what to adjust', ['Give up immediately', 'Repeat the exact same vague prompt', 'Use it as-is even if broken']), why: 'Refining step by step with concrete feedback quickly improves results.' }) },
+    { id: 'ai_explain', lang: 'ai', gen: () => ({ q: 'Why ask AI to "explain this query line by line"?', c: '', ...makeOpts('So you understand and can verify the logic yourself', ['To make the file bigger', 'To slow down SQL', 'To skip testing']), why: 'Line-by-line explanations help you catch logic errors and learn faster.' }) }
+  ];
+
+
+  // +15 more Python templates (total: 45 Python)
+  const extraPyTemplates = [
+    { id: 'py_list_pop', lang: 'py', gen: () => {
+      const a = rand(1, 5), b = rand(6, 10), c = rand(11, 15);
+      return { q: 'What does this print?', c: `nums = [${a}, ${b}, ${c}]\nprint(nums.pop())`, ...makeOpts(c, [a, b, `[${a}, ${b}]`]), why: '.pop() removes and returns the last item from the list.' };
+    }},
+    { id: 'py_str_replace', lang: 'py', gen: () => {
+      const w = pick(['hello', 'banana', 'coding', 'python']);
+      const pair = w === 'banana' ? ['a', 'o'] : w === 'hello' ? ['l', 'x'] : w === 'coding' ? ['o', '0'] : ['y', 'i'];
+      const ans = w.replaceAll(pair[0], pair[1]);
+      return { q: 'What does this print?', c: `print("${w}".replace("${pair[0]}", "${pair[1]}"))`, ...makeOpts(ans, [w, w.replace(pair[0], pair[1]), pair[1]]), why: `.replace() substitutes every "${pair[0]}" with "${pair[1]}" → "${ans}".` };
+    }},
+    { id: 'py_str_count', lang: 'py', gen: () => {
+      const ch = pick(['a', 'n', 'e']);
+      const word = ch === 'a' ? 'banana' : ch === 'n' ? 'running' : 'cheese';
+      const ans = [...word].filter(x => x === ch).length;
+      return { q: 'What does this print?', c: `print("${word}".count("${ch}"))`, ...makeOpts(ans, [ans + 1, ans - 1, word.length]), why: `"${ch}" appears ${ans} times in "${word}".` };
+    }},
+    { id: 'py_str_strip', lang: 'py', gen: () => {
+      const w = pick(['hi', 'sql', 'py', 'ok']);
+      return { q: 'What does .strip() return?', c: `print("  ${w}  ".strip())`, ...makeOpts(w, [`  ${w}`, `${w}  `, 'Error']), why: '.strip() removes leading and trailing spaces.' };
+    }},
+    { id: 'py_str_title', lang: 'py', gen: () => {
+      const w = pick(['hello world', 'data task', 'sql query']);
+      const ans = w.replace(/\w/g, m => m.toUpperCase());
+      return { q: 'What does this print?', c: `print("${w}".title())`, ...makeOpts(ans, [w.toUpperCase(), w, w[0].toUpperCase() + w.slice(1)]), why: '.title() capitalizes the first letter of every word.' };
+    }},
+    { id: 'py_str_in', lang: 'py', gen: () => {
+      const w = pick(['python', 'database', 'script']);
+      const sub = pick(['py', 'data', 'xyz']);
+      const ans = w.includes(sub) ? 'True' : 'False';
+      return { q: 'What does this print?', c: `print("${sub}" in "${w}")`, ...makeOpts(ans, [ans === 'True' ? 'False' : 'True', sub, 'Error']), why: `The \`in\` operator checks substring membership → ${ans}.` };
+    }},
+    { id: 'py_list_sort', lang: 'py', gen: () => {
+      const a = rand(10, 30), b = rand(1, 9), c = rand(31, 50);
+      return { q: 'What is nums[0] after sort()?', c: `nums = [${a}, ${b}, ${c}]\nnums.sort()\nprint(nums[0])`, ...makeOpts(b, [a, c, 'Error']), why: `.sort() orders ascending, so the smallest value ${b} moves to index 0.` };
+    }},
+    { id: 'py_list_rev', lang: 'py', gen: () => {
+      const a = rand(1, 4), b = rand(5, 8), c = rand(9, 12);
+      return { q: 'What does this print?', c: `print([${a}, ${b}, ${c}][::-1])`, ...makeOpts(`[${c}, ${b}, ${a}]`, [`[${a}, ${b}, ${c}]`, `[${c}, ${a}, ${b}]`, 'Error']), why: 'Slice [::-1] reverses the sequence.' };
+    }},
+    { id: 'py_range_step', lang: 'py', gen: () => {
+      const st = rand(0, 1), end = rand(6, 9);
+      const seq = []; for (let i = st; i < end; i += 2) seq.push(i);
+      const ans = seq.join(' ');
+      return { q: 'What values print?', c: `for i in range(${st}, ${end}, 2):\n    print(i)`, ...makeOpts(ans, [[...seq, end].join(' '), seq.slice(0, -1).join(' '), Array.from({length: 3}, (_, k) => st + k).join(' ')]), why: `Step 2 jumps by 2 starting at ${st} and stopping before ${end}.` };
+    }},
+    { id: 'py_bool_not', lang: 'py', gen: () => {
+      const b = Math.random() < 0.5;
+      return { q: 'What does this print?', c: `print(not ${b ? 'True' : 'False'})`, ...makeOpts(b ? 'False' : 'True', [b ? 'True' : 'False', 'None', 'Error']), why: '`not` flips a boolean value to its opposite.' };
+    }},
+    { id: 'py_bool_fn', lang: 'py', gen: () => {
+      const n = pick([0, 1, 5, -3]);
+      const ans = n === 0 ? 'False' : 'True';
+      return { q: 'What does bool() return here?', c: `print(bool(${n}))`, ...makeOpts(ans, [ans === 'True' ? 'False' : 'True', String(n), 'Error']), why: 'In Python, 0 is False and any non-zero number is True.' };
+    }},
+    { id: 'py_tuple', lang: 'py', gen: () => ({ q: 'Which data structure CANNOT be changed after creation?', c: '', ...makeOpts('tuple', ['list', 'dict', 'set']), why: 'Tuples ( ) are immutable — their elements cannot be modified in place.' }) },
+    { id: 'py_dict_keys', lang: 'py', gen: () => {
+      const n = rand(2, 3);
+      const pairs = n === 2 ? '{"a": 1, "b": 2}' : '{"a": 1, "b": 2, "c": 3}';
+      return { q: 'What does len(d) return?', c: `d = ${pairs}\nprint(len(d))`, ...makeOpts(n, [n * 2, n + 1, 0]), why: `len() on a dictionary counts its key-value pairs: ${n}.` };
+    }},
+    { id: 'py_abs', lang: 'py', gen: () => {
+      const n = rand(3, 25);
+      return { q: 'What does this print?', c: `print(abs(-${n}))`, ...makeOpts(n, [-n, 0, n + 1]), why: 'abs() returns the positive magnitude of a number.' };
+    }},
+    { id: 'py_round', lang: 'py', gen: () => {
+      const base = rand(2, 9);
+      const up = Math.random() < 0.5;
+      const val = up ? `${base}.7` : `${base}.3`;
+      const ans = up ? base + 1 : base;
+      return { q: 'What does this print?', c: `print(round(${val}))`, ...makeOpts(ans, [up ? base : base + 1, val, base + 2]), why: `round(${val}) rounds to the nearest integer: ${ans}.` };
+    }}
+  ];
+
+  // +29 more SQL templates (total: 45 SQL!)
+  const extraSqlTemplates = [
+    { id: 'sql_insert', lang: 'sql', gen: () => ({ q: 'Which statement adds a new row to a table?', c: '', ...makeOpts('INSERT INTO', ['ADD ROW', 'UPDATE', 'CREATE ROW']), why: 'INSERT INTO table_name VALUES (...) adds a new record.' }) },
+    { id: 'sql_update', lang: 'sql', gen: () => {
+      const m = rand(75, 95);
+      return { q: 'What happens if you omit WHERE in UPDATE?', c: `UPDATE students\nSET marks = ${m};`, ...makeOpts(`Every row gets marks = ${m}`, ['Nothing updates', 'Only the first row updates', 'Syntax error']), why: 'Without a WHERE clause, UPDATE modifies every single row in the table!' };
+    }},
+    { id: 'sql_delete', lang: 'sql', gen: () => ({ q: 'Which command removes specific rows from a table?', c: '', ...makeOpts('DELETE FROM ... WHERE', ['DROP TABLE', 'REMOVE ROW', 'ALTER TABLE']), why: 'DELETE FROM removes matching rows while keeping the table structure.' }) },
+    { id: 'sql_drop_table', lang: 'sql', gen: () => ({ q: 'What does DROP TABLE students; do?', c: 'DROP TABLE students;', ...makeOpts('Deletes the table and all its data', ['Deletes only empty rows', 'Sorts the table', 'Renames the table']), why: 'DROP TABLE permanently removes both the schema and every row inside it.' }) },
+    { id: 'sql_truncate', lang: 'sql', gen: () => ({ q: 'How does TRUNCATE differ from DROP TABLE?', c: 'TRUNCATE TABLE logs;', ...makeOpts('Removes all rows but keeps table structure', ['Removes only 1 row', 'Deletes the whole database', 'Creates a backup']), why: 'TRUNCATE empties the table quickly while keeping columns intact.' }) },
+    { id: 'sql_alter', lang: 'sql', gen: () => ({ q: 'Which statement adds a new column to an existing table?', c: '', ...makeOpts('ALTER TABLE ... ADD', ['UPDATE TABLE ... ADD', 'INSERT COLUMN', 'CREATE COLUMN']), why: 'ALTER TABLE modifies an existing table definition.' }) },
+    { id: 'sql_create_tbl', lang: 'sql', gen: () => ({ q: 'Which command creates a new table?', c: '', ...makeOpts('CREATE TABLE', ['NEW TABLE', 'MAKE TABLE', 'INSERT TABLE']), why: 'CREATE TABLE defines the table name, columns, and data types.' }) },
+    { id: 'sql_pk', lang: 'sql', gen: () => ({ q: 'What does a PRIMARY KEY guarantee?', c: '', ...makeOpts('Unique and NOT NULL identifier for each row', ['Allows duplicate NULLs', 'Makes text uppercase', 'Hides the column']), why: 'Every primary key value must uniquely identify a row and cannot be NULL.' }) },
+    { id: 'sql_fk', lang: 'sql', gen: () => ({ q: 'What is a FOREIGN KEY used for?', c: '', ...makeOpts('Links a row to a key in another table', ['Encrypts passwords', 'Sorts rows faster', 'Deletes duplicates automatically']), why: 'A foreign key enforces referential integrity between two tables.' }) },
+    { id: 'sql_not_null', lang: 'sql', gen: () => ({ q: 'What does NOT NULL on a column enforce?', c: 'email TEXT NOT NULL', ...makeOpts('A value must always be provided', ['Only numbers are allowed', 'Every value must be unique', 'Default value is 0']), why: 'NOT NULL prevents inserting or updating a row with a missing (NULL) value.' }) },
+    { id: 'sql_unique', lang: 'sql', gen: () => ({ q: 'What does the UNIQUE constraint do?', c: 'username TEXT UNIQUE', ...makeOpts('Prevents duplicate values in that column', ['Makes the column read-only', 'Allows only numbers', 'Sorts automatically']), why: 'UNIQUE ensures no two rows share the same value in that column.' }) },
+    { id: 'sql_left_join', lang: 'sql', gen: () => ({ q: 'What does LEFT JOIN return?', c: 'SELECT * FROM students s\nLEFT JOIN marks m ON s.id = m.sid;', ...makeOpts('All left-table rows + matching right rows', ['Only matching rows', 'Only right-table rows', 'Only unmatched rows']), why: 'LEFT JOIN preserves every row from the left table, filling NULL where no match exists.' }) },
+    { id: 'sql_right_join', lang: 'sql', gen: () => ({ q: 'What does RIGHT JOIN keep?', c: 'SELECT * FROM a\nRIGHT JOIN b ON a.id = b.aid;', ...makeOpts('All rows from the right table (b)', ['All rows from left table (a)', 'Only NULL rows', 'No rows if unmatched']), why: 'RIGHT JOIN returns every row from the right table plus matches from the left.' }) },
+    { id: 'sql_full_join', lang: 'sql', gen: () => ({ q: 'What does FULL OUTER JOIN return?', c: '', ...makeOpts('All rows from both tables, matched where possible', ['Only rows in both tables', 'Only duplicate rows', 'First 10 rows']), why: 'FULL OUTER JOIN keeps every row from both sides with NULLs for missing matches.' }) },
+    { id: 'sql_union', lang: 'sql', gen: () => ({ q: 'How does UNION differ from UNION ALL?', c: '', ...makeOpts('UNION removes duplicate rows; UNION ALL keeps them', ['UNION ALL is slower', 'UNION sorts descending', 'No difference at all']), why: 'UNION deduplicates combined results; UNION ALL returns every row including duplicates.' }) },
+    { id: 'sql_count_distinct', lang: 'sql', gen: () => {
+      const col = pick(['city', 'subject', 'email']);
+      return { q: 'What does this calculate?', c: `SELECT COUNT(DISTINCT ${col}) FROM students;`, ...makeOpts(`Number of unique ${col} values`, [`Total rows including duplicates`, `Average ${col} length`, `Alphabetical list`]), why: `COUNT(DISTINCT ${col}) counts how many distinct non-NULL values exist.` };
+    }},
+    { id: 'sql_offset', lang: 'sql', gen: () => {
+      const lim = rand(3, 5), off = rand(5, 10);
+      return { q: 'What does OFFSET do here?', c: `SELECT name FROM students\nLIMIT ${lim} OFFSET ${off};`, ...makeOpts(`Skips ${off} rows, then returns ${lim}`, [`Returns ${off} rows`, `Stops at row ${lim}`, `Deletes first ${off} rows`]), why: `OFFSET ${off} skips the first ${off} rows before LIMIT ${lim} picks the next ${lim}.` };
+    }},
+    { id: 'sql_alias', lang: 'sql', gen: () => {
+      const alias = pick(['total_students', 'avg_score', 'num_rows']);
+      return { q: `What does AS ${alias} do?`, c: `SELECT COUNT(*) AS ${alias} FROM students;`, ...makeOpts(`Names the output column "${alias}"`, [`Creates a new table "${alias}"`, [`Filters rows by ${alias}`][0], `Deletes column ${alias}`]), why: 'AS assigns a readable alias name to a column or table in the query result.' };
+    }},
+    { id: 'sql_case_when', lang: 'sql', gen: () => {
+      const pass = pick([40, 50, 60]);
+      return { q: 'What does CASE WHEN act like in SQL?', c: `SELECT CASE WHEN marks >= ${pass} THEN 'Pass' ELSE 'Fail' END\nFROM students;`, ...makeOpts('An if / else condition inside a query', ['A table join', 'A loop over rows', 'A DELETE filter']), why: 'CASE WHEN evaluates conditions and returns the matching result label.' };
+    }},
+    { id: 'sql_coalesce', lang: 'sql', gen: () => {
+      const def = pick(["'N/A'", "0", "'Unknown'"]);
+      return { q: 'What does COALESCE return?', c: `SELECT COALESCE(phone, ${def}) FROM users;`, ...makeOpts(`phone if present, else ${def}`, ['Always NULL', 'Both values joined', 'Error on NULL']), why: 'COALESCE returns the first non-NULL value from its arguments.' };
+    }},
+    { id: 'sql_like_single', lang: 'sql', gen: () => ({ q: 'In SQL LIKE, what does the underscore _ wildcard match?', c: "WHERE code LIKE 'A_1'", ...makeOpts('Exactly one character', ['Zero or more characters', 'Only digits', 'A literal underscore']), why: '_ matches any single character, while % matches zero or more characters.' }) },
+    { id: 'sql_is_not_null', lang: 'sql', gen: () => ({ q: 'Which rows are returned?', c: 'SELECT name FROM users\nWHERE email IS NOT NULL;', ...makeOpts('Users who have an email saved', ['Users missing an email', 'Users with empty string only', 'All rows']), why: 'IS NOT NULL filters out rows where the column value is NULL.' }) },
+    { id: 'sql_and_or', lang: 'sql', gen: () => {
+      const c = pick(['Delhi', 'Pune', 'Jaipur']), m = pick([70, 80]);
+      return { q: 'Which students match this WHERE?', c: `SELECT name FROM students\nWHERE city = '${c}' AND marks >= ${m};`, ...makeOpts(`In ${c} AND marks at least ${m}`, [`In ${c} OR marks >= ${m}`, `Anywhere except ${c}`, `Marks strictly below ${m}`]), why: 'AND requires both conditions to be True simultaneously.' };
+    }},
+    { id: 'sql_not_in', lang: 'sql', gen: () => {
+      const p = pick([["'Delhi'", "'Pune'"], ["'Math'", "'Art'"]]);
+      return { q: 'What does NOT IN do here?', c: `SELECT * FROM data\nWHERE tag NOT IN (${p[0]}, ${p[1]});`, ...makeOpts(`Excludes rows matching ${p[0]} or ${p[1]}`, ['Includes only those two', 'Deletes those rows', 'Counts NULLs']), why: 'NOT IN keeps rows whose value is not in the given list.' };
+    }},
+    { id: 'sql_upper_fn', lang: 'sql', gen: () => {
+      const w = pick(['asha', 'ravi', 'sanjay', 'pune']);
+      return { q: 'What does this SQL return?', c: `SELECT UPPER('${w}');`, ...makeOpts(w.toUpperCase(), [w, w[0].toUpperCase() + w.slice(1), 'Error']), why: 'UPPER() converts text to all uppercase characters.' };
+    }},
+    { id: 'sql_round_fn', lang: 'sql', gen: () => {
+      const n = rand(2, 9);
+      const val = `${n}.456`;
+      return { q: 'What does ROUND return?', c: `SELECT ROUND(${val}, 1);`, ...makeOpts(`${n}.5`, [`${n}.4`, String(n), `${n}.46`]), why: `Rounding ${val} to 1 decimal place gives ${n}.5.` };
+    }},
+    { id: 'sql_order_multi', lang: 'sql', gen: () => ({ q: 'In ORDER BY city ASC, marks DESC, which sort happens first?', c: 'SELECT * FROM students\nORDER BY city ASC, marks DESC;', ...makeOpts('city ASC first, then marks DESC for ties', ['marks DESC first', 'Only marks is sorted', 'Random order']), why: 'SQL applies ORDER BY columns left to right, breaking ties with the next column.' }) },
+    { id: 'sql_index', lang: 'sql', gen: () => ({ q: 'Why add an INDEX on a frequently searched column?', c: 'CREATE INDEX idx_email ON users(email);', ...makeOpts('To speed up SELECT/WHERE lookups', ['To encrypt the data', 'To allow duplicate primary keys', 'To shrink disk space to 0']), why: 'An index helps the database locate matching rows much faster.' }) },
+    { id: 'sql_clause_order', lang: 'sql', gen: () => ({ q: 'Which SQL clause order is valid?', c: '', ...makeOpts('SELECT → FROM → WHERE → GROUP BY → ORDER BY', ['FROM → WHERE → ORDER BY → SELECT', 'SELECT → GROUP BY → WHERE → FROM', 'ORDER BY → SELECT → FROM → WHERE']), why: 'Standard SQL writes SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.' }) }
+  ];
+
+  // +10 more HTML templates (total: 20 HTML)
+  const extraHtmlTemplates = [
+    { id: 'html_head_meta', lang: 'html', gen: () => ({ q: 'Where does the <title> tag belong?', c: '', ...makeOpts('Inside <head>', ['Inside <body>', 'Inside <footer>', 'Inside <nav>']), why: '<title> goes inside <head> and sets the browser tab title.' }) },
+    { id: 'html_form_label', lang: 'html', gen: () => ({ q: 'Which attribute links a <label> to an <input id="x">?', c: '<label ___="x">Name</label>', ...makeOpts('for', ['id', 'name', 'href']), why: 'The for attribute connects a <label> to the matching input id.' }) },
+    { id: 'html_textarea', lang: 'html', gen: () => ({ q: 'Which element creates a multi-line text box?', c: '', ...makeOpts('<textarea>', ['<input type="box">', '<multiline>', '<textbox>']), why: '<textarea> allows multi-line user input.' }) },
+    { id: 'html_target_blank', lang: 'html', gen: () => ({ q: 'What does target="_blank" do on an <a> link?', c: '<a href="..." target="_blank">Open</a>', ...makeOpts('Opens the link in a new tab', ['Downloads the file', 'Closes the current tab', 'Deletes cookies']), why: 'target="_blank" opens the destination URL in a new browser tab.' }) },
+    { id: 'html_placeholder', lang: 'html', gen: () => ({ q: 'What does the placeholder attribute show?', c: '<input placeholder="Your name">', ...makeOpts('Hint text inside an empty input', ['A required password', 'An error alert', 'The page title']), why: 'placeholder displays subtle hint text before the user types.' }) },
+    { id: 'html_strong', lang: 'html', gen: () => ({ q: 'Which tag marks text as having strong importance (bold)?', c: '', ...makeOpts('<strong>', ['<em>', '<p>', '<small>']), why: '<strong> denotes strong importance; <em> denotes emphasis (italic).' }) },
+    { id: 'html_footer', lang: 'html', gen: () => ({ q: 'Which semantic tag represents the bottom info bar of a page?', c: '', ...makeOpts('<footer>', ['<bottom>', '<end>', '<aside>']), why: '<footer> marks footer metadata such as copyright or links.' }) },
+    { id: 'html_id_unique', lang: 'html', gen: () => ({ q: 'How many elements on one HTML page should share the same id?', c: '', ...makeOpts('Only 1 (ids must be unique)', ['Up to 3', 'As many as needed', 'Only inside tables']), why: 'id must be unique per document; use class for styling multiple elements.' }) },
+    { id: 'html_script_tag', lang: 'html', gen: () => ({ q: 'Which tag embeds or loads JavaScript?', c: '', ...makeOpts('<script>', ['<js>', '<code>', '<style>']), why: '<script> runs inline or external JavaScript; <style> holds CSS.' }) },
+    { id: 'html_viewport', lang: 'html', gen: () => ({ q: 'Why include the viewport <meta> tag?', c: '<meta name="viewport" content="width=device-width, initial-scale=1">', ...makeOpts('To make layouts scale properly on mobile screens', ['To speed up SQL', 'To play audio', 'To hide headings']), why: 'The viewport meta tag tells mobile browsers to match the device width.' }) }
+  ];
+
+  // +7 more AI templates (total: 15 AI)
+  const extraAiTemplates = [
+    { id: 'ai_role', lang: 'ai', gen: () => ({ q: 'Why assign a role like "Act as a SQL tutor" in a prompt?', c: '', ...makeOpts('It shapes tone, depth, and focus of the answer', ['It upgrades RAM', 'It disables safety rules', 'It makes queries run faster on disk']), why: 'Setting a clear role guides style and level of explanation.' }) },
+    { id: 'ai_context_len', lang: 'ai', gen: () => ({ q: 'When pasting code for AI help, what is best practice?', c: '', ...makeOpts('Share only the relevant snippet and error', ['Paste unrelated private files', 'Remove all variable names', 'Give zero context']), why: 'Focused context gets more accurate, faster, and safer answers.' }) },
+    { id: 'ai_edge_cases', lang: 'ai', gen: () => ({ q: 'After AI generates a function, what should you test?', c: '', ...makeOpts('Edge cases like empty input, 0, and bad types', ['Only the easiest example', 'Nothing if it looks neat', 'Just the variable names']), why: 'Testing edge cases catches bugs that happy-path checks miss.' }) },
+    { id: 'ai_format_out', lang: 'ai', gen: () => ({ q: 'Which prompt asks for structured, easy-to-scan output?', c: '', ...makeOpts('"Summarize in 3 bullet points with a table"', ['"Tell me everything"', '"Write stuff"', '"Be cool"']), why: 'Specifying format (bullets, JSON, table) makes results immediately usable.' }) },
+    { id: 'ai_step_by_step', lang: 'ai', gen: () => ({ q: 'Why ask AI to break a big task into small steps?', c: '', ...makeOpts('Smaller steps are easier to verify and debug', ['It hides mistakes', 'It deletes tests', 'It skips planning']), why: 'Decomposing work keeps each piece testable and understandable.' }) },
+    { id: 'ai_bias_check', lang: 'ai', gen: () => ({ q: 'When using AI for factual research, what matters most?', c: '', ...makeOpts('Cross-check claims against reliable sources', ['Trust the first sentence blindly', 'Ignore numbers and dates', 'Skip reading the output']), why: 'Always verify facts, dates, and library names before publishing or shipping.' }) },
+    { id: 'ai_refactor', lang: 'ai', gen: () => ({ q: 'What is a smart way to use AI on working code you wrote?', c: '', ...makeOpts('Ask it to review readability and suggest simpler logic', ['Let it delete backups', 'Never run tests after changes', 'Paste secret keys']), why: 'AI code reviews spot duplication, unclear names, and simpler patterns.' }) }
+  ];
+
+  // Unified 125-template pool (45 Python + 45 SQL + 20 HTML + 15 AI)
+  const allTemplates = [
+    ...pyTemplates.map(t => ({ ...t, lang: 'py' })),
+    ...extraPyTemplates,
+    ...sqlTemplates.map(t => ({ ...t, lang: 'sql' })),
+    ...extraSqlTemplates,
+    ...htmlTemplates,
+    ...extraHtmlTemplates,
+    ...aiTemplates,
+    ...extraAiTemplates
+  ];
+  const topicLabels = { py: 'Python', sql: 'SQL', html: 'HTML', ai: 'AI Tools' };
+
+  // Track-separated Challenge state + independent localStorage anti-repeat tracker
+  let activeTrack = 'py';
+  const trackMeta = {
+    py:   { label: 'Python',    btn: 'Start Python Challenge' },
+    sql:  { label: 'SQL',       btn: 'Start SQL Challenge' },
+    html: { label: 'HTML',      btn: 'Start HTML Challenge' },
+    all:  { label: 'All Mixed', btn: 'Start Mixed Challenge' }
+  };
+  const quizTabs = [...document.querySelectorAll('#quizTabs button[data-track]')];
+  const quizSlider = $('quizTabSlider');
+  function moveQuizSlider(btn) {
+    if (!quizSlider || !btn) return;
+    quizSlider.style.width = btn.offsetWidth + 'px';
+    quizSlider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
   }
+  function getTrackPool(track = activeTrack) {
+    return track === 'all' ? allTemplates : allTemplates.filter(t => t.lang === track);
+  }
+  function seenKey(track = activeTrack) {
+    return `sk_quiz_seen_${track}_v4`;
+  }
+  function getSeen(track = activeTrack) {
+    try { return JSON.parse(localStorage.getItem(seenKey(track)) || '[]'); } catch { return []; }
+  }
+  function saveSeen(list, track = activeTrack) {
+    try { localStorage.setItem(seenKey(track), JSON.stringify(list)); } catch {}
+  }
+  function updateUnseenLabel() {
+    const el = $('quizBankInfo');
+    if (!el) return;
+    if (activeTrack === 'all') {
+      el.textContent = '15 quick questions across Python, SQL, HTML & AI — fresh values every round.';
+    } else {
+      el.textContent = `15 quick ${trackMeta[activeTrack].label} questions with fresh values every round.`;
+    }
+  }
+  function selectTrack(track) {
+    if (!trackMeta[track]) track = 'py';
+    activeTrack = track;
+    const activeBtn = quizTabs.find(b => b.dataset.track === track);
+    quizTabs.forEach(b => b.setAttribute('aria-pressed', String(b === activeBtn)));
+    moveQuizSlider(activeBtn);
+    if ($('pstart')) $('pstart').textContent = trackMeta[track].btn;
+    updateUnseenLabel();
+  }
+  quizTabs.forEach(b => b.addEventListener('click', () => selectTrack(b.dataset.track)));
+  addEventListener('resize', () => moveQuizSlider(quizTabs.find(b => b.getAttribute('aria-pressed') === 'true')));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => moveQuizSlider(quizTabs.find(b => b.getAttribute('aria-pressed') === 'true')));
+  }
+
+  function buildQuizDeck(track = activeTrack, size = 15) {
+    const pool = getTrackPool(track);
+    const roundSize = Math.min(size, pool.length);
+    let seenIds = getSeen(track);
+    let unseen = pool.filter(t => !seenIds.includes(t.id));
+    if (unseen.length < roundSize) {
+      seenIds = [];
+      unseen = pool.slice();
+    }
+    let chosen;
+    if (track === 'all') {
+      const takeFrom = (lang, maxN) => shuffle(unseen.filter(t => t.lang === lang)).slice(0, maxN);
+      chosen = [
+        ...takeFrom('py', 6),
+        ...takeFrom('sql', 5),
+        ...takeFrom('html', 2),
+        ...takeFrom('ai', 2)
+      ];
+      if (chosen.length < roundSize) {
+        const pickedIds = new Set(chosen.map(t => t.id));
+        const extras = shuffle(unseen.filter(t => !pickedIds.has(t.id))).slice(0, roundSize - chosen.length);
+        chosen = chosen.concat(extras);
+      }
+      chosen = chosen.slice(0, roundSize);
+    } else {
+      chosen = shuffle(unseen.slice()).slice(0, roundSize);
+    }
+    saveSeen([...new Set(seenIds.concat(chosen.map(t => t.id)))], track);
+    updateUnseenLabel();
+    return shuffle(chosen).map(t => ({ ...t.gen(), lang: t.lang }));
+  }
+  selectTrack('py');
   const winWords = ['Nailed it!', 'Clean code!', 'Sharp!', 'Yes!', 'On fire!', 'Perfect!', 'Pro move!'];
   const loseWords = ['Almost!', 'Not this time', 'Close…', 'Keep going', 'Try the next'];
   let deck = [], qi = 0, score = 0, streak = 0, bestStreak = 0, correctCount = 0, cur = null, locked = false;
@@ -2270,10 +2879,18 @@ then suggest one improvement.</code></pre>
 
     cur = deck[qi];
     $('pnum').textContent = String(qi + 1);
+    $('ptotal').textContent = String(deck.length);
+    $('modeBadge').textContent = topicLabels[cur.lang] || 'Mixed';
     $('qprog').style.width = ((qi / deck.length) * 100) + '%';
-    typeTextEl($('pq'), cur.q, 24, 60);
-    if (cur.c) $('pc').innerHTML = highlightCode(cur.c, 'py');
-    else $('pc').textContent = '(no code — pick the best option)';
+    typeTextEl($('pq'), cur.q, 20, 45);
+    const pcWrap = $('pcWrap');
+    if (cur.c) {
+      pcWrap.hidden = false;
+      $('pc').innerHTML = cur.lang === 'ai' ? escHtml(cur.c) : highlightCode(cur.c, cur.lang);
+    } else {
+      pcWrap.hidden = true;
+      $('pc').textContent = '';
+    }
 
     const box = $('opts');
     box.innerHTML = '';
@@ -2309,6 +2926,7 @@ then suggest one improvement.</code></pre>
       $('gamebox').classList.toggle('streak-hot', streak >= 3);
       $('pfb').textContent = winWords[Math.floor(Math.random() * winWords.length)] + ' ' + cur.why;
       $('pfb').className = 'win';
+      sfx.correct(streak);
     } else {
       streak = 0;
       $('pstreak').textContent = '0';
@@ -2316,6 +2934,7 @@ then suggest one improvement.</code></pre>
       $('gamebox').classList.remove('streak-hot');
       $('pfb').textContent = loseWords[Math.floor(Math.random() * loseWords.length)] + ' ' + cur.why;
       $('pfb').className = 'lose';
+      sfx.wrong();
     }
     $('qprog').style.width = (((qi + 1) / deck.length) * 100) + '%';
     react(ok, btn);
@@ -2328,8 +2947,10 @@ then suggest one improvement.</code></pre>
         $('sumScore').textContent = score;
         $('sumAcc').textContent = acc + '%';
         $('sumStreak').textContent = bestStreak;
-        typeTextEl($('sumTitle'), acc >= 80 ? 'Sharp Python skills!' : acc >= 50 ? 'Nice run!' : 'Good warm-up!', 32, 80);
-        $('sumSub').textContent = `You answered ${correctCount} out of ${deck.length} correctly.`;
+        const label = trackMeta[activeTrack]?.label || 'Coding';
+        typeTextEl($('sumTitle'), acc >= 80 ? `Sharp ${label} skills!` : acc >= 50 ? 'Nice run!' : 'Good warm-up!', 30, 60);
+        $('sumSub').textContent = `You answered ${correctCount} out of ${deck.length} ${label} questions correctly.`;
+        sfx.fanfare();
         spawnConfetti(innerWidth / 2, innerHeight * 0.45, 42);
       }, 900);
     } else {
@@ -2338,22 +2959,40 @@ then suggest one improvement.</code></pre>
   }
 
   function startGame() {
-    deck = buildQuizDeck(15);
+    sfx.start();
+    deck = buildQuizDeck(activeTrack, 15);
     qi = 0; score = 0; streak = 0; bestStreak = 0; correctCount = 0;
     $('pscore').textContent = '0'; $('pstreak').textContent = '0';
     $('streakPill').classList.remove('hot');
     $('gamebox').classList.remove('streak-hot');
-    $('gstart').hidden = true; $('gplay').hidden = false;
+    $('gstart').hidden = true;
+    $('gplay').hidden = false;
     showQ();
   }
+  function backToTracks() {
+    $('gplay').hidden = true;
+    $('gsummary').hidden = true;
+    $('gstart').hidden = false;
+    $('gamebox').classList.remove('streak-hot');
+    requestAnimationFrame(() => moveQuizSlider(quizTabs.find(b => b.getAttribute('aria-pressed') === 'true')));
+  }
   $('pstart').addEventListener('click', startGame);
-  $('pnext').addEventListener('click', () => { qi++; showQ(); });
+  $('pnext').addEventListener('click', () => { sfx.next(); qi++; showQ(); });
   $('prestart').addEventListener('click', startGame);
+  $('pSwitchPlay')?.addEventListener('click', backToTracks);
+  $('pSwitchEnd')?.addEventListener('click', backToTracks);
 
   /* 14. Gmail contact link builder */
   function buildLink() {
-    $('send').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@gmail.com&su=' +
-      encodeURIComponent('Portfolio enquiry ' + $('who').value) + '&body=' + encodeURIComponent($('msg').value);
+    const who = $('who').value.trim();
+    const body = $('msg').value;
+    const su = encodeURIComponent(who ? 'Portfolio enquiry — ' + who : 'Portfolio enquiry');
+    const bd = encodeURIComponent(body);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bd}`;
+    const mailtoUrl = `mailto:${EMAIL}?subject=${su}&body=${bd}`;
+    if ($('send')) $('send').href = gmailUrl;
+    if ($('directGmail')) $('directGmail').href = gmailUrl;
+    document.querySelectorAll('a.mail-link').forEach(a => { a.href = mailtoUrl; });
   }
   function updateDraftStatus() {
     buildLink();
@@ -2375,8 +3014,8 @@ then suggest one improvement.</code></pre>
     const msg = $('msg').value.trim();
     const combined = (who ? `From: ${who}\n\n` : '') + (msg || 'Hi Sanjay, I would like to discuss a small project.');
     try {
-      await navigator.clipboard.writeText(combined);
-      toast('Message draft copied');
+      const ok = await copyText(combined); if (!ok) throw new Error('copy fail');
+      sfx.copy(); toast('Message draft copied');
     } catch {
       toast('Select your message to copy');
     }
@@ -2484,11 +3123,13 @@ then suggest one improvement.</code></pre>
     $('projModalProblem').textContent = d.problem;
     $('projModalApproach').textContent = d.approach;
     $('projModalOutcome').textContent = d.outcome;
+    sfx.open();
     projModal.classList.add('open');
     projModal.setAttribute('aria-hidden', 'false');
     typeTextEl($('projModalTitle'), d.title, 30, 80);
   }
   function closeProject() {
+    if (projModal.classList.contains('open')) sfx.close();
     projModal.classList.remove('open');
     projModal.setAttribute('aria-hidden', 'true');
   }
@@ -2509,7 +3150,9 @@ then suggest one improvement.</code></pre>
     { label: 'How I Work (5 Steps)', hint: '#process', run: () => location.hash = '#process' },
     { label: 'Code Examples', hint: '#examples', run: () => location.hash = '#examples' },
     { label: 'Using AI Tools Well', hint: '#habits', run: () => location.hash = '#habits' },
-    { label: 'Play Python Challenge', hint: 'Quiz', run: () => { location.hash = '#demo'; setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: Python (45 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('py'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: SQL (45 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('sql'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: HTML (20 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('html'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
     { label: 'Projects', hint: '#projects', run: () => location.hash = '#projects' },
     { label: 'Common Questions (FAQ)', hint: '#faq', run: () => location.hash = '#faq' },
     { label: 'Glossary / Simple Meanings', hint: '#words', run: () => location.hash = '#words' },
@@ -2535,6 +3178,7 @@ then suggest one improvement.</code></pre>
     });
   }
   function openCmd() {
+    sfx.open();
     cmdModal.classList.add('open');
     cmdModal.setAttribute('aria-hidden', 'false');
     cmdInput.value = '';
@@ -2544,6 +3188,7 @@ then suggest one improvement.</code></pre>
     setTimeout(() => cmdInput.focus(), 40);
   }
   function closeCmd() {
+    if (cmdModal.classList.contains('open')) sfx.close();
     cmdModal.classList.remove('open');
     cmdModal.setAttribute('aria-hidden', 'true');
   }
