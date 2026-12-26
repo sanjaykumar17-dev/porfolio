@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanjay Kumar, Portfolio</title>
+<meta name="claude:search" content="Portfolio of Sanjay Kumar covering AI tools, Python, SQL and HTML. It has a sticky sidebar, a skill explorer, a searchable table demo, common questions and a message form that opens Gmail.">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--mut:#4a5875;--acc:#0b6e69;--line:#ccd4e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131d31;--ink:#e9eefb;--mut:#a9b5d0;--acc:#4fd1c5;--line:#263553;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131d31;--ink:#e9eefb;--mut:#a9b5d0;--acc:#4fd1c5;--line:#263553;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 Inter,system-ui,sans-serif}
+.shell{max-width:70rem;margin:auto;padding:0 1.25rem;display:grid;grid-template-columns:18rem minmax(0,1fr);gap:3.5rem}
+aside{position:sticky;top:0;align-self:start;padding:3rem 0}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:2.6rem}
+nav a{display:block;padding:.25rem 0;color:var(--mut);text-decoration:none}
+nav a:hover{color:var(--acc);transform:translateX(6px)}
+a{color:var(--acc)}
+section{padding:3rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.btn,button{font:600 .95rem Inter,system-ui,sans-serif;padding:.55rem 1rem;border-radius:.5rem;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;text-decoration:none;display:inline-block}
+.btn,button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.box,details{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:.6rem;margin:.3rem 0 .8rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+pre{overflow-x:auto;background:var(--bg);padding:.8rem;border-radius:.5rem}
+@media(max-width:48rem){.shell{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;padding-bottom:0}}
+.fx{position:fixed;pointer-events:none;z-index:9;font:800 1rem Sora,system-ui,sans-serif;white-space:nowrap}
+.float{position:fixed;z-index:-1;color:var(--acc);opacity:.18;font:800 3rem Sora,system-ui,sans-serif;animation:bob 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{to{transform:translateY(-40px) rotate(20deg)}}
+.box{transition:transform .2s,border-color .2s}
+.box:hover{transform:translateY(-4px);border-color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.box{transition:none}}
+:root[data-theme="dark"]{--bg:#000;--card:#000;--ink:#00f0ff;--mut:#00f0ff;--acc:#00f0ff;--line:#00f0ff;--pink:#00f0ff;--lime:#00f0ff;color-scheme:dark}
+:root[data-theme="dark"] h1{font-size:3rem;color:var(--acc);text-shadow:0 0 6px #00f0ff,0 0 22px #00f0ff}
+:root[data-theme="dark"] h2{font-size:2.1rem;color:var(--pink);text-shadow:0 0 6px #00f0ff,0 0 20px #00f0ff}
+:root[data-theme="dark"] h3,:root[data-theme="dark"] summary,:root[data-theme="dark"] th{color:var(--lime);text-shadow:0 0 10px #00f0ff66}
+:root[data-theme="dark"] nav a:hover{text-shadow:0 0 10px #00f0ff}
+:root[data-theme="dark"] .box,:root[data-theme="dark"] details{box-shadow:0 0 14px #00f0ff66}
+:root[data-theme="dark"] .box:hover{box-shadow:0 0 24px #00f0ff66}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] button{box-shadow:0 0 10px #00f0ff66}
+#about p{font-size:1.2rem}
+body{font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.12rem;letter-spacing:.02em}
+h1,h2,h3,:root[data-theme="dark"] h1{font-family:Audiowide,system-ui,sans-serif;font-weight:400}
+:root[data-theme="dark"] h1{font-size:2.5rem;color:#000;-webkit-text-stroke:1.5px #00f0ff;text-shadow:0 0 14px #00f0ff}
+:root[data-theme="dark"] h2{font-size:2rem;border-bottom:3px solid #00f0ff;padding-bottom:.4rem;box-shadow:0 10px 14px -10px #00f0ff;animation:flicker 4s infinite}
+@keyframes flicker{0%,92%,96%,100%{opacity:1}94%{opacity:.55}}
+main>section>p,aside>p{font-style:italic;border-left:4px solid #00f0ff;padding-left:1rem}
+.box h3::before,summary::before{content:"\25B6  "}
+summary{list-style:none}
+main>section>p:hover,.box p:hover,td:hover{text-shadow:0 0 12px #00f0ff}
+@media(prefers-reduced-motion:reduce){:root[data-theme="dark"] h2{animation:none}}
+#about p{font-size:1.45rem;line-height:1.8}
+.box h3{font-size:1.35rem}
+.box{border-width:2px;border-left-width:8px}
+main h2:hover{animation:glitch .35s steps(2) 3}
+@keyframes glitch{0%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px) skewX(12deg)}100%{transform:none}}
+section{position:relative}
+@media(prefers-reduced-motion:reduce){main h2:hover{animation:none}}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:0;padding-top:env(safe-area-inset-top,0px);border-bottom:4px solid #00f0ff;width:0;z-index:12;box-shadow:0 0 12px #00f0ff}
+nav a.now{color:#00f0ff;text-shadow:0 0 10px #00f0ff;font-weight:600}
+#top{position:fixed;right:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:11;background:#000}
+#top[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<button id="top" hidden>↑ Top</button>
+<div class="shell">
+<aside>
+<h1>Sanjay Kumar</h1>
+<p>I turn ideas into working things with AI tools, Python, SQL and HTML.</p>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">What I can help with</a><a href="#process">How I work</a><a href="#examples">Examples</a><a href="#demo">Try a demo</a><a href="#projects">Projects</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+<a href="mailto:sanjaykumar17june@Gmail.com">sanjaykumar17june@Gmail.com</a>
+</aside>
+<main>
+<section id="about"><h2>About me</h2>
+<p>Hi, I’m Sanjay Kumar. Give me a messy problem and I’ll break it into small steps: AI tools to explore ideas, Python to do the repeated work, SQL to find answers in data and HTML to put them on screen.</p>
+<p>My approach is simple. Ask good questions, build something small, test it and then make it better. This page shows the skills behind that and how to reach me.</p></section>
+<section id="skills"><h2>Skills</h2><p>Four tools, one goal: getting things done. Pick one to see it in action.</p>
+<div class="row"><button data-s="ai">AI tools</button><button data-s="py">Python</button><button data-s="sql">SQL</button><button data-s="html">HTML</button></div>
+<div class="box" aria-live="polite"><h3 id="st"></h3><p id="sd"></p><pre><code id="sc"></code></pre></div></section>
+<section id="services"><h2>What I can help with</h2>
+<div class="box"><h3>Simple web pages</h3><p>Personal pages, portfolios and small business pages in HTML.</p></div>
+<div class="box"><h3>Small Python scripts</h3><p>Automating repeated tasks such as tidying lists or renaming files.</p></div>
+<div class="box"><h3>Database questions</h3><p>Writing SQL to find, filter and summarise records.</p></div>
+<div class="box"><h3>Working with AI tools</h3><p>Drafting, explaining and debugging with AI, then checking the result.</p></div></section>
+<section id="process"><h2>How I approach a task</h2>
+<div class="box"><h3>1. Understand</h3><p>Find out what is needed, who it is for and when.</p></div>
+<div class="box"><h3>2. Plan</h3><p>Split the work into small steps and pick the right skill.</p></div>
+<div class="box"><h3>3. Build</h3><p>Write the code or draft, using AI tools where they help.</p></div>
+<div class="box"><h3>4. Check</h3><p>Test it, read the output and fix mistakes.</p></div>
+<div class="box"><h3>5. Share</h3><p>Hand it over with a short note on how to use it.</p></div>
+</section>
+<section id="examples"><h2>Code examples</h2>
+<div class="box"><h3>Python: total a list</h3><pre><code>marks = [72, 88, 95]
+print(sum(marks) / len(marks))</code></pre></div>
+<div class="box"><h3>SQL: count by group</h3><pre><code>SELECT city, COUNT(*)
+FROM students
+GROUP BY city;</code></pre></div>
+<div class="box"><h3>HTML: a list</h3><pre><code>&lt;ul&gt;
+  &lt;li&gt;Python&lt;/li&gt;
+  &lt;li&gt;SQL&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<div class="box"><h3>AI prompt</h3><pre><code>Explain this query line by line,
+then suggest one improvement.</code></pre></div>
+</section>
+<section id="habits"><h2>Using AI tools well</h2>
+<div class="box"><h3>Ask clearly</h3><p>Give the goal, the background and an example.</p></div>
+<div class="box"><h3>Verify</h3><p>AI can be wrong, so test code and check facts.</p></div>
+<div class="box"><h3>Protect data</h3><p>Keep passwords and private details out of prompts.</p></div>
+</section>
+<section id="demo"><h2>Try a demo</h2><p>Databases answer questions in a blink. Type a word and watch my skills table respond.</p>
+<label for="q">Search</label><input id="q" placeholder="Try: data">
+<div class="box"><table><thead><tr><th>Skill</th><th>Used for</th></tr></thead><tbody id="rows"><tr><td>AI tools</td><td>Writing and problem solving</td></tr><tr><td>Python</td><td>Scripts and data tasks</td></tr><tr><td>SQL</td><td>Finding data</td></tr><tr><td>HTML</td><td>Web pages</td></tr></tbody></table></div>
+<p id="count" role="status">4 results</p></section>
+<section id="projects"><h2>Projects</h2>
+<div class="box"><h3>This portfolio</h3><p>A one-page site built with AI help, stored on GitHub and hosted on Vercel.</p></div></section>
+<section id="faq"><h2>Common questions</h2>
+<details><summary>What do you work with?</summary><p>AI tools, Python, SQL and HTML.</p></details>
+<details><summary>How do I contact you?</summary><p>Use the form below or email me directly.</p></details>
+<details><summary>What should I include in a message?</summary><p>What you need, any deadline and an example if you have one.</p></details></section>
+<section id="words"><h2>Simple meanings</h2>
+<details><summary>What is Python?</summary><p>A programming language known for readable code.</p></details>
+<details><summary>What is SQL?</summary><p>The language used to work with databases.</p></details>
+<details><summary>What is HTML?</summary><p>The markup that gives a web page its structure.</p></details>
+<details><summary>What is a prompt?</summary><p>The instruction you give an AI tool.</p></details>
+</section>
+<section id="contact"><h2>Got an idea? Let’s talk</h2>
+<p>Tell me what you want to build or fix. A few lines are enough to start.</p>
+<label for="who">Your name</label><input id="who">
+<label for="msg">Message</label><textarea id="msg" rows="4"></textarea>
+<a class="btn" id="send" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@Gmail.com">Open in Gmail</a></section>
+</main>
+</div>
+<script>
+{
+  const bar=document.getElementById('bar'),up=document.getElementById('top'),links=[...document.querySelectorAll('nav a')];
+  const update=()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?scrollY/max*100:0)+'%';
+    up.hidden=scrollY<500;
+    let now=links[0];
+    links.forEach(a=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)now=a});
+    links.forEach(a=>a.classList.toggle('now',a===now));
+  };
+  addEventListener('scroll',update,{passive:true});update();
+  up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+}
+{
+  const cv=document.getElementById('net'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const pts=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),a:Math.random()-.5,b:Math.random()-.5}));
+  let t=0;
+  function size(){cv.width=innerWidth;cv.height=innerHeight;if(still)draw()}
+  function line(a,b,c,d,o){g.globalAlpha=o;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+  function draw(){
+    const W=cv.width,H=cv.height,top=H*.68;
+    g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle='#00f0ff';t=(t+.004)%1;
+    for(let i=0;i<12;i++){const d=((i+t)/12)**2;line(0,top+d*(H-top),W,top+d*(H-top),d*.4)}
+    for(let i=-10;i<=10;i++)line(W/2+i*W*.02,top,W/2+i*W*.2,H,.18);
+    pts.forEach((p,i)=>{
+      p.x=(p.x+p.a*.0012+1)%1;p.y=(p.y+p.b*.0012+1)%1;
+      g.globalAlpha=.7;g.fillRect(p.x*W-1.5,p.y*H-1.5,3,3);
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot((p.x-q.x)*W,(p.y-q.y)*H);if(d<130)line(p.x*W,p.y*H,q.x*W,q.y*H,(1-d/130)*.35)}
+    });
+  }
+  addEventListener('resize',size);size();
+  if(!still)(function loop(){draw();requestAnimationFrame(loop)})();
+}
+const $=id=>document.getElementById(id);
+const info={ai:['AI tools','Asking clear questions and checking the answers before using them.','Explain this error and suggest a fix.'],py:['Python','A readable language for scripts and data tasks.','names = ["asha", "ravi"]\nprint([n.title() for n in names])'],sql:['SQL','The language for asking databases questions.','SELECT name FROM students\nWHERE marks > 80;'],html:['HTML','The structure behind every web page.','<h1>Hello</h1>\n<p>My first page.</p>']};
+const tabs=document.querySelectorAll('[data-s]');
+function show(k){[$('st').textContent,$('sd').textContent,$('sc').textContent]=info[k];tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));show('ai');
+$('q').addEventListener('input',e=>{let n=0;for(const r of $('rows').children){r.hidden=!r.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());if(!r.hidden)n++}$('count').textContent=n+(n===1?' result':' results')});
+function link(){$('send').href='https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@Gmail.com&su='+encodeURIComponent('Portfolio enquiry '+$('who').value)+'&body='+encodeURIComponent($('msg').value)}
+$('who').addEventListener('input',link);$('msg').addEventListener('input',link);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+['{ }','</>','\u2726','SQL','\u25CB','Py'].forEach((t,i)=>{const s=document.createElement('span');s.className='float';s.textContent=t;s.setAttribute('aria-hidden','true');s.style.cssText=`left:${8+i*16}%;top:${i%2?15:70}%;animation-delay:-${i}s`;document.body.appendChild(s)});
+if(!calm&&'IntersectionObserver' in window){
+  const arrow='<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;right:-14px;bottom:-14px"><path d="M2 2l7 18 3-8 8-3z" fill="#000" stroke="#00f0ff" stroke-width="1.5"/></svg>';
+  function carry(slot,i){
+    const r=slot.getBoundingClientRect();
+    if(!r.width||r.bottom<0||r.top>innerHeight){slot.style.visibility='';return}
+    const f=document.createElement('span'),cs=getComputedStyle(slot);
+    f.className='fx';f.setAttribute('aria-hidden','true');f.textContent=slot.textContent;
+    f.style.cssText=`left:${r.left}px;top:${r.top}px;font:${cs.font};line-height:${r.height}px;color:${cs.color}`;
+    f.style.webkitTextStroke=cs.webkitTextStroke;f.style.textShadow=cs.textShadow;
+    f.insertAdjacentHTML('beforeend',arrow);
+    document.body.appendChild(f);
+    const x=(i%2?innerWidth:-150)-r.left,y=(i%3?innerHeight:-50)-r.top;
+    f.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:450,easing:'ease-out'}).onfinish=()=>{slot.style.visibility='';f.remove()};
+  }
+  const words=new Map();
+  const timers=new Map();
+  const seen=new IntersectionObserver(list=>list.forEach((x,j)=>{
+    const slots=words.get(x.target);
+    (timers.get(x.target)||[]).forEach(clearTimeout);
+    if(!x.isIntersecting){slots.forEach(s=>s.style.visibility='hidden');return}
+    timers.set(x.target,slots.map((s,i)=>setTimeout(()=>carry(s,i+j),j*60+i*55)));
+  }));
+  document.querySelectorAll('h1,h2,h3:not(#st),aside p,main p:not(#sd):not(#count):not(details p),nav a,button,.btn,summary,label,th,td,aside > a').forEach(el=>{
+    const slots=[],parts=el.textContent.trim().split(/\s+/);el.textContent='';
+    parts.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.style.visibility='hidden';el.append(s,i<parts.length-1?' ':'');slots.push(s)});
+    words.set(el,slots);seen.observe(el);
+  });
+}
+</script>
+</body>
+</html>
