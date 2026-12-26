@@ -7,8 +7,6 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23060c12%27/%3E%3Cpath d=%27M16 6l8 10-8 10-8-10z%27 fill=%27%232dd4bf%27/%3E%3C/svg%3E">
 
 <meta name="description" content="Portfolio of Sanjay Kumar. AI tools, Python, SQL and HTML for small automation, data tasks and simple web pages.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1069,6 +1067,516 @@ footer{
 .sfx-btn.muted{color:var(--mut)!important;border-color:rgba(148,163,184,.18)!important}
 
 .mode-tag{font-size:.76rem;font-weight:600;padding:.24rem .68rem;border-radius:999px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.3);color:var(--acc-bright)}
+
+
+/* =========================================================
+   SANJAY PORTFOLIO — CREATIVE DIRECTION / POLISH PASS
+   Built on the original layout. No external animation library.
+   ========================================================= */
+:root{
+  --bg:#070d13;
+  --bg-2:#0b151e;
+  --surface:rgba(13,25,35,.78);
+  --surface-strong:rgba(10,19,28,.96);
+  --ink:#f3f7f8;
+  --ink-soft:#c5d2d8;
+  --mut:#91a5af;
+  --acc:#0d9488;
+  --acc-bright:#4de0cc;
+  --acc-glow:#9af4e5;
+  --line:rgba(166,194,204,.13);
+  --line-strong:rgba(77,224,204,.34);
+  --radius:1.15rem;
+}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{
+  background:
+    radial-gradient(ellipse 70% 44% at 88% 3%,rgba(20,128,120,.12),transparent 66%),
+    radial-gradient(ellipse 60% 42% at 4% 48%,rgba(20,91,118,.10),transparent 68%),
+    #070d13;
+  letter-spacing:.008em;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(155,210,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(155,210,210,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,#000,transparent 78%);
+}
+.topbar{background:rgba(7,13,19,.76);border-bottom-color:rgba(166,194,204,.11)}
+.topbar.scrolled{background:rgba(7,13,19,.94);box-shadow:0 12px 36px rgba(0,0,0,.26)}
+.shell{gap:clamp(1.5rem,3.4vw,3.2rem)}
+aside{padding-top:2.6rem}
+main{padding-top:2.2rem}
+section{padding:clamp(3rem,5vw,4.6rem) 0}
+section::after{opacity:.58}
+h1,h2,h3{letter-spacing:-.025em}
+h2{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.12}
+section>div.reveal:first-child{margin-bottom:1.45rem}
+.badge{letter-spacing:.13em;background:rgba(45,212,191,.075);border-color:rgba(77,224,204,.2)}
+/* Hero: a true two-column composition. Art is in normal document flow. */
+#about .hero-card{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);
+  align-items:center;
+  gap:clamp(.5rem,2vw,1.8rem);
+  min-height:510px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(77,224,204,.2);
+  border-radius:1.45rem;
+  background:
+    radial-gradient(ellipse at 82% 48%,rgba(32,160,145,.13),transparent 39%),
+    linear-gradient(135deg,rgba(13,29,39,.98),rgba(7,15,23,.98) 70%);
+  box-shadow:0 30px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055);
+}
+#about .hero-card::before{
+  opacity:.36;
+  animation:spinBeam 13s linear infinite;
+}
+#about .hero-card::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(45,212,191,.045) 68%,transparent 100%);
+}
+#about .beam-card-inner{
+  z-index:2;min-width:0;width:100%;padding:clamp(1.45rem,3vw,2.65rem);
+  background:transparent;border-radius:inherit;
+}
+#about .hero-headline{
+  max-width:12ch;font-size:clamp(2.25rem,4.1vw,3.75rem);
+  line-height:1.04;letter-spacing:-.045em;margin:.25rem 0 1rem;
+  text-wrap:balance;
+}
+#about .hero-card p{max-width:48ch;font-size:1rem;line-height:1.75}
+#about .role-rotator{font-size:.88rem;letter-spacing:.025em}
+#about .hero-metrics{gap:.6rem;margin:1.35rem 0}
+#about .metric{
+  padding:.82rem .9rem;border-radius:.9rem;
+  background:rgba(5,14,21,.55);border-color:rgba(166,194,204,.13);
+}
+#about .metric-val{font-size:1.28rem}
+#about .metric-label{font-size:.72rem;line-height:1.4}
+#about .btn{min-height:44px;padding:.72rem 1.15rem}
+.hero-art{
+  position:relative;z-index:1;isolation:isolate;
+  width:100%;height:420px;min-width:0;overflow:hidden;
+  display:grid;place-items:center;perspective:900px;
+}
+.art-grid{
+  position:absolute;inset:8% 2%;
+  background-image:linear-gradient(rgba(108,211,202,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(108,211,202,.11) 1px,transparent 1px);
+  background-size:28px 28px;
+  transform:perspective(500px) rotateX(62deg) scale(1.25);
+  transform-origin:center 72%;opacity:.26;
+  mask-image:radial-gradient(ellipse at center,#000 10%,transparent 72%);
+}
+.art-orbit{
+  position:absolute;left:50%;top:47%;width:270px;height:270px;
+  border:1px solid rgba(101,231,213,.22);border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-24deg);
+  box-shadow:0 0 28px rgba(45,212,191,.045),inset 0 0 28px rgba(45,212,191,.035);
+}
+.orbit-two{width:330px;height:330px;transform:translate(-50%,-50%) rotateX(67deg) rotateZ(38deg);border-color:rgba(95,181,211,.18)}
+.orbit-three{width:215px;height:215px;transform:translate(-50%,-50%) rotateY(66deg) rotateZ(18deg);border-color:rgba(160,230,221,.14)}
+.art-orbit::after{
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;
+  top:12%;left:18%;background:#8ff4e4;box-shadow:0 0 16px 4px rgba(77,224,204,.42);
+}
+.orbit-two::after{top:72%;left:83%;width:6px;height:6px;background:#8edcf3;box-shadow:0 0 14px 3px rgba(80,190,230,.4)}
+.orbit-three::after{top:45%;left:-2%;width:5px;height:5px}
+.art-core{
+  position:relative;width:174px;height:174px;border-radius:34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;
+  transform:rotateX(9deg) rotateY(-13deg) rotateZ(-5deg);
+  background:linear-gradient(145deg,rgba(31,83,86,.86),rgba(8,23,33,.94) 58%,rgba(13,49,55,.9));
+  border:1px solid rgba(153,246,228,.46);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),inset -12px -14px 30px rgba(0,0,0,.25),0 28px 60px rgba(0,0,0,.42),0 0 55px rgba(45,212,191,.13);
+  animation:coreDrift 7s ease-in-out infinite;
+}
+.art-core::before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(177,255,239,.16);border-radius:26px;
+}
+.art-core::after{
+  content:"";position:absolute;inset:-8px;border:1px solid rgba(104,226,211,.14);border-radius:40px;
+  transform:translateZ(-20px);
+}
+.art-core span{
+  font-family:'Audiowide',sans-serif;font-size:3.55rem;line-height:1;
+  letter-spacing:-.08em;color:#e6fffa;
+  text-shadow:0 0 24px rgba(77,224,204,.38);
+}
+.art-core small{font:500 .48rem 'JetBrains Mono',monospace;letter-spacing:.15em;color:#a5d9d4}
+.art-core-shine{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 34%,transparent 70%,rgba(77,224,204,.08));
+}
+.art-tag{
+  position:absolute;z-index:3;display:flex;align-items:center;gap:.5rem;
+  padding:.52rem .75rem;border-radius:99px;
+  color:#d8f5f1;background:rgba(7,19,27,.82);
+  border:1px solid rgba(133,223,211,.22);
+  box-shadow:0 10px 28px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06);
+  font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.09em;
+  backdrop-filter:blur(12px);
+}
+.art-tag i{width:6px;height:6px;border-radius:50%;background:#66e4d0;box-shadow:0 0 10px #66e4d0}
+.tag-ai{top:14%;left:12%;animation:tagFloat 6s ease-in-out infinite}
+.tag-python{top:25%;right:7%;animation:tagFloat 7s ease-in-out -1.4s infinite}
+.tag-sql{bottom:24%;left:7%;animation:tagFloat 6.5s ease-in-out -2.1s infinite}
+.tag-web{bottom:15%;right:12%;animation:tagFloat 7.5s ease-in-out -3s infinite}
+.art-footnote{
+  position:absolute;bottom:5%;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.6rem;white-space:nowrap;
+  color:rgba(178,220,216,.56);font:500 .53rem 'JetBrains Mono',monospace;letter-spacing:.18em;
+}
+.footline{width:25px;height:1px;background:linear-gradient(90deg,transparent,#6fe5d5)}
+@keyframes coreDrift{0%,100%{transform:translateY(0) rotateX(9deg) rotateY(-13deg) rotateZ(-5deg)}50%{transform:translateY(-9px) rotateX(12deg) rotateY(-7deg) rotateZ(-2deg)}}
+@keyframes tagFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+/* Cards: one coherent material language and restrained interaction */
+.box,.metric,.faq-item,.project-card,.project,.skill-panel,.challenge-card,.contact-card{
+  border-color:rgba(166,194,204,.14);
+  box-shadow:0 12px 34px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.box{
+  background:linear-gradient(145deg,rgba(16,31,42,.84),rgba(9,19,28,.88));
+  border-radius:1rem;
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .35s ease;
+}
+.box:hover{
+  transform:translateY(-4px);
+  border-color:rgba(77,224,204,.3);
+  box-shadow:0 20px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.grid-3{gap:1rem}
+.grid-3 .box{padding:1.25rem}
+.skill-tabs button{transition:background .25s ease,color .25s ease,transform .25s ease}
+.skill-tabs button:hover{transform:translateY(-1px)}
+.marquee{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-item{border-color:rgba(77,224,204,.16);background:rgba(9,25,33,.58)}
+.btn-primary{background:linear-gradient(135deg,#0e756e,#159b8d);box-shadow:0 9px 24px rgba(13,148,136,.23)}
+.btn-ghost{background:rgba(255,255,255,.025)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--acc-glow);outline-offset:3px;
+}
+::selection{background:rgba(77,224,204,.28);color:#fff}
+/* Tablet and mobile: art moves below the copy, never over it. */
+@media(max-width:1050px){
+  #about .hero-card{grid-template-columns:minmax(0,1fr) minmax(235px,.78fr);min-height:460px}
+  .hero-art{height:350px}
+  .art-orbit{width:230px;height:230px}
+  .orbit-two{width:280px;height:280px}
+  .orbit-three{width:185px;height:185px}
+  .art-core{width:148px;height:148px}
+  .art-core span{font-size:3rem}
+}
+@media(max-width:760px){
+  #about .hero-card{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
+  #about .beam-card-inner{padding:1.55rem 1.35rem 1rem}
+  #about .hero-headline{max-width:13ch;font-size:clamp(2.25rem,9vw,3.35rem)}
+  .hero-art{height:290px;margin:0 auto .7rem;max-width:430px}
+  .art-orbit{width:220px;height:220px}
+  .orbit-two{width:270px;height:270px}
+  .orbit-three{width:175px;height:175px}
+  .art-core{width:142px;height:142px}
+  .tag-ai{left:10%;top:12%}.tag-python{right:8%;top:20%}
+  .tag-sql{left:8%;bottom:19%}.tag-web{right:10%;bottom:13%}
+  section{padding:2.8rem 0}
+  .grid-3{gap:.8rem}
+}
+@media(max-width:420px){
+  .hero-art{height:255px}
+  .art-orbit{width:190px;height:190px}
+  .orbit-two{width:235px;height:235px}
+  .orbit-three{width:150px;height:150px}
+  .art-core{width:125px;height:125px;border-radius:27px}
+  .art-core span{font-size:2.6rem}
+  .art-tag{font-size:.53rem;padding:.42rem .6rem}
+  .art-footnote{font-size:.44rem;letter-spacing:.12em}
+  #about .hero-metrics{gap:.42rem}
+  #about .metric{padding:.7rem .55rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .art-core,.art-tag,.art-orbit{animation:none!important}
+  .box,.btn,.skill-tabs button{transition:none!important}
+}
+
+
+/* BILLBOARD ART DIRECTION — bold scale, clear hierarchy, controlled motion */
+:root{
+  --bg:#08090a;
+  --bg-2:#101214;
+  --surface:rgba(20,22,24,.82);
+  --surface-strong:rgba(14,16,17,.96);
+  --ink:#f5f5ef;
+  --ink-soft:#d0d2c9;
+  --mut:#9b9f96;
+  --acc:#b7f34a;
+  --acc-bright:#d4ff70;
+  --acc-glow:#efffa9;
+  --line:rgba(245,245,239,.13);
+  --line-strong:rgba(183,243,74,.48);
+  --pill-bg:rgba(183,243,74,.11);
+  --radius:1.1rem;
+}
+body{
+  background:#08090a;
+  font-family:'Chakra Petch',system-ui,sans-serif;
+  letter-spacing:0;
+}
+.bg-aurora{
+  background:
+    radial-gradient(ellipse 52% 42% at 88% 8%,rgba(183,243,74,.12),transparent 68%),
+    radial-gradient(ellipse 42% 42% at 0% 78%,rgba(183,243,74,.055),transparent 70%),
+    linear-gradient(180deg,#101214 0%,#08090a 58%,#060707 100%);
+}
+.orb-1{opacity:.34}
+.orb-2{opacity:.22}
+.orb-3{opacity:.16}
+.bg-grain{opacity:.025}
+.topbar{
+  background:rgba(8,9,10,.84);
+  border-bottom:1px solid rgba(245,245,239,.11);
+  backdrop-filter:blur(18px);
+}
+.brand{font-family:'Audiowide',sans-serif;letter-spacing:.09em}
+.brand-dot{background:var(--acc);box-shadow:0 0 18px rgba(183,243,74,.7)}
+.topnav a:hover,.side-links a:hover{color:var(--acc-bright)}
+.cta-pill,.btn-primary{
+  color:#10130b!important;background:var(--acc)!important;
+  border-color:var(--acc)!important;box-shadow:0 8px 28px rgba(183,243,74,.16);
+}
+.shell{
+  max-width:88rem;
+  grid-template-columns:15rem minmax(0,1fr);
+  gap:clamp(1.6rem,3vw,3.8rem);
+}
+aside{padding-top:3rem}
+aside h1{
+  font-family:'Audiowide',sans-serif;
+  font-size:clamp(1.55rem,2.3vw,2.15rem);
+  line-height:1.16;letter-spacing:-.055em;
+}
+.badge{
+  border-color:rgba(183,243,74,.32)!important;
+  background:rgba(183,243,74,.075)!important;
+  color:var(--acc-bright)!important;
+}
+section{padding:clamp(2.6rem,5vw,4.5rem) 0}
+#about{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(17rem,.9fr);
+  align-items:center;
+  column-gap:clamp(1rem,2vw,2rem);
+  padding-top:clamp(2rem,4vw,3.6rem);
+}
+#about .hero-card{grid-column:1;grid-row:1;z-index:2}
+#about .hero-art{grid-column:2;grid-row:1;min-height:450px;height:100%;max-height:560px}
+#about .marquee{grid-column:1/-1;grid-row:2}
+.hero-card{
+  border-radius:1.5rem;
+  background:linear-gradient(135deg,rgba(183,243,74,.68),rgba(245,245,239,.1) 24%,rgba(245,245,239,.08) 75%,rgba(183,243,74,.4));
+  box-shadow:0 32px 90px rgba(0,0,0,.48);
+}
+.beam-card::before{
+  background:conic-gradient(from var(--beam-angle),transparent 0%,transparent 70%,var(--acc) 82%,var(--acc-glow) 88%,transparent 96%);
+  opacity:.58;
+}
+.beam-card-inner{
+  border-radius:calc(1.5rem - 1px);
+  background:linear-gradient(145deg,rgba(23,26,25,.98),rgba(11,13,13,.99));
+  padding:clamp(1.5rem,3vw,2.8rem);
+}
+.role-rotator{
+  color:var(--acc-bright);
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:.78rem;
+  font-weight:700;
+}
+.hero-headline{
+  max-width:12ch;
+  font-family:'Audiowide','Chakra Petch',sans-serif;
+  font-size:clamp(2.35rem,5vw,4.8rem);
+  line-height:.99;
+  letter-spacing:-.075em;
+  text-wrap:balance;
+  margin:.35rem 0 1.25rem;
+}
+.hero-card p{max-width:39rem;font-size:1rem;line-height:1.65;color:#d2d5ca}
+.hero-metrics{gap:.55rem}
+.metric{
+  background:rgba(255,255,255,.035);
+  border-color:rgba(245,245,239,.12);
+  border-radius:.7rem;
+}
+.metric-val{color:var(--acc-bright)}
+.metric-label{text-transform:uppercase;letter-spacing:.1em;font-size:.68rem}
+.hero-art{
+  border-radius:1.5rem;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(183,243,74,.13),transparent 42%),
+    linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+  border:1px solid rgba(245,245,239,.1);
+}
+.hero-art::before{
+  content:"MAKE\\A IT WORK";
+  white-space:pre;
+  position:absolute;z-index:0;left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(-90deg);
+  font-family:'Audiowide',sans-serif;
+  font-size:clamp(2.4rem,5.4vw,5.3rem);
+  line-height:.92;letter-spacing:-.1em;
+  color:rgba(245,245,239,.055);
+  text-align:center;pointer-events:none;
+}
+.art-grid{
+  opacity:.28;
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse,black 15%,transparent 75%);
+}
+.art-core{
+  width:clamp(145px,15vw,205px);height:clamp(145px,15vw,205px);
+  border-radius:28px;
+  background:linear-gradient(145deg,#d8ff86 0%,#8bbd34 30%,#20291a 31%,#111612 100%);
+  border:1px solid rgba(239,255,169,.72);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -14px -16px 30px rgba(0,0,0,.42),0 32px 80px rgba(0,0,0,.6),0 0 70px rgba(183,243,74,.2);
+  animation:coreDrift 8s ease-in-out infinite;
+}
+.art-core span{
+  color:#f5ffe5;text-shadow:0 4px 18px rgba(0,0,0,.45);
+  font-family:'Audiowide',sans-serif;font-size:3.7rem;letter-spacing:-.1em;
+}
+.art-core small{color:#e4f7c8;font-size:.52rem;letter-spacing:.15em}
+.art-orbit{border-color:rgba(212,255,112,.4)!important}
+.art-tag{
+  background:rgba(12,15,12,.92);
+  border:1px solid rgba(183,243,74,.35);
+  color:#eaffc8;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+}
+.art-tag i{background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.art-footnote{color:#b8c0ac}
+.marquee{
+  border-color:rgba(183,243,74,.24);
+  background:rgba(183,243,74,.045);
+}
+.marquee-item{color:#d7e6bd}
+.marquee-item::before{color:var(--acc)}
+h2:not(.hero-headline){
+  font-family:'Audiowide','Chakra Petch',sans-serif;
+  letter-spacing:-.045em;
+}
+h3{letter-spacing:-.025em}
+.box,.metric,.status-card,.faq-item,.project-card{
+  border-color:rgba(245,245,239,.12);
+  background-color:rgba(255,255,255,.025);
+}
+.box:hover,.project-card:hover,.metric:hover{
+  border-color:rgba(183,243,74,.42);
+  box-shadow:0 18px 42px rgba(0,0,0,.22);
+}
+.step-num,.idx,.ist-clock{color:var(--acc-bright)}
+a{transition:color .2s ease,border-color .2s ease,background .2s ease}
+::selection{background:var(--acc);color:#10130b}
+#top{background:var(--acc);color:#10130b}
+@media(max-width:58rem){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  aside{position:static;padding:1.5rem 0 .25rem}
+  #about{grid-template-columns:minmax(0,1fr);row-gap:1.2rem}
+  #about .hero-card{grid-column:1;grid-row:1}
+  #about .hero-art{grid-column:1;grid-row:2;min-height:340px;height:340px}
+  #about .marquee{grid-column:1;grid-row:3}
+}
+@media(max-width:38rem){
+  .hero-headline{font-size:clamp(2.25rem,12vw,3.5rem)}
+  #about .hero-art{height:300px;min-height:300px}
+  .beam-card-inner{padding:1.35rem}
+  .hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metric{padding:.7rem .55rem}
+  .metric-val{font-size:1.1rem}
+  .metric-label{font-size:.58rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .art-core{animation:none!important}
+}
+
+</style>
+
+<style id="portfolio-refinement">
+/* Final polish: typography, accessibility and compact screens */
+:focus-visible{outline:2px solid var(--acc-bright);outline-offset:4px}
+::selection{background:#2dd4bf;color:#061019}
+section[id]{scroll-margin-top:5.5rem}
+@media (max-width: 600px){
+  body{font-size:1rem;letter-spacing:0}
+  pre{max-width:100%;overflow-x:auto;white-space:pre}
+  input,textarea,button{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<style>
+#about .hero-card{align-self:stretch;display:flex;align-items:center}
+#about .hero-card .beam-card-inner{width:100%;padding:clamp(1.5rem,3.5vw,3.4rem)}
+#about .hero-headline{font-size:clamp(2.6rem,5.2vw,5rem);line-height:1.03;letter-spacing:-.055em;max-width:12ch;margin:.9rem 0 .7rem}
+#about .about-role{color:var(--acc-bright);font-size:.86rem;font-weight:600;letter-spacing:.035em;margin-bottom:1.3rem}
+#about .hero-card p{max-width:45ch;line-height:1.65;margin:.65rem 0}
+#about .hero-card .row{margin-top:1.5rem;gap:.7rem;flex-wrap:wrap}
+@media(max-width:700px){#about .hero-card .beam-card-inner{padding:1.5rem}#about .hero-headline{font-size:clamp(2.5rem,11vw,3.5rem)}}
+</style>
+<style>
+#projects .project-card{display:flex;flex-direction:column;gap:.65rem}
+#projects .project-foot{margin-top:auto}
+#projects .pv-preview{min-height:112px;padding:1rem 1.15rem;display:flex;flex-direction:column;justify-content:center;gap:.5rem;border:1px solid rgba(94,234,212,.22);border-radius:12px;background:linear-gradient(135deg,rgba(45,212,191,.13),rgba(15,23,42,.25));overflow:hidden}
+#projects .pv-label{font:600 .66rem/1.4 ui-monospace,monospace;letter-spacing:.12em;color:#80dfcf}
+#projects .pv-code,#projects .pv-pills{font:500 .8rem/1.5 ui-monospace,monospace;color:#dcece9}
+#projects .pv-line{display:block;width:65%;height:6px;border-radius:6px;background:#60c8b8}#projects .pv-line.short{width:40%;opacity:.55}
+#projects .project-card:focus-visible{outline:2px solid #5eead4;outline-offset:4px}
+#demo #pfb{line-height:1.55}
+</style>
+<style>
+#projects .project-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+#projects .project-card:hover,#projects .project-card:focus-visible{border-color:rgba(94,234,212,.65);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+#projects .pv-preview{min-height:132px;background:radial-gradient(ellipse at 90% 10%,rgba(45,212,191,.18),transparent 65%),#101c2b;border:1px solid rgba(94,234,212,.22);position:relative}
+#projects .pv-preview:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(255,255,255,.025) 20px 21px)}
+#projects .pv-code{white-space:pre-line;line-height:1.6} #projects .inspect-hint{color:var(--acc-bright);white-space:nowrap}
+#projModal .modal-panel{max-height:85vh;overflow:auto} #projModal .modal-section{border-top:1px solid rgba(148,163,184,.18);padding-top:.8rem}
+#projModal .modal-section p{line-height:1.65} #projModal .modal-close:focus-visible{outline:2px solid #5eead4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#projects .project-card{transition:none}}
+</style>
+<style>
+#projects .ps-intro{max-width:52ch;color:var(--muted,#a7b6c5);line-height:1.6}
+#projects .grid-2{gap:1.4rem}
+#projects .project-card{padding:1.15rem;gap:.85rem;border-radius:22px;background:linear-gradient(155deg,#172533,#101923);border:1px solid #30424d;transform:none}
+#projects .project-card:hover,#projects .project-card:focus-visible{border-color:#5eead4;box-shadow:0 16px 40px #0005}
+#projects .ps-art,#projModalPreview .ps-art{box-sizing:border-box;position:relative;overflow:hidden;min-height:210px;padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;border:1px solid #395653;border-radius:15px;background:radial-gradient(ellipse at 85% 0%,#22665e 0%,transparent 65%),linear-gradient(145deg,#172c36,#0b1723);color:#e6f4f1}
+#projects .ps-art:after{display:none}
+.ps-label{font:600 .65rem/1.4 ui-monospace,monospace;letter-spacing:.15em;color:#a2e9dc}
+.ps-window,.ps-terminal{border:1px solid #48606b;border-radius:12px;background:#0c1723;box-shadow:0 12px 24px #0005;padding:.85rem;max-width:100%;box-sizing:border-box}
+.ps-window{width:80%;align-self:center;display:flex;flex-direction:column;gap:.4rem}.ps-window i{font:10px monospace;color:#69d9c4}.ps-window strong{font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1.1}.ps-window small{color:#7ce6d1}
+.ps-terminal{font: .78rem/1.7 ui-monospace,monospace;overflow-wrap:anywhere}.ps-terminal small{color:#83d7c8;display:block;font-size:.72rem}.ps-terminal b{color:#72e2cc}.ps-table{display:grid;grid-template-columns:1fr 1fr;gap:0}.ps-table span{padding:.15rem .4rem;border-bottom:1px solid #30424d}.ps-table span:nth-child(-n+2){color:#83d7c8}.ps-steps{display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin:.5rem 0}.ps-steps span{background:#1b343b;padding:.4rem;border-radius:6px;line-height:1.3}
+#projects .project-card h3{font-size:1.35rem;letter-spacing:-.025em;margin:0}#projects .project-card p{margin:0;line-height:1.6}#projects .project-foot{padding-top:.8rem;border-top:1px solid #30424d;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}#projects .inspect-hint{opacity:1}
+@media(max-width:700px){#projects .ps-art{min-height:180px}#projects .project-card{padding:.9rem}}
+</style>
+<style id="portable-effects">
+/* Keep content visible even if observers or scripts are unavailable. */
+.reveal,.reveal.reveal-scale,.reveal.reveal-left,.reveal.from-top,.hero-intro{opacity:1;transform:none}
+.reveal.in-view{animation:portable-enter .65s ease-out both;animation-delay:0s}
+@keyframes portable-enter{from{transform:translateY(10px)}to{transform:translateY(0)}}
+.preloader{animation:portable-loader-exit .01s 4s forwards}
+@keyframes portable-loader-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+body.is-loading{overflow:auto}
+@media(prefers-reduced-motion:reduce){.reveal.in-view{animation:none}}
+</style>
+<noscript><style>.preloader{display:none!important}body.is-loading{overflow:auto}.hero-intro,.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+#code-lab{margin:3rem auto;padding:clamp(20px,4vw,48px);border:1px solid #285554;border-radius:24px;background:radial-gradient(ellipse at 75% 35%,#123e42,#09191e 65%);color:#e6f8f5;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;overflow:hidden;scroll-margin-top:90px}
+#code-lab h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05;margin:.7rem 0;color:#e6f8f5}#code-lab p{color:#b3cecb;line-height:1.6}#code-lab .lab-kicker{font:600 .75rem monospace;letter-spacing:.17em;color:#71e6cd}#code-lab button{border:1px solid #4a9f91;background:#123b3b;color:#caffef;padding:10px 16px;border-radius:30px;cursor:pointer;font:inherit}#code-lab button:focus-visible{outline:3px solid #8af4db;outline-offset:3px}
+#code-lab .lab-stage{height:340px;perspective:850px;display:grid;place-items:center;position:relative;isolation:isolate}#code-lab .lab-stack{width:190px;height:190px;position:relative;transform-style:preserve-3d;transform:rotateX(55deg) rotateZ(-32deg);transition:transform .7s}#code-lab .lab-layer{position:absolute;inset:0;border:1px solid #5ae4c6;border-radius:15px;background:linear-gradient(135deg,#194c51,#0d242c);box-shadow:0 0 20px #3be6c433,inset 0 0 14px #3be6c42b;display:grid;place-items:center;color:#a5ffe9;font:700 24px monospace;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s;transform:translateZ(var(--z))}#code-lab .lab-layer:after{content:'';position:absolute;left:5px;right:5px;bottom:-7px;height:6px;background:#26766c;transform:skewX(-35deg);border-radius:0 0 5px 5px}#code-lab .lab-layer:last-child{background:linear-gradient(140deg,#287a70,#14373d);font-size:46px}#code-lab .lab-stage:before{content:'';position:absolute;width:230px;height:80px;bottom:15px;border-radius:50%;background:#48eac0;filter:blur(35px);opacity:.18;z-index:-1}#code-lab .lab-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#code-lab .lab-status{font:12px monospace;color:#91b8b2;margin-top:12px}#code-lab.assembled .lab-layer{transform:translateZ(var(--compact))}#code-lab .lab-stage:hover .lab-stack{transform:rotateX(49deg) rotateZ(-25deg)}
+@media(max-width:720px){#code-lab{grid-template-columns:1fr}#code-lab .lab-stage{height:280px}}@media(prefers-reduced-motion:reduce){#code-lab *{transition:none!important}}
 </style>
 </head>
 <body class="is-loading">
@@ -1171,30 +1679,32 @@ footer{
     <section id="about" class="in-view">
       <div class="beam-card hero-card hero-intro" style="--d:.15s">
         <div class="beam-card-inner">
-          <span class="badge"><span class="idx">01</span> Overview</span>
-          <div class="role-rotator" aria-live="polite"><span id="typedRole">AI-Powered Automation</span><span class="caret" aria-hidden="true"></span></div>
-          <h2 class="hero-headline">Practical code, clear answers, small tools that work.</h2>
-          <p>Hi, I’m Sanjay Kumar. I help people turn ideas into small, working tools — using AI to explore options, Python to automate the repetitive parts, SQL to pull clear answers from data, and HTML to put results on screen.</p>
-          <p>My approach is simple: ask good questions, build something small, test it, then improve it. This page shows the skills behind that and how to reach me.</p>
-          <div class="hero-metrics">
-            <div class="metric">
-              <div class="metric-val" data-count="4">0</div>
-              <div class="metric-label">Core Tools</div>
-            </div>
-            <div class="metric">
-              <div class="metric-val" data-count="5">0</div>
-              <div class="metric-label">Step Workflow</div>
-            </div>
-            <div class="metric">
-              <div class="metric-val" data-count="15">0</div>
-              <div class="metric-label">Quiz Challenges</div>
-            </div>
-          </div>
+          <span class="badge"><span class="idx">01</span> ABOUT ME</span>
+          <h2 class="hero-headline">Hi, I’m Sanjay Kumar<span style="color:var(--acc-bright)">.</span></h2>
+          <div class="about-role">AI tools · Python · SQL · Web</div>
+          <p>I build practical digital tools that simplify everyday tasks, from automating files to turning data into clear reports.</p>
+          <p>I enjoy learning by building: breaking down problems, testing solutions and refining the details until they work.</p>
           <div class="row">
             <a class="btn btn-primary magnet" href="#contact">Get in Touch</a>
-            <a class="btn btn-ghost magnet" href="#demo">Play Challenge</a>
+            <a class="btn btn-ghost magnet" href="#projects">Explore Projects</a>
           </div>
         </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative 3D developer identity illustration">
+        <div class="art-grid" aria-hidden="true"></div>
+        <div class="art-orbit orbit-one" aria-hidden="true"></div>
+        <div class="art-orbit orbit-two" aria-hidden="true"></div>
+        <div class="art-orbit orbit-three" aria-hidden="true"></div>
+        <div class="art-core">
+          <div class="art-core-shine"></div>
+          <span>SK</span>
+          <small>BUILD · TEST · REFINE</small>
+        </div>
+        <div class="art-tag tag-ai"><i></i> AI TOOLS</div>
+        <div class="art-tag tag-python"><i></i> PYTHON</div>
+        <div class="art-tag tag-sql"><i></i> SQL</div>
+        <div class="art-tag tag-web"><i></i> WEB</div>
+        <div class="art-footnote"><span class="footline"></span><span>IDEAS INTO WORKING TOOLS</span></div>
       </div>
       <div class="marquee hero-intro" style="--d:.32s" aria-hidden="true">
         <div class="marquee-track">
@@ -1307,7 +1817,7 @@ then suggest one improvement.</code></pre>
       <div class="reveal">
         <span class="badge"><span class="idx">06</span> Challenge</span>
         <h2>Python Challenge</h2>
-        <p>15 varied questions every round — Python, SQL, HTML &amp; AI with fresh random values.</p>
+        <p>Practice Python, SQL, HTML and AI. Each answer includes an explanation; recent questions are avoided where possible.</p>
       </div>
       <div class="beam-card game-wrap reveal reveal-scale" style="--delay:.1s" id="gamebox">
         <div class="beam-card-inner">
@@ -1359,13 +1869,17 @@ then suggest one improvement.</code></pre>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="code-lab" aria-labelledby="lab-title"><div><span class="lab-kicker">INTERACTIVE / CODE LAB</span><h2 id="lab-title">Inside the build.</h2><p>Explore the layers behind a working digital tool: interface, logic, data and automation. Switch between an exploded view and the assembled stack.</p><div class="lab-controls"><button type="button" id="lab-toggle" aria-pressed="true">Assemble layers</button><button type="button" id="lab-spin">Rotate view</button></div><div class="lab-status" aria-live="polite" id="lab-status">VIEW / EXPLODED</div></div><div class="lab-stage" aria-hidden="true"><div class="lab-stack"><div class="lab-layer" style="--z:-72px;--compact:-24px">SQL</div><div class="lab-layer" style="--z:-24px;--compact:-16px">PY</div><div class="lab-layer" style="--z:24px;--compact:-8px">HTML</div><div class="lab-layer" style="--z:72px;--compact:0px">&lt;/&gt;</div></div></div></section>
+<script>(()=>{const lab=document.getElementById('code-lab'),toggle=document.getElementById('lab-toggle'),status=document.getElementById('lab-status'),stack=lab.querySelector('.lab-stack');let angle=0;toggle.addEventListener('click',()=>{const assembled=lab.classList.toggle('assembled');toggle.textContent=assembled?'Explode layers':'Assemble layers';toggle.setAttribute('aria-pressed',String(!assembled));status.textContent=assembled?'VIEW / ASSEMBLED':'VIEW / EXPLODED'});document.getElementById('lab-spin').addEventListener('click',()=>{angle+=45;stack.style.transform='rotateX(55deg) rotateZ('+(-32+angle)+'deg)'})})();</script>
+<section id="projects">
       <div class="reveal">
         <span class="badge"><span class="idx">07</span> Work</span>
-        <h2>Projects</h2>
+        <h2>Selected projects</h2>
+        <p class="ps-intro">A collection of practical builds, from web experiences to automation and data.</p>
       </div>
       <div class="grid-2">
         <div class="box tilt reveal project-card" tabindex="0" role="button" data-proj="portfolio" style="--delay:.04s">
+          <div class="pv-preview ps-art"><div class="ps-label">01 / WEB EXPERIENCE</div><div class="ps-window"><i>● ● ●</i><strong>Ideas into<br>working tools.</strong><small>● &nbsp; Explore projects</small></div></div>
           <h3>This portfolio</h3>
           <p>A one-page site built with plain HTML, CSS and JavaScript. Hosted on Vercel and stored on GitHub.</p>
           <div class="project-foot">
@@ -1374,6 +1888,7 @@ then suggest one improvement.</code></pre>
           </div>
         </div>
         <div class="box tilt reveal project-card" tabindex="0" role="button" data-proj="renamer" style="--delay:.10s">
+          <div class="pv-preview ps-art"><div class="ps-label">02 / AUTOMATION</div><div class="ps-terminal"><small>› python rename.py</small><div>photo_01.jpg <b>→</b> image_001.jpg</div><div>photo_02.jpg <b>→</b> image_002.jpg</div><small>✓ Preview complete</small></div></div>
           <h3>Python file renamer</h3>
           <p>A small script that batch-renames files in a folder using a simple naming pattern. Useful for tidying downloads or photo sets.</p>
           <div class="project-foot">
@@ -1382,6 +1897,7 @@ then suggest one improvement.</code></pre>
           </div>
         </div>
         <div class="box tilt reveal project-card" tabindex="0" role="button" data-proj="sqlsummary" style="--delay:.16s">
+          <div class="pv-preview ps-art"><div class="ps-label">03 / DATA REPORTING</div><div class="ps-terminal"><small>› Student summary</small><div class="ps-table"><span>City</span><span>Avg. marks</span><span>Chennai</span><span>86.5</span><span>Coimbatore</span><span>91.0</span></div></div></div>
           <h3>SQL student summary</h3>
           <p>Queries that group and summarise student marks by city and subject so reports can be generated quickly.</p>
           <div class="project-foot">
@@ -1390,6 +1906,7 @@ then suggest one improvement.</code></pre>
           </div>
         </div>
         <div class="box tilt reveal project-card" tabindex="0" role="button" data-proj="ainotes" style="--delay:.22s">
+          <div class="pv-preview ps-art"><div class="ps-label">04 / AI WORKFLOW</div><div class="ps-terminal"><small>› Debugging workflow</small><div class="ps-steps"><span>01<br>Error</span><b>→</b><span>02<br>Explain</span><b>→</b><span>03<br>Test</span></div><small>✓ Verify before applying</small></div></div>
           <h3>AI-assisted debugging notes</h3>
           <p>A short workflow using AI tools to explain errors, suggest fixes, and verify results before applying them.</p>
           <div class="project-foot">
@@ -1482,6 +1999,7 @@ then suggest one improvement.</code></pre>
     <span class="badge" id="projModalBadge">Case Study</span>
     <h3 id="projModalTitle" style="font-size:1.35rem;color:#fff;margin-right:2rem"></h3>
     <div class="project-meta" id="projModalTags" style="margin-top:.65rem"></div>
+    <div id="projModalPreview" aria-label="Illustrative project preview" style="margin-top:1rem"></div>
     <div class="modal-section"><h4>What it solves</h4><p id="projModalProblem"></p></div>
     <div class="modal-section"><h4>Approach</h4><p id="projModalApproach"></p></div>
     <div class="modal-section"><h4>Outcome</h4><p id="projModalOutcome"></p></div>
@@ -1523,8 +2041,8 @@ then suggest one improvement.</code></pre>
 
   /* 1b. Studio-clear Web Audio SFX engine (auto-unlock + compressor + clear volume) */
   const SFX_KEY = 'sk_sfx_muted_v1';
-  let sfxMuted = false;
-  try { sfxMuted = localStorage.getItem(SFX_KEY) === '1'; } catch {}
+  let sfxMuted = true;
+  try { sfxMuted = localStorage.getItem(SFX_KEY) !== '0'; } catch {}
   let audioCtx = null, masterNode = null;
   function initAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -2740,9 +3258,9 @@ then suggest one improvement.</code></pre>
     const el = $('quizBankInfo');
     if (!el) return;
     if (activeTrack === 'all') {
-      el.textContent = '15 quick questions across Python, SQL, HTML & AI — fresh values every round.';
+      el.textContent = '15 mixed problems across Python, SQL, HTML & AI. Recent questions are avoided.';
     } else {
-      el.textContent = `15 quick ${trackMeta[activeTrack].label} questions with fresh values every round.`;
+      el.textContent = `15 generated ${trackMeta[activeTrack].label} problems. Recent questions are avoided.`;
     }
   }
   function selectTrack(track) {
@@ -2760,36 +3278,120 @@ then suggest one improvement.</code></pre>
     document.fonts.ready.then(() => moveQuizSlider(quizTabs.find(b => b.getAttribute('aria-pressed') === 'true')));
   }
 
-  function buildQuizDeck(track = activeTrack, size = 15) {
-    const pool = getTrackPool(track);
-    const roundSize = Math.min(size, pool.length);
-    let seenIds = getSeen(track);
-    let unseen = pool.filter(t => !seenIds.includes(t.id));
-    if (unseen.length < roundSize) {
-      seenIds = [];
-      unseen = pool.slice();
-    }
-    let chosen;
-    if (track === 'all') {
-      const takeFrom = (lang, maxN) => shuffle(unseen.filter(t => t.lang === lang)).slice(0, maxN);
-      chosen = [
-        ...takeFrom('py', 6),
-        ...takeFrom('sql', 5),
-        ...takeFrom('html', 2),
-        ...takeFrom('ai', 2)
-      ];
-      if (chosen.length < roundSize) {
-        const pickedIds = new Set(chosen.map(t => t.id));
-        const extras = shuffle(unseen.filter(t => !pickedIds.has(t.id))).slice(0, roundSize - chosen.length);
-        chosen = chosen.concat(extras);
+  // Offline problem generators: each instance has a unique question and answer.
+  const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  function generatedProblem(lang) {
+    const n = rnd(10, 24), m = rnd(2, 9), k = rnd(2, 7);
+    let q, c = '', ans, why;
+    if (lang === 'py') {
+      switch (rnd(0, 4)) {
+        case 0:
+          q = 'What is printed?'; c = `a = list(range(${n}))\nprint(sum(x*x for x in a if x % ${m} == 0))`;
+          ans = Array.from({length:n}, (_,i)=>i).filter(x=>x%m===0).reduce((s,x)=>s+x*x,0);
+          why = `Only multiples of ${m} below ${n} are squared and summed.`; break;
+        case 1:
+          q = 'What is printed?'; c = `a = [${n}, ${m}]\nb = a\na.append(${k})\nb = b[:2]\nb[0] += ${k}\nprint(a)`;
+          ans = `[${n}, ${m}, ${k}]`; why = 'Slicing creates a new list; changing b afterward does not change a.';
+          return {lang,q,c,...makeOpts(ans,[`[${n+k}, ${m}, ${k}]`,`[${n}, ${m}]`,`[${n+k}, ${m}]`]),why};
+        case 2:
+          q = 'What is printed?'; c = `total = 0\nfor i in range(${n}):\n    if i % ${m} == 0:\n        continue\n    total += i\nprint(total)`;
+          ans = Array.from({length:n},(_,i)=>i).filter(x=>x%m!==0).reduce((a,b)=>a+b,0); why = 'The loop skips multiples of the divisor.'; break;
+        case 3:
+          q = 'What is printed?'; c = `def f(x):\n    return x * ${k} - ${m}\nprint(f(${n}) + f(${m}))`;
+          ans = (n+m)*k-2*m; why = 'Evaluate both function calls, then add their results.'; break;
+        default:
+          q = 'What is printed?'; c = `a = list(range(${n}))\nprint(a[${k}::${m}])`;
+          ans = '[' + Array.from({length:n},(_,i)=>i).filter(x=>x>=k&&(x-k)%m===0).join(', ') + ']';
+          return {lang,q,c,...makeOpts(ans,[`[${n}]`,`[${k}, ${k+m}, ${k+2*m}, ${k+3*m}]`,`[${k+m}]`]),why:'The slice starts at the given index and advances by the step, stopping before the list ends.'};
       }
-      chosen = chosen.slice(0, roundSize);
-    } else {
-      chosen = shuffle(unseen.slice()).slice(0, roundSize);
+    } else if (lang === 'sql') {
+      const rows = Array.from({length:4},()=>rnd(1,30));
+      rows[0] = Math.max(rows[0], m + 1);
+      switch(rnd(0,3)) {
+        case 0:
+          q = `A table scores has marks ${rows.join(', ')}. What does this query return?`;
+          c = `SELECT COUNT(*) FROM scores WHERE marks >= ${n};`;
+          ans = rows.filter(x=>x>=n).length; why = 'COUNT(*) counts only rows satisfying the WHERE condition.'; break;
+        case 1:
+          q = `A table scores has marks ${rows.join(', ')}. What is the result?`;
+          c = `SELECT SUM(marks) FROM scores WHERE marks > ${m};`;
+          ans = rows.filter(x=>x>m).reduce((a,b)=>a+b,0); why = 'Filter rows before summing.'; break;
+        case 2:
+          q = `A table has ${n} rows, of which ${m} have a NULL value in city. What does this return?`;
+          c = 'SELECT COUNT(city) FROM students;'; ans = n-m; why = 'COUNT(column) excludes NULL values.'; break;
+        default:
+          q = `A table has ${n} rows. A query returns ${m} rows per page using LIMIT ${m} OFFSET ${k}. How many rows are returned?`;
+          ans = Math.min(m,Math.max(0,n-k)); why = 'OFFSET skips rows and LIMIT caps the remaining result.';
+      }
+    } else if (lang === 'html') {
+      switch(rnd(0,3)) {
+        case 0:
+          q = 'How many list items are in this HTML?'; c = '<ul>\n' + Array.from({length:k},(_,i)=>`  <li>Item ${n+i}</li>`).join('\n') + '\n</ul>';
+          ans = k; why = 'Each li element represents one list item.'; break;
+        case 1:
+          q = `Which attribute correctly connects the label to the input?`;
+          c = `<label for="field${n}">Name</label>\n<input id="field${n}" type="text">`;
+          return {lang,q,c,...makeOpts(`for="field${n}" matches id="field${n}"`,[`type="text" matches for="field${n}"`,`Name matches the input type`,`The input must have no id`]),why:'The label for attribute matches the input id.'};
+        case 2:
+          q = `In this table, how many data cells are in the row?`;
+          c = `<tr>${Array.from({length:m},(_,i)=>`<td>${n+i}</td>`).join('')}</tr>`; ans=m; why='Each td is one data cell.'; break;
+        default:
+          q = `How many elements match the CSS selector .item in this snippet?`;
+          c = `<div>\n${Array.from({length:k},(_,i)=>`  <p class="${i%2===0?'item':'other'}">${n+i}</p>`).join('\n')}\n</div>`;
+          ans = Math.ceil(k/2); why='The class selector matches elements with class item.';
+      }
+    } else return null;
+    return {lang,q,c,...makeOpts(ans,[ans+1,ans+2,Math.max(0,ans-1),ans+3]),why};
+  }
+  const recentKey = 'sk_quiz_recent_v5';
+  let memoryRecent = [];
+  function readRecent() {
+    try { const x = JSON.parse(localStorage.getItem(recentKey) || '[]'); return Array.isArray(x) ? x : []; }
+    catch { return memoryRecent; }
+  }
+  function writeRecent(x) {
+    memoryRecent = x;
+    try { localStorage.setItem(recentKey, JSON.stringify(x)); } catch {}
+  }
+  function buildQuizDeck(track = activeTrack, size = 15) {
+    const recent = readRecent();
+    const used = new Set(recent), inRound = new Set(), result = [];
+    const signature = t => JSON.stringify([t.lang,t.q,t.c || '']);
+    const langs = track === 'all' ? ['py','sql','html','ai'] : [track];
+    const targets = track === 'all' ? Array.from({length:size}, (_,i) => langs[i % langs.length]) : Array(size).fill(track);
+    for (const lang of targets.slice(0,size)) {
+      let item = null;
+      for (let attempt=0; attempt<120; attempt++) {
+        let candidate;
+        if (lang === 'ai') {
+          const pool = allTemplates.filter(t=>t.lang==='ai');
+          const t = pool[rnd(0,pool.length-1)];
+          candidate = {...t.gen(),lang};
+        } else candidate = generatedProblem(lang);
+        if (!candidate) continue;
+        const id = signature(candidate);
+        if (!inRound.has(id) && !used.has(id)) { item=candidate; break; }
+      }
+      // AI has a finite authored bank: reuse only after its unseen questions run out.
+      if (!item && lang === 'ai') {
+        const pool = shuffle(allTemplates.filter(t=>t.lang==='ai').slice());
+        for (const t of pool) {
+          const candidate = {...t.gen(),lang};
+          if (!inRound.has(signature(candidate))) { item=candidate; break; }
+        }
+      }
+      if (!item) {
+        for (let attempt=0; attempt<300 && !item; attempt++) {
+          const pool = allTemplates.filter(t=>t.lang===lang);
+          const candidate = lang === 'ai' ? (pool.length ? {...pool[rnd(0,pool.length-1)].gen(),lang} : null) : generatedProblem(lang);
+          if (candidate && !inRound.has(signature(candidate))) item=candidate;
+        }
+      }
+      if (!item) continue;
+      const id=signature(item); inRound.add(id); used.add(id); result.push(item);
     }
-    saveSeen([...new Set(seenIds.concat(chosen.map(t => t.id)))], track);
-    updateUnseenLabel();
-    return shuffle(chosen).map(t => ({ ...t.gen(), lang: t.lang }));
+    writeRecent([...recent,...inRound].slice(-1500));
+    return shuffle(result);
   }
   selectTrack('py');
   const winWords = ['Nailed it!', 'Clean code!', 'Sharp!', 'Yes!', 'On fire!', 'Perfect!', 'Pro move!'];
@@ -3117,9 +3719,14 @@ then suggest one improvement.</code></pre>
     }
   };
   const projModal = $('projModal');
+  let projectTrigger = null;
   function openProject(key) {
     const d = projData[key];
     if (!d) return;
+    projectTrigger = document.activeElement;
+    const preview = document.querySelector(`[data-proj="${key}"] .pv-preview`);
+    $('projModalPreview').replaceChildren();
+    if (preview) { const copy = preview.cloneNode(true); copy.removeAttribute('aria-hidden'); $('projModalPreview').appendChild(copy); }
     $('projModalBadge').textContent = d.badge;
     $('projModalTags').innerHTML = d.tags.map(t => `<span>${escHtml(t)}</span>`).join('');
     $('projModalProblem').textContent = d.problem;
@@ -3128,10 +3735,11 @@ then suggest one improvement.</code></pre>
     sfx.open();
     projModal.classList.add('open');
     projModal.setAttribute('aria-hidden', 'false');
-    typeTextEl($('projModalTitle'), d.title, 30, 80);
+    $('projModalTitle').textContent = d.title;
+    $('projClose').focus();
   }
   function closeProject() {
-    if (projModal.classList.contains('open')) sfx.close();
+    if (projModal.classList.contains('open')) { sfx.close(); projectTrigger?.focus(); }
     projModal.classList.remove('open');
     projModal.setAttribute('aria-hidden', 'true');
   }
@@ -3141,6 +3749,7 @@ then suggest one improvement.</code></pre>
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(card.dataset.proj); }
     });
   });
+  projModal?.addEventListener('keydown', e => { if (e.key === 'Tab' && projModal.classList.contains('open')) { e.preventDefault(); $('projClose').focus(); } });
   $('projClose')?.addEventListener('click', closeProject);
   projModal?.addEventListener('click', e => { if (e.target === projModal) closeProject(); });
 
@@ -3152,9 +3761,9 @@ then suggest one improvement.</code></pre>
     { label: 'How I Work (5 Steps)', hint: '#process', run: () => location.hash = '#process' },
     { label: 'Code Examples', hint: '#examples', run: () => location.hash = '#examples' },
     { label: 'Using AI Tools Well', hint: '#habits', run: () => location.hash = '#habits' },
-    { label: 'Challenge: Python (45 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('py'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
-    { label: 'Challenge: SQL (45 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('sql'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
-    { label: 'Challenge: HTML (20 questions)', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('html'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: Python', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('py'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: SQL', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('sql'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
+    { label: 'Challenge: HTML', hint: 'Quiz', run: () => { location.hash = '#demo'; selectTrack('html'); setTimeout(() => { if (!$('gstart').hidden) startGame(); }, 300); } },
     { label: 'Projects', hint: '#projects', run: () => location.hash = '#projects' },
     { label: 'Common Questions (FAQ)', hint: '#faq', run: () => location.hash = '#faq' },
     { label: 'Glossary / Simple Meanings', hint: '#words', run: () => location.hash = '#words' },
@@ -3218,6 +3827,53 @@ then suggest one improvement.</code></pre>
       closeProject();
     }
   });
+})();
+</script>
+
+<style>
+#examples .copy-snippet {display:block;margin:8px 0 0 auto;padding:6px 13px;border:1px solid #407c79;border-radius:20px;background:#102a2c;color:#b8f8eb;font:inherit;font-size:.8rem;cursor:pointer}
+#examples .copy-snippet:focus-visible {outline:2px solid #70e9d1;outline-offset:3px}
+#read-progress {position:fixed;top:0;left:0;height:3px;width:0;background:#56dfc5;z-index:9999;pointer-events:none}
+</style>
+<script>
+(()=>{
+const bar=document.createElement('div');bar.id='read-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+let pending=false;function update(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';pending=false;}
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();
+document.querySelectorAll('#examples pre code').forEach(code=>{const b=document.createElement('button');b.type='button';b.className='copy-snippet';b.textContent='Copy code';code.parentElement.insertAdjacentElement('afterend',b);let timer;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(code);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected — press Ctrl+C'}clearTimeout(timer);timer=setTimeout(()=>b.textContent='Copy code',2200)});});
+})();
+</script>
+<style>
+#code-lab .lab-stage{background:radial-gradient(ellipse at 50% 65%,#1a4a49 0%,#10232c 45%,transparent 75%);border-radius:24px;overflow:hidden}
+#code-lab .lab-stage:before{z-index:0;pointer-events:none;animation:labGlow 3s ease-in-out infinite alternate}
+#code-lab .lab-stack{z-index:2}
+#code-lab .lab-stage .orbit{position:absolute;width:245px;height:245px;border:1px solid #58e7c65c;border-radius:50%;pointer-events:none;transform:rotateX(65deg) rotate(-20deg);box-shadow:0 0 16px #50e7c52b;animation:labOrbit 9s linear infinite}
+#code-lab .orbit:after{content:'';position:absolute;top:50%;left:-4px;width:8px;height:8px;border-radius:50%;background:#aaffea;box-shadow:0 0 15px #60ffd7}
+#code-lab .lab-layer{box-shadow:0 0 25px #3be6c455,inset 0 0 18px #3be6c433}
+#code-lab .lab-stage .spark{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#a1ffea;box-shadow:0 0 9px #4dfbd4;animation:labSpark 3s var(--delay) ease-in-out infinite;pointer-events:none}
+@keyframes labOrbit{from{transform:rotateX(65deg) rotate(0)}to{transform:rotateX(65deg) rotate(360deg)}}
+@keyframes labGlow{to{opacity:.35;transform:scale(1.2)}}
+@keyframes labSpark{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){#code-lab .orbit,#code-lab .spark,#code-lab .lab-stage:before{animation:none!important}}
+</style><script>
+(()=>{const stage=document.querySelector('#code-lab .lab-stage');if(!stage)return;const orbit=document.createElement('span');orbit.className='orbit';stage.prepend(orbit);[[14,28],[80,24],[20,73],[86,66],[48,10],[66,85]].forEach(([x,y],i)=>{const e=document.createElement('i');e.className='spark';e.style.setProperty('--x',x+'%');e.style.setProperty('--y',y+'%');e.style.setProperty('--delay',(-i*.45)+'s');stage.prepend(e)});})();
+</script>
+<style>
+/* Scroll reveal: content remains visible without JavaScript. */
+@media (prefers-reduced-motion: reduce){.cinematic-reveal{animation:none!important}}
+</style>
+<script>
+(()=>{
+ if(!('IntersectionObserver' in window)||!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const nodes=[...document.querySelectorAll('main section h2, #projects .ps-art, #code-lab .lab-stage')];
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  observer.unobserve(e.target);
+  const el=e.target;
+  if(el.matches('h2'))el.animate([{opacity:.35,translate:'0 22px',filter:'blur(5px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],{duration:650,easing:'cubic-bezier(.2,.75,.2,1)'});
+  else el.animate([{opacity:.55,scale:'.94',filter:'brightness(1.5)'},{opacity:1,scale:'1',filter:'brightness(1)'}],{duration:750,easing:'ease-out'});
+ }),{threshold:0.12});
+ nodes.forEach(el=>observer.observe(el));
 })();
 </script>
 </body>
