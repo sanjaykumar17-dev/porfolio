@@ -1624,8 +1624,8 @@ body.is-loading{overflow:auto}
       <a href="#about">Home</a>
       <a href="#skills">Skills</a>
       <a href="#process">Process</a>
-      <a href="#projects">Projects</a>
       <a href="#demo">Challenge</a>
+      <a href="#projects">Projects</a>
       <button type="button" class="cmd-trigger" id="cmdOpen" aria-label="Open quick search menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Quick Jump</span><kbd id="cmdKey">⌘K</kbd></button>
       <button type="button" class="sfx-btn" id="sfxToggle" aria-label="Mute sounds" title="Sound effects on">
         <svg id="sfxIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -2477,7 +2477,7 @@ then suggest one improvement.</code></pre>
   /* 7. Mouse-reactive constellation canvas + perspective grid */
   const cv = $('net'), g = cv.getContext('2d');
   const mouse = { x: -9999, y: -9999, active: false };
-  const pts = Array.from({ length: 44 }, () => ({
+  const pts = Array.from({ length: 26 }, () => ({
     x: Math.random(), y: Math.random(),
     vx: (Math.random() - .5) * 0.0007,
     vy: (Math.random() - .5) * 0.0007,
@@ -2486,7 +2486,7 @@ then suggest one improvement.</code></pre>
   let t = 0;
 
   function sizeCanvas() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
     cv.width = innerWidth * dpr;
     cv.height = innerHeight * dpr;
     cv.style.width = innerWidth + 'px';
@@ -2540,7 +2540,7 @@ then suggest one improvement.</code></pre>
   }
   addEventListener('resize', sizeCanvas);
   sizeCanvas();
-  if (!calm) (function loop() { drawNet(); requestAnimationFrame(loop); })();
+  if (!calm) { let lastNet=0; (function loop(now) { if (!document.hidden && now-lastNet>33) { lastNet=now; drawNet(); } requestAnimationFrame(loop); })(0); }
 
   /* 8. Smooth cursor glow follower + magnetic buttons + 3D tilt cards */
   if (finePointer && !calm) {
@@ -2619,7 +2619,6 @@ then suggest one improvement.</code></pre>
     } else if (card) {
       // Project card open sound handled by openProject()
     }
-    // No sound for ordinary page clicks or typing in inputs
 
     if (!btn || btn.disabled || btn.tagName === 'SUMMARY') return;
     const r = btn.getBoundingClientRect();
@@ -3211,17 +3210,6 @@ then suggest one improvement.</code></pre>
   ];
 
   // Unified 125-template pool (45 Python + 45 SQL + 20 HTML + 15 AI)
-
-  const shuf2=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const numModel=(id,lang,make)=>({id,lang,gen:()=>{const a=rand(3,18),b=rand(2,9),c=rand(2,7);const r=make(a,b,c);
-    return {q:r.q||'What is the result?',c:r.c||'',...makeOpts(r.ans,[r.ans+1,r.ans-1,r.ans+b,r.ans+2]),why:r.why};}});
-  const extra2Py=[numModel('py2_1','py',(a,b)=>({c:`print(${b} ** 2 + ${a})`,ans:b*b+a,why:'Square first, then add.'})),numModel('py2_2','py',(a,b,c)=>({c:`print((${a}+${b}+${c}) // 3)`,ans:Math.floor((a+b+c)/3),why:'Add all, then floor-divide by 3.'})),numModel('py2_3','py',a=>({c:`print(len([x for x in range(${a}) if x % 2 == 0]))`,ans:Math.ceil(a/2),why:'Count even numbers below the limit.'})),numModel('py2_4','py',(a,b)=>({c:`print(len("ab" * ${b}))`,ans:2*b,why:'Each repeat adds 2 characters.'})),numModel('py2_5','py',(a,b,c)=>({c:`print(sum(x*2 for x in [${a}, ${b}, ${c}]))`,ans:2*(a+b+c),why:'Double each item, then sum.'})),numModel('py2_6','py',(a,b)=>({c:`d = {"x": ${a}, "y": ${b}}\nprint(sum(d.values()))`,ans:a+b,why:'Sum of the dictionary values.'})),numModel('py2_7','py',(a,b)=>({c:`i = 0\nwhile i < ${a}:\n    i += ${b}\nprint(i)`,ans:Math.ceil(a/b)*b,why:'Loop stops at the first value not below the limit.'})),numModel('py2_8','py',(a,b)=>({c:`print(len("-".join(["a"] * ${b})))`,ans:2*b-1,why:'Letters plus dashes between them.'})),numModel('py2_9','py',(a,b,c)=>({c:`nums = [${a}, ${b}, ${c}]\nprint(max(nums) - min(nums))`,ans:Math.max(a,b,c)-Math.min(a,b,c),why:'Largest minus smallest.'})),numModel('py2_10','py',(a,b)=>({c:`print((${b} ** 3) % ${a})`,ans:(b**3)%a,why:'Cube first, then remainder.'}))];
-  const extra2Sql=[numModel('sql2_1','sql',(a,b)=>({q:`Marks: ${a}, ${a+b}, ${a-b}, ${a+2*b}. COUNT where marks > ${a}?`,c:`SELECT COUNT(*) FROM scores WHERE marks > ${a};`,ans:2,why:'Two marks are greater.'})),numModel('sql2_2','sql',(a,b,c)=>({q:`Marks: ${a}, ${b}, ${a+c}. SUM where marks >= ${a}?`,c:`SELECT SUM(marks) FROM scores WHERE marks >= ${a};`,ans:2*a+c,why:'Add only matching marks.'})),numModel('sql2_3','sql',(a,b)=>({q:`Marks: ${a}, ${a+b}. AVG rounded down?`,c:'SELECT AVG(marks) FROM scores;',ans:a+Math.floor(b/2),why:'Mean of the two marks.'})),numModel('sql2_4','sql',(a,b)=>({q:`${a+b} rows, LIMIT ${b} OFFSET ${a}. Rows returned?`,c:`SELECT * FROM t LIMIT ${b} OFFSET ${a};`,ans:b,why:'Enough rows remain after offset.'})),numModel('sql2_5','sql',(a,b)=>({q:`${a} students in ${b} cities. GROUP BY city returns?`,c:'SELECT city, COUNT(*) FROM students GROUP BY city;',ans:b,why:'One row per city.'})),numModel('sql2_6','sql',(a,b)=>({q:`${b} unique cities among ${a} rows. COUNT(DISTINCT city)?`,c:'SELECT COUNT(DISTINCT city) FROM students;',ans:b,why:'Count unique cities only.'})),numModel('sql2_7','sql',(a,b)=>({q:`Marks: ${a-b}, ${a}, ${a+b}, ${a+2*b}. BETWEEN ${a} AND ${a+b}?`,c:`SELECT COUNT(*) FROM scores WHERE marks BETWEEN ${a} AND ${a+b};`,ans:2,why:'Endpoints are included.'})),numModel('sql2_8','sql',(a,b)=>({q:`${a+b} rows, DELETE removes ${b}. Rows left?`,c:'DELETE FROM t WHERE id <= '+b+';',ans:a,why:'Subtract deleted rows.'})),numModel('sql2_9','sql',(a,b)=>({q:`Marks: ${a}, ${a+b}, ${a-b}. MAX - MIN?`,c:'SELECT MAX(marks)-MIN(marks) FROM scores;',ans:2*b,why:'Highest minus lowest.'})),numModel('sql2_10','sql',(a,b)=>({q:`${b} cities have counts above ${a}. HAVING COUNT(*) > ${a} keeps?`,c:`SELECT city FROM students GROUP BY city HAVING COUNT(*) > ${a};`,ans:b,why:'Only groups passing HAVING stay.'}))];
-  const tagData='paragraph|<p>;a section box|<div>;inline span|<span>;an image|<img>;a form|<form>;a dropdown|<select>;a dropdown option|<option>;a table|<table>;a header cell|<th>;a data cell|<td>;page header|<header>;main content|<main>;an article|<article>;a sidebar|<aside>;a figure|<figure>;a figure caption|<figcaption>;a video|<video>;audio|<audio>;a progress bar|<progress>;details disclosure|<details>;details summary|<summary>;highlighted text|<mark>;small print|<small>;emphasised text|<em>;a block quote|<blockquote>;inline code|<code>;preformatted text|<pre>;a horizontal rule|<hr>;a checkbox|<input type="checkbox">;a date input|<input type="date">;a range slider|<input type="range">;a submit input|<input type="submit">;a list item|<li>;a definition list|<dl>;a canvas|<canvas>'.split(';').map(x=>x.split('|'));
-  const extra2Html=tagData.map(([what,tag],i)=>({id:'html2_'+i,lang:'html',gen:()=>({q:'Which tag creates '+what+'?',c:'',...makeOpts(tag,shuf2(tagData.filter(t=>t[1]!==tag)).slice(0,3).map(t=>t[1])),why:tag+' is used for '+what+'.'})}));
-  const aiData=[['What should you include so AI matches your style?','An example of the style you want'],['AI gives a wrong library name. What do you do?','Check the official documentation'],['Best first step for a big AI coding task?','Split it into small testable steps'],['How do you get shorter AI answers?','State the length limit in the prompt'],['What does temperature control in AI models?','How random or creative answers are'],['Why paste the full error traceback?','It shows exactly where code failed'],['What is a system prompt?','Instructions that set overall AI behaviour'],['How to make AI output a table?','Ask for a table with named columns'],['AI code works but is messy. Next prompt?','Ask it to refactor without changing behaviour'],['What should you never trust without checking?','Dates, prices and statistics from AI'],['Why give AI your existing code style?','So new code matches your project'],['What is prompt chaining?','Feeding one AI output into the next prompt'],['How do you debug AI code that fails silently?','Add prints and test small pieces'],['What makes a good AI summary prompt?','Audience, length and key points to keep'],['Why ask AI for alternatives?','To compare approaches before choosing'],['What is few-shot prompting?','Giving examples before the real task'],['How to keep AI answers consistent?','Reuse the same instructions each time'],['What do you do with AI-generated passwords?','Never use them; use a password manager'],['Why specify the programming language version?','Syntax and libraries differ by version'],['What is the safest way to use AI SQL?','Test it on sample data first'],['How do you ask AI to teach, not just answer?','Ask for explanation plus a practice question'],['What should a prompt for a bug fix contain?','Code, error, expected and actual result'],['Why limit AI to one file at a time?','Smaller scope means fewer mistakes'],['What is context window?','How much text the AI can consider at once'],['How to get AI to cite sources?','Ask for sources and verify each link'],['What does "act as a reviewer" prompt do?','Makes AI critique instead of create'],['Why re-run AI code after every change?','To catch new bugs early'],['What is a hallucinated function?','A function AI invented that does not exist'],['How to phrase constraints for AI?','List must-haves and must-nots clearly'],['What should you save from a good AI session?','The prompt that worked, for reuse'],['Why ask AI what could go wrong?','It surfaces edge cases you missed'],['What is zero-shot prompting?','Asking without giving any examples'],['How do you make AI explain simply?','Name the audience, like "for a beginner"'],['What to do if AI refuses a safe request?','Rephrase with clearer legitimate context'],['Why compare two AI answers?','Differences reveal uncertain points'],['What is the best use of AI in learning?','Hints and explanations, then practise yourself'],['How to prompt for a checklist?','Ask for numbered steps with checkboxes'],['What should you remove before sharing logs with AI?','Tokens, passwords and personal data'],['Why give AI a deadline in a plan prompt?','It prioritises tasks realistically'],['What does "be concise" change?','Answer length and detail level']];
-  const aiWrong=['Just accept the first answer','Share your passwords for context','Never test the result','Use the longest prompt possible','Copy it without reading','Ask the same thing louder'];
-  const extra2Ai=aiData.map(([q,ans],i)=>({id:'ai2_'+i,lang:'ai',gen:()=>({q,c:'',...makeOpts(ans,shuf2(aiWrong).slice(0,3)),why:ans+'.'})}));
   const allTemplates = [
     ...pyTemplates.map(t => ({ ...t, lang: 'py' })),
     ...extraPyTemplates,
@@ -3230,8 +3218,7 @@ then suggest one improvement.</code></pre>
     ...htmlTemplates,
     ...extraHtmlTemplates,
     ...aiTemplates,
-    ...extraAiTemplates,
-    ...extra2Py, ...extra2Sql, ...extra2Html, ...extra2Ai
+    ...extraAiTemplates
   ];
   const topicLabels = { py: 'Python', sql: 'SQL', html: 'HTML', ai: 'AI Tools' };
 
@@ -3352,7 +3339,7 @@ then suggest one improvement.</code></pre>
     } else return null;
     return {lang,q,c,...makeOpts(ans,[ans+1,ans+2,Math.max(0,ans-1),ans+3]),why};
   }
-  const recentKey = 'sk_quiz_recent_v7';
+  const recentKey = 'sk_quiz_recent_v5';
   let memoryRecent = [];
   function readRecent() {
     try { const x = JSON.parse(localStorage.getItem(recentKey) || '[]'); return Array.isArray(x) ? x : []; }
@@ -3363,36 +3350,44 @@ then suggest one improvement.</code></pre>
     try { localStorage.setItem(recentKey, JSON.stringify(x)); } catch {}
   }
   function buildQuizDeck(track = activeTrack, size = 15) {
-    const seenIds = new Set(readRecent());
-    const targets = track === 'all' ? Array.from({length:size},(_,i)=>['py','sql','html','ai'][i%4]) : Array(size).fill(track);
-    const queues = {};
-    for (const lang of [...new Set(targets)]) {
-      const pool = shuf2(allTemplates.filter(t => t.lang === lang));
-      queues[lang] = [...pool.filter(t => !seenIds.has(t.id)), ...pool.filter(t => seenIds.has(t.id))];
-    }
-    const result = [], usedNow = [];
-    for (const lang of targets) {
+    const recent = readRecent();
+    const used = new Set(recent), inRound = new Set(), result = [];
+    const signature = t => JSON.stringify([t.lang,t.q,t.c || '']);
+    const langs = track === 'all' ? ['py','sql','html','ai'] : [track];
+    const targets = track === 'all' ? Array.from({length:size}, (_,i) => langs[i % langs.length]) : Array(size).fill(track);
+    for (const lang of targets.slice(0,size)) {
       let item = null;
-      while (!item && queues[lang].length) {
-        const t = queues[lang].shift();
-        for (let attempt = 0; attempt < 8 && !item; attempt++) {
-          try { const cand = { ...t.gen(), lang, id: t.id };
-            if (cand.q && Array.isArray(cand.opts) && cand.opts.length === 4 && cand.a >= 0 && cand.a < 4 &&
-                new Set(cand.opts.map(String)).size === 4) item = cand;
-          } catch (e) {}
-        }
-        if (item) usedNow.push(t.id);
+      for (let attempt=0; attempt<120; attempt++) {
+        let candidate;
+        if (lang === 'ai') {
+          const pool = allTemplates.filter(t=>t.lang==='ai');
+          const t = pool[rnd(0,pool.length-1)];
+          candidate = {...t.gen(),lang};
+        } else candidate = generatedProblem(lang);
+        if (!candidate) continue;
+        const id = signature(candidate);
+        if (!inRound.has(id) && !used.has(id)) { item=candidate; break; }
       }
-      if (item) result.push(item);
+      // AI has a finite authored bank: reuse only after its unseen questions run out.
+      if (!item && lang === 'ai') {
+        const pool = shuffle(allTemplates.filter(t=>t.lang==='ai').slice());
+        for (const t of pool) {
+          const candidate = {...t.gen(),lang};
+          if (!inRound.has(signature(candidate))) { item=candidate; break; }
+        }
+      }
+      if (!item) {
+        for (let attempt=0; attempt<300 && !item; attempt++) {
+          const pool = allTemplates.filter(t=>t.lang===lang);
+          const candidate = lang === 'ai' ? (pool.length ? {...pool[rnd(0,pool.length-1)].gen(),lang} : null) : generatedProblem(lang);
+          if (candidate && !inRound.has(signature(candidate))) item=candidate;
+        }
+      }
+      if (!item) continue;
+      const id=signature(item); inRound.add(id); used.add(id); result.push(item);
     }
-    let next = [...readRecent().filter(id => !usedNow.includes(id)), ...usedNow];
-    for (const lang of [...new Set(targets)]) {
-      const total = allTemplates.filter(t => t.lang === lang).length;
-      const seenInLang = next.filter(id => allTemplates.some(t => t.id === id && t.lang === lang)).length;
-      if (seenInLang >= total) next = next.filter(id => !allTemplates.some(t => t.id === id && t.lang === lang));
-    }
-    writeRecent(next);
-    return shuf2(result);
+    writeRecent([...recent,...inRound].slice(-1500));
+    return shuffle(result);
   }
   selectTrack('py');
   const winWords = ['Nailed it!', 'Clean code!', 'Sharp!', 'Yes!', 'On fire!', 'Perfect!', 'Pro move!'];
@@ -3875,26 +3870,56 @@ addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(u
 })();
 </script>
 
-<style id="apple-repeat">
-#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:10001;background:linear-gradient(90deg,#2dd4bf,#70e9d1,#a5f3fc);box-shadow:0 0 14px rgba(112,233,209,.7)}
-.p3d{opacity:0;transform:translateY(56px) scale(.965);filter:blur(6px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .9s ease}
-.p3d.in{opacity:1;transform:none;filter:none}
-.p3d-d1{transition-delay:.08s}.p3d-d2{transition-delay:.16s}.p3d-d3{transition-delay:.24s}
+<style id="apple-kinetic">
+.topbar{backdrop-filter:blur(8px) saturate(130%)!important}
+.art-tag{backdrop-filter:none!important}
+.anim-paused,.anim-paused *{animation-play-state:paused!important}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:10001;background:linear-gradient(90deg,#2dd4bf,#70e9d1,#a5f3fc)}
+.kt{will-change:transform;transform-origin:left center}
+/* Apple-style reveal: rise + fade + scale, repeats every scroll pass */
+.p3d{opacity:0;transform:translate3d(0,64px,0) scale(.955);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.p3d.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 details .acc-body,details .acc-inner,details .acc-inner p{opacity:1!important;transform:none!important;filter:none!important}
 details[open] .acc-body{grid-template-rows:1fr!important}
-@media(prefers-reduced-motion:reduce){.p3d{opacity:1;transform:none;filter:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.p3d{opacity:1;transform:none;transition:none}}
 </style>
 <div id="scrollProgress" aria-hidden="true"></div>
 <script>
 (function(){
  var bar=document.getElementById('scrollProgress');
- addEventListener('scroll',function(){var h=document.documentElement;
-  bar.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';},{passive:true});
+ var heads=[].slice.call(document.querySelectorAll('main section h2'));
+ heads.forEach(function(h,i){h.classList.add('kt');h.dataset.dir=(i%2?-1:1);});
+ var ticking=false,lastY=-1;
+ function update(){
+   ticking=false; if(scrollY===lastY)return; lastY=scrollY;
+   var vh=innerHeight,doc=document.documentElement;
+   bar.style.transform='scaleX('+(doc.scrollTop/((doc.scrollHeight-doc.clientHeight)||1))+')';
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   for(var i=0;i<heads.length;i++){
+     var h=heads[i],r=h.getBoundingClientRect();
+     if(r.bottom<-60||r.top>vh+60)continue;
+     var c=(vh-r.top)/(vh+r.height); c=c<0?0:c>1?1:c;
+     var centred=1-Math.abs(c-.5)*2, dir=+h.dataset.dir, sc=(.95+centred*.07).toFixed(3);
+     h.style.transform='translate3d('+((c-.5)*70*dir).toFixed(1)+'px,0,0) skewX('+((c-.5)*-6*dir).toFixed(2)+'deg) scale('+sc+','+sc+')';
+     h.style.opacity=(.4+centred*.6).toFixed(2);
+   }
+ }
+ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+ addEventListener('resize',function(){lastY=-1;update();});update();
+ var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-paused',!e.isIntersecting);});},{rootMargin:'120px'});
+ document.querySelectorAll('main section').forEach(function(sec){pio.observe(sec);});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting);})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('section[id] h2, section[id] h3, section[id] p, .project-card').forEach(function(el,i){
-   if(el.closest('details'))return;
-   el.classList.add('p3d','p3d-d'+(i%4));io.observe(el);});
+ /* Apple animation observer: toggles both ways so it ALWAYS repeats */
+ var io=new IntersectionObserver(function(es){
+   var n=0;
+   es.forEach(function(e){
+     if(e.isIntersecting){e.target.style.transitionDelay=(Math.min(n++,5)*70)+'ms';e.target.classList.add('in');}
+     else{e.target.style.transitionDelay='0ms';e.target.classList.remove('in');}
+   });
+ },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('section[id] p, section[id] .box, section[id] .badge').forEach(function(el){
+   if(el.closest('details')||el.closest('.hero'))return;
+   el.classList.add('p3d');io.observe(el);});
 })();
 </script>
 </body>
