@@ -4,126 +4,525 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sanjay Kumar — Portfolio</title>
-<meta name="claude:search" content="Portfolio of Sanjay Kumar covering AI tools, Python, SQL and HTML. It has a sticky sidebar, a skill explorer, a searchable table demo, common questions and a message form that opens Gmail.">
+<meta name="description" content="Portfolio of Sanjay Kumar. AI tools, Python, SQL and HTML for small automation, data tasks and simple web pages.">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fb;--card:#ffffff;--ink:#0f172a;--mut:#475569;--acc:#0284c7;--line:#cbd5e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1324;--card:#121e36;--ink:#f1f5f9;--mut:#cbd5e1;--acc:#38bdf8;--line:#263b5e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1324;--card:#121e36;--ink:#f1f5f9;--mut:#cbd5e1;--acc:#38bdf8;--line:#263b5e;--gold:#f59e0b;--mint:#2dd4bf;color-scheme:dark}
+:root{
+  --bg:#0b1219;
+  --card:rgba(15, 28, 40, 0.82);
+  --ink:#f1f5f9;
+  --mut:#94a3b8;
+  --acc:#0d9488;
+  --acc-bright:#2dd4bf;
+  --line:rgba(45, 212, 191, 0.22);
+  --pill-bg:rgba(13, 148, 136, 0.14);
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:radial-gradient(circle at 85% 8%,rgba(56,189,248,.14),transparent 38%),radial-gradient(circle at 15% 90%,rgba(45,212,191,.10),transparent 42%),var(--bg);color:var(--ink);font:'Chakra Petch',system-ui,sans-serif;font-size:1.08rem;line-height:1.7;letter-spacing:.015em}
-.shell{max-width:70rem;margin:auto;padding:0 1.25rem;display:grid;grid-template-columns:18rem minmax(0,1fr);gap:3.5rem}
-aside{position:sticky;top:0;align-self:start;padding:3rem 0}
-h1,h2,h3{font-family:'Audiowide',system-ui,sans-serif;font-weight:400;line-height:1.2;margin:0 0 .6rem}
-h1{font-size:2.35rem;color:#ffffff;text-shadow:0 0 18px rgba(56,189,248,.28)}
-nav a{display:block;padding:.32rem 0;color:var(--mut);text-decoration:none;transition:color .2s,transform .2s}
-nav a:hover{color:var(--acc);transform:translateX(6px)}
-a{color:var(--acc)}
-section{padding:3rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem;position:relative}
-.btn,button{font:600 .95rem 'Chakra Petch',system-ui,sans-serif;padding:.58rem 1.05rem;border-radius:.55rem;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .18s,box-shadow .18s,background .18s}
-.btn,button[aria-pressed="true"]{background:linear-gradient(135deg,#38bdf8,#2dd4bf);color:#061122;border-color:transparent;box-shadow:0 6px 20px rgba(56,189,248,.25)}
-button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(56,189,248,.22)}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
-.box,details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:.8rem;padding:1.2rem;margin:.8rem 0;box-shadow:0 8px 24px rgba(2,6,23,.28);transition:transform .2s,border-color .2s,box-shadow .2s}
-.box:hover,details:hover{transform:translateY(-3px);border-color:var(--mint);box-shadow:0 12px 28px rgba(56,189,248,.16)}
-summary{cursor:pointer;font-weight:600;list-style:none;color:var(--mint)}
-summary::before{content:"\25B6  ";color:var(--gold)}
-input,textarea{width:100%;font:inherit;padding:.65rem .75rem;margin:.35rem 0 .9rem;background:#0c1629;color:var(--ink);border:1px solid var(--line);border-radius:.5rem}
-input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(1.2rem + env(safe-area-inset-top,0px))}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 78% 6%, rgba(13,148,136,.18), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(14,116,144,.14), transparent 42%),
+    linear-gradient(180deg, #0e1620 0%, var(--bg) 55%, #080e14 100%);
+  color:var(--ink);
+  font:'Chakra Petch',system-ui,sans-serif;
+  font-size:1.06rem;
+  line-height:1.7;
+  letter-spacing:.015em;
+  overflow-x:hidden;
+}
+
+.topbar{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(14px);
+  background:rgba(11, 18, 26, 0.88);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:76rem;margin:auto;padding:.75rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.brand{
+  font-family:'Audiowide',system-ui,sans-serif;font-size:1.05rem;
+  color:#fff;text-decoration:none;letter-spacing:.04em;
+  text-shadow:0 0 14px rgba(45,212,191,.35);
+}
+.topnav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.topnav a{
+  color:var(--mut);text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:.38rem .75rem;border-radius:.55rem;transition:all .18s ease;
+}
+.topnav a:hover,.topnav a.now{
+  color:#fff;background:rgba(13,148,136,.2);
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.4);
+}
+.cta-pill{
+  background:linear-gradient(135deg,#0f766e,#0d9488);
+  color:#fff!important;border-radius:.65rem;padding:.48rem .95rem!important;
+  box-shadow:0 0 18px rgba(13,148,136,.4);font-weight:600;
+}
+
+.shell{
+  max-width:76rem;margin:auto;padding:0 1.25rem;
+  display:grid;grid-template-columns:18rem minmax(0,1fr);gap:2.5rem;
+}
+aside{position:sticky;top:4.6rem;align-self:start;padding:2.2rem 0}
+.badge{
+  display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--acc-bright);
+  background:var(--pill-bg);border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .75rem;margin-bottom:.85rem;
+}
+h1,h2,h3{font-family:'Audiowide',system-ui,sans-serif;font-weight:400;line-height:1.2;margin:0 0 .55rem}
+h1{
+  font-size:2.25rem;
+  background:linear-gradient(135deg,#ffffff 15%,#99f6e4 55%,#2dd4bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+aside>p{
+  font-style:italic;color:var(--mut);
+  border-left:3px solid var(--acc);padding-left:.9rem;margin:.6rem 0 1.1rem;
+}
+.side-links{display:flex;flex-direction:column;gap:.2rem;margin-bottom:1.1rem}
+.side-links a{
+  display:block;padding:.35rem .65rem;border-radius:.5rem;
+  color:var(--mut);text-decoration:none;font-size:.93rem;transition:.18s;
+}
+.side-links a:hover{color:#fff;background:rgba(13,148,136,.16);transform:translateX(5px)}
+.side-links a.now{color:#fff;background:rgba(13,148,136,.24);border-left:3px solid var(--acc-bright)}
+.mail-link{
+  display:block;text-align:center;padding:.6rem .8rem;border-radius:.65rem;
+  color:#fff;text-decoration:none;font-size:.86rem;word-break:break-word;
+  background:rgba(13,148,136,.16);border:1px solid rgba(45,212,191,.35);
+}
+
+main{padding:1.5rem 0 4rem}
+section{padding:2.6rem 0;border-bottom:1px solid var(--line);scroll-margin-top:5rem;position:relative}
+section:last-child{border-bottom:none}
+h2{font-size:1.95rem;color:#fff;text-shadow:0 0 18px rgba(45,212,191,.22)}
+section>p{color:var(--mut);max-width:48rem}
+
+.hero-card{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:center;
+  background:linear-gradient(160deg,rgba(15,35,48,.85),rgba(10,18,26,.95));
+  border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;
+  box-shadow:0 14px 36px rgba(0,0,0,.4);
+}
+
+.btn,button{
+  font:600 .95rem 'Chakra Petch',system-ui,sans-serif;
+  padding:.62rem 1.15rem;border-radius:.65rem;
+  border:1px solid rgba(45,212,191,.4);
+  background:rgba(13,148,136,.14);color:#fff;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn,button[aria-pressed="true"]{
+  background:linear-gradient(135deg,#0f766e,#0d9488);
+  border-color:transparent;box-shadow:0 0 20px rgba(13,148,136,.45);
+}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(13,148,136,.35)}
+
+.game-wrap{position:relative;overflow:hidden;padding:1.5rem 1.4rem}
+.game-hud{
+  display:flex;flex-wrap:wrap;gap:.65rem;margin:0 0 1.2rem;
+  justify-content:flex-start;align-items:center;
+}
+.hud-pill{
+  font-size:.88rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;
+  background:var(--pill-bg);border:1px solid var(--line);color:var(--acc-bright);
+}
+.hud-pill b{color:#fff}
+.play-btn{
+  font-size:1.15rem!important;padding:.9rem 1.8rem!important;
+  background:linear-gradient(135deg,#0f766e,#14b8a6)!important;
+  border:none!important;box-shadow:0 0 28px rgba(13,148,136,.5)!important;
+  letter-spacing:.04em;display:inline-block;margin:0 auto;
+}
+.play-btn:hover{transform:scale(1.04)!important}
+#opts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.75rem;
+  margin-top:1rem;
+}
+.opt-btn{
+  width:100%;
+  min-width:0;
+  text-align:center;
+  padding:.7rem 1rem;
+  white-space:normal;
+  line-height:1.35;
+}
+.opt-btn.correct{background:linear-gradient(135deg,#16a34a,#22c55e)!important;border-color:transparent!important;box-shadow:0 0 20px rgba(34,197,94,.5)!important}
+.opt-btn.wrong{background:linear-gradient(135deg,#b91c1c,#ef4444)!important;border-color:transparent!important;box-shadow:0 0 20px rgba(239,68,68,.45)!important}
+.opt-btn:disabled{opacity:.85;cursor:default}
+#gplay h3{margin-top:.2rem}
+#gplay pre{
+  margin:.6rem 0 0;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+#pfb{
+  margin-top:.9rem;
+  min-height:1.7em;
+  line-height:1.5;
+}
+#pfb.win{color:#86efac;font-weight:600;font-size:1.05rem;text-shadow:0 0 16px rgba(134,239,172,.5)}
+#pfb.lose{color:#fca5a5;font-weight:600;font-size:1.05rem;text-shadow:0 0 16px rgba(252,165,165,.4)}
+.game-actions{
+  display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.85rem;
+  align-items:center;
+}
+.flash{
+  position:fixed;inset:0;pointer-events:none;z-index:40;
+  opacity:0;transition:opacity .15s;
+}
+.flash.on{opacity:1}
+.flash.good{background:radial-gradient(circle at center,rgba(34,197,94,.22),transparent 55%)}
+.flash.bad{background:radial-gradient(circle at center,rgba(239,68,68,.2),transparent 55%)}
+.burst{
+  position:fixed;pointer-events:none;z-index:41;
+  font:700 1.1rem 'Audiowide',system-ui,sans-serif;
+  animation:popfly .9s ease-out forwards;
+}
+@keyframes popfly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}
+}
+.shake{animation:shake .4s ease-in-out}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.pulse-win{animation:pulseWin .5s ease}
+@keyframes pulseWin{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
+  100%{box-shadow:0 0 0 24px rgba(34,197,94,0)}
+}
+.game-start{
+  text-align:center;
+  padding:1.75rem 1rem 1.25rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.game-start h3{margin-bottom:.35rem}
+.game-start p{color:var(--mut);max-width:28rem;margin:.5rem auto 1.35rem;line-height:1.6}
+
+@media(max-width:32rem){
+  #opts{grid-template-columns:1fr}
+  .game-wrap{padding:1.15rem 1rem}
+}
+
+.row{display:flex;flex-wrap:wrap;gap:.65rem;margin:.9rem 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+
+.box,details{
+  background:linear-gradient(160deg,rgba(15,32,44,.78),rgba(10,18,26,.94));
+  border:1px solid var(--line);border-radius:1rem;
+  padding:1.25rem;margin:.7rem 0;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.grid-2 .box,.grid-3 .box{margin:0}
+.box:hover,details:hover{
+  transform:translateY(-4px);
+  border-color:var(--acc-bright);
+  box-shadow:0 14px 32px rgba(13,148,136,.22);
+}
+h3{font-size:1.12rem;color:var(--acc-bright)}
+.box p,details p{color:var(--mut);margin:.35rem 0 0}
+
+summary{cursor:pointer;font-weight:600;list-style:none;color:#fff}
+summary::before{content:"\25B6  ";color:var(--acc-bright)}
+
+input,textarea{
+  width:100%;font:inherit;padding:.68rem .85rem;margin:.35rem 0 .95rem;
+  background:#0c1520;color:#fff;border:1px solid var(--line);border-radius:.65rem;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--acc-bright);box-shadow:0 0 0 3px rgba(13,148,136,.22)}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:.58rem;border-bottom:1px solid var(--line)}
-th{color:var(--gold)}
-pre{overflow-x:auto;background:#08101f;color:#e0f2fe;padding:.85rem;border-radius:.55rem;border:1px solid rgba(56,189,248,.2)}
-@media(max-width:48rem){.shell{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;padding-bottom:0}}
-.fx{position:fixed;pointer-events:none;z-index:9;font:700 1rem 'Chakra Petch',system-ui,sans-serif;white-space:nowrap}
-.float{position:fixed;z-index:-1;color:var(--mint);opacity:.12;font:700 2.75rem 'Audiowide',system-ui,sans-serif;animation:bob 8s ease-in-out infinite alternate;pointer-events:none}
-@keyframes bob{to{transform:translateY(-32px) rotate(12deg)}}
-@media(prefers-reduced-motion:reduce){.float{animation:none}.box{transition:none}}
-h2{font-size:1.85rem;color:var(--mint);border-bottom:2px solid rgba(245,158,11,.55);padding-bottom:.4rem}
-h3{font-size:1.2rem;color:var(--acc)}
-h3::before{content:"\25B6  ";color:var(--gold)}
-#st::before{content:none}
-aside>p,main>section>p{font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;color:var(--mut)}
-#about p{font-size:1.25rem;line-height:1.8;color:var(--ink)}
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
-#bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--acc),var(--mint),var(--gold));width:0;z-index:12;box-shadow:0 0 10px rgba(56,189,248,.45)}
-nav a.now{color:var(--gold);font-weight:600}
-#top{position:fixed;right:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:11;background:#0b1324}
+th,td{text-align:left;padding:.62rem;border-bottom:1px solid var(--line)}
+th{color:var(--acc-bright)}
+pre{
+  overflow-x:auto;background:#080e14;color:#ccfbf1;
+  padding:.9rem;border-radius:.65rem;border:1px solid rgba(45,212,191,.2);
+}
+
+#bar{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:30;
+  background:linear-gradient(90deg,#0f766e,#2dd4bf,#5eead4);
+  box-shadow:0 0 10px rgba(45,212,191,.55);
+}
+#top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:25;
+  background:linear-gradient(135deg,#0f766e,#0d9488);
+  box-shadow:0 0 18px rgba(13,148,136,.5);
+}
 #top[hidden]{display:none}
+.fx{position:fixed;pointer-events:none;z-index:9;font:700 1rem 'Chakra Petch',system-ui,sans-serif;white-space:nowrap}
+.float{position:fixed;z-index:-1;color:var(--acc);opacity:.14;font:700 2.6rem 'Audiowide',system-ui,sans-serif;animation:bob 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{to{transform:translateY(-30px) rotate(12deg)}}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.45}
+
+.project-meta{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;
+}
+.project-meta span{
+  font-size:.78rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;
+  background:var(--pill-bg);border:1px solid var(--line);color:var(--acc-bright);
+}
+
+@media(max-width:56rem){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  aside{position:static;padding-bottom:0}
+  .hero-card{grid-template-columns:minmax(0,1fr)}
+  .grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}
+  .side-links{display:none}
+}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.box{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
 <div id="bar"></div>
-<button id="top" hidden>↑ Top</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#about">SANJAY KUMAR</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#about">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">Process</a>
+      <a href="#projects">Projects</a>
+      <a href="#demo">Challenge</a>
+      <a class="cta-pill" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<button id="top" hidden aria-label="Back to top">↑ Top</button>
+
 <div class="shell">
-<aside>
-<h1>Sanjay Kumar</h1>
-<p>I turn ideas into working things with AI tools, Python, SQL and HTML.</p>
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">What I can help with</a><a href="#process">How I work</a><a href="#examples">Examples</a><a href="#demo">Try a demo</a><a href="#projects">Projects</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
-<a href="mailto:sanjaykumar17june@Gmail.com">sanjaykumar17june@Gmail.com</a>
-</aside>
-<main>
-<section id="about"><h2>About me</h2>
-<p>Hi, I’m Sanjay Kumar. Give me a messy problem and I’ll break it into small steps: AI tools to explore ideas, Python to do the repeated work, SQL to find answers in data and HTML to put them on screen.</p>
-<p>My approach is simple. Ask good questions, build something small, test it and then make it better. This page shows the skills behind that and how to reach me.</p></section>
-<section id="skills"><h2>Skills</h2><p>Four tools, one goal: getting things done. Pick one to see it in action.</p>
-<div class="row"><button data-s="ai">AI tools</button><button data-s="py">Python</button><button data-s="sql">SQL</button><button data-s="html">HTML</button></div>
-<div class="box" aria-live="polite"><h3 id="st"></h3><p id="sd"></p><pre><code id="sc"></code></pre></div></section>
-<section id="services"><h2>What I can help with</h2>
-<div class="box"><h3>Simple web pages</h3><p>Personal pages, portfolios and small business pages in HTML.</p></div>
-<div class="box"><h3>Small Python scripts</h3><p>Automating repeated tasks such as tidying lists or renaming files.</p></div>
-<div class="box"><h3>Database questions</h3><p>Writing SQL to find, filter and summarise records.</p></div>
-<div class="box"><h3>Working with AI tools</h3><p>Drafting, explaining and debugging with AI, then checking the result.</p></div></section>
-<section id="process"><h2>How I approach a task</h2>
-<div class="box"><h3>1. Understand</h3><p>Find out what is needed, who it is for and when.</p></div>
-<div class="box"><h3>2. Plan</h3><p>Split the work into small steps and pick the right skill.</p></div>
-<div class="box"><h3>3. Build</h3><p>Write the code or draft, using AI tools where they help.</p></div>
-<div class="box"><h3>4. Check</h3><p>Test it, read the output and fix mistakes.</p></div>
-<div class="box"><h3>5. Share</h3><p>Hand it over with a short note on how to use it.</p></div>
-</section>
-<section id="examples"><h2>Code examples</h2>
-<div class="box"><h3>Python: total a list</h3><pre><code>marks = [72, 88, 95]
+  <aside>
+    <span class="badge">Portfolio</span>
+    <h1>Sanjay Kumar</h1>
+    <p>I turn messy problems into working tools with AI, Python, SQL and HTML.</p>
+    <nav class="side-links" aria-label="Section links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">How I work</a>
+      <a href="#examples">Code examples</a>
+      <a href="#demo">Python Challenge</a>
+      <a href="#projects">Projects</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="mail-link" href="mailto:sanjaykumar17june@gmail.com">sanjaykumar17june@gmail.com</a>
+  </aside>
+
+  <main>
+    <section id="about">
+      <div class="hero-card">
+        <div>
+          <span class="badge">Overview</span>
+          <h2>About me</h2>
+          <p>Hi, I’m Sanjay Kumar. I help people turn ideas into small, working tools — using AI to explore options, Python to automate the repetitive parts, SQL to pull clear answers from data, and HTML to put results on screen.</p>
+          <p>My approach is simple: ask good questions, build something small, test it, then improve it. This page shows the skills behind that and how to reach me.</p>
+          <div class="row">
+            <a class="btn" href="#contact">Get in Touch</a>
+            <a class="btn" href="#demo" style="background:rgba(12,22,32,.75)">Play Challenge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <span class="badge">Toolkit</span>
+      <h2>Skills</h2>
+      <p>Four tools, one goal: getting things done. Pick one to see it in action.</p>
+      <div class="row">
+        <button type="button" data-s="ai">AI tools</button>
+        <button type="button" data-s="py">Python</button>
+        <button type="button" data-s="sql">SQL</button>
+        <button type="button" data-s="html">HTML</button>
+      </div>
+      <div class="box" aria-live="polite">
+        <h3 id="st"></h3>
+        <p id="sd"></p>
+        <pre><code id="sc"></code></pre>
+      </div>
+    </section>
+
+    <section id="process">
+      <span class="badge">How It Works</span>
+      <h2>How I approach a task</h2>
+      <div class="grid-3">
+        <div class="box"><h3>1. Understand</h3><p>Find out what is needed, who it is for and when it is due.</p></div>
+        <div class="box"><h3>2. Plan</h3><p>Split the work into small steps and pick the right skill for each.</p></div>
+        <div class="box"><h3>3. Build</h3><p>Write the code or draft, using AI tools where they genuinely help.</p></div>
+        <div class="box"><h3>4. Check</h3><p>Test it, read the output carefully and fix mistakes.</p></div>
+        <div class="box"><h3>5. Share</h3><p>Hand it over with a short note on how to use and maintain it.</p></div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <span class="badge">Snippets</span>
+      <h2>Code examples</h2>
+      <div class="grid-2">
+        <div class="box"><h3>Python: total a list</h3><pre><code>marks = [72, 88, 95]
 print(sum(marks) / len(marks))</code></pre></div>
-<div class="box"><h3>SQL: count by group</h3><pre><code>SELECT city, COUNT(*)
+        <div class="box"><h3>SQL: count by group</h3><pre><code>SELECT city, COUNT(*)
 FROM students
 GROUP BY city;</code></pre></div>
-<div class="box"><h3>HTML: a list</h3><pre><code>&lt;ul&gt;
+        <div class="box"><h3>HTML: a list</h3><pre><code>&lt;ul&gt;
   &lt;li&gt;Python&lt;/li&gt;
   &lt;li&gt;SQL&lt;/li&gt;
 &lt;/ul&gt;</code></pre></div>
-<div class="box"><h3>AI prompt</h3><pre><code>Explain this query line by line,
+        <div class="box"><h3>AI prompt</h3><pre><code>Explain this query line by line,
 then suggest one improvement.</code></pre></div>
-</section>
-<section id="habits"><h2>Using AI tools well</h2>
-<div class="box"><h3>Ask clearly</h3><p>Give the goal, the background and an example.</p></div>
-<div class="box"><h3>Verify</h3><p>AI can be wrong, so test code and check facts.</p></div>
-<div class="box"><h3>Protect data</h3><p>Keep passwords and private details out of prompts.</p></div>
-</section>
-<section id="demo"><h2>Try a demo</h2><p>Databases answer questions in a blink. Type a word and watch my skills table respond.</p>
-<label for="q">Search</label><input id="q" placeholder="Try: data">
-<div class="box"><table><thead><tr><th>Skill</th><th>Used for</th></tr></thead><tbody id="rows"><tr><td>AI tools</td><td>Writing and problem solving</td></tr><tr><td>Python</td><td>Scripts and data tasks</td></tr><tr><td>SQL</td><td>Finding data</td></tr><tr><td>HTML</td><td>Web pages</td></tr></tbody></table></div>
-<p id="count" role="status">4 results</p></section>
-<section id="projects"><h2>Projects</h2>
-<div class="box"><h3>This portfolio</h3><p>A one-page site built by S Sanjay Kumar, stored on GitHub and hosted on Vercel.</p></div></section>
-<section id="faq"><h2>Common questions</h2>
-<details><summary>What do you work with?</summary><p>AI tools, Python, SQL and HTML.</p></details>
-<details><summary>How do I contact you?</summary><p>Use the form below or email me directly.</p></details>
-<details><summary>What should I include in a message?</summary><p>What you need, any deadline and an example if you have one.</p></details></section>
-<section id="words"><h2>Simple meanings</h2>
-<details><summary>What is Python?</summary><p>A programming language known for readable code.</p></details>
-<details><summary>What is SQL?</summary><p>The language used to work with databases.</p></details>
-<details><summary>What is HTML?</summary><p>The markup that gives a web page its structure.</p></details>
-<details><summary>What is a prompt?</summary><p>The instruction you give an AI tool.</p></details>
-</section>
-<section id="contact"><h2>Got an idea? Let’s talk</h2>
-<p>Tell me what you want to build or fix. A few lines are enough to start.</p>
-<label for="who">Your name</label><input id="who">
-<label for="msg">Message</label><textarea id="msg" rows="4"></textarea>
-<a class="btn" id="send" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@Gmail.com">Open in Gmail</a></section>
-</main>
+      </div>
+    </section>
+
+    <section id="habits">
+      <span class="badge">Standards</span>
+      <h2>Using AI tools well</h2>
+      <div class="grid-3">
+        <div class="box"><h3>Ask clearly</h3><p>Give the goal, the background and an example of the expected output.</p></div>
+        <div class="box"><h3>Verify</h3><p>AI can be wrong, so test code and check facts before relying on them.</p></div>
+        <div class="box"><h3>Protect data</h3><p>Keep passwords and private details out of prompts.</p></div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <span class="badge">Challenge</span>
+      <h2>Python Challenge</h2>
+      <p>Beat the clock in your head. Pick the right answer and the page reacts.</p>
+      <div class="box game-wrap" id="gamebox">
+        <div id="gstart" class="game-start">
+          <h3>Ready to code?</h3>
+          <p>15 beginner Python questions. Score points, build a streak, watch the page light up.</p>
+          <button type="button" class="play-btn" id="pstart">Start Challenge</button>
+        </div>
+        <div id="gplay" hidden>
+          <div class="game-hud">
+            <span class="hud-pill">Score <b id="pscore">0</b></span>
+            <span class="hud-pill">Streak <b id="pstreak">0</b></span>
+            <span class="hud-pill">Q <b id="pnum">1</b>/15</span>
+          </div>
+          <h3 id="pq"></h3>
+          <pre><code id="pc"></code></pre>
+          <div id="opts"></div>
+          <p id="pfb" role="status"></p>
+          <div class="game-actions">
+            <button type="button" id="pnext" hidden>Next question</button>
+            <button type="button" id="prestart" hidden style="background:rgba(12,22,32,.75)">Play again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+
+    <section id="projects">
+      <span class="badge">Work</span>
+      <h2>Projects</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>This portfolio</h3>
+          <p>A one-page site built with plain HTML, CSS and JavaScript. Hosted on Vercel and stored on GitHub.</p>
+          <div class="project-meta">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Python file renamer</h3>
+          <p>A small script that batch-renames files in a folder using a simple naming pattern. Useful for tidying downloads or photo sets.</p>
+          <div class="project-meta">
+            <span>Python</span>
+            <span>Automation</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>SQL student summary</h3>
+          <p>Queries that group and summarise student marks by city and subject so reports can be generated quickly.</p>
+          <div class="project-meta">
+            <span>SQL</span>
+            <span>Data</span>
+          </div>
+        </div>
+        <div class="box">
+          <h3>AI-assisted debugging notes</h3>
+          <p>A short workflow using AI tools to explain errors, suggest fixes, and verify results before applying them.</p>
+          <div class="project-meta">
+            <span>AI tools</span>
+            <span>Process</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <span class="badge">FAQ</span>
+      <h2>Common questions</h2>
+      <details>
+        <summary>What do you work with?</summary>
+        <p>AI tools, Python, SQL and HTML — focused on small, practical tasks.</p>
+      </details>
+      <details>
+        <summary>How do I contact you?</summary>
+        <p>Use the form below or email me directly at sanjaykumar17june@gmail.com.</p>
+      </details>
+      <details>
+        <summary>What should I include in a message?</summary>
+        <p>What you need, any deadline, and an example if you have one. A few lines are enough to start.</p>
+      </details>
+    </section>
+
+    <section id="words">
+      <span class="badge">Glossary</span>
+      <h2>Simple meanings</h2>
+      <details>
+        <summary>What is Python?</summary>
+        <p>A programming language known for readable code and quick scripts.</p>
+      </details>
+      <details>
+        <summary>What is SQL?</summary>
+        <p>The language used to ask questions of databases and summarise data.</p>
+      </details>
+      <details>
+        <summary>What is HTML?</summary>
+        <p>The markup that gives a web page its structure.</p>
+      </details>
+      <details>
+        <summary>What is a prompt?</summary>
+        <p>The instruction you give an AI tool so it can help you.</p>
+      </details>
+    </section>
+
+    <section id="contact">
+      <span class="badge">Connect</span>
+      <h2>Got an idea? Let’s talk</h2>
+      <p>Tell me what you want to build or fix. A few lines are enough to start. The button below opens Gmail with your message ready to send.</p>
+      <label for="who">Your name</label>
+      <input id="who" autocomplete="name">
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="4"></textarea>
+      <a class="btn" id="send" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@gmail.com">Open in Gmail</a>
+    </section>
+  </main>
 </div>
+
 <script>
 {
   const bar=document.getElementById('bar'),up=document.getElementById('top'),links=[...document.querySelectorAll('nav a')];
@@ -132,7 +531,12 @@ then suggest one improvement.</code></pre></div>
     bar.style.width=(max>0?scrollY/max*100:0)+'%';
     up.hidden=scrollY<500;
     let now=links[0];
-    links.forEach(a=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)now=a});
+    links.forEach(a=>{
+      const href=a.getAttribute('href');
+      if(!href||!href.startsWith('#'))return;
+      const el=document.querySelector(href);
+      if(el&&el.getBoundingClientRect().top<innerHeight*.4)now=a;
+    });
     links.forEach(a=>a.classList.toggle('now',a===now));
   };
   addEventListener('scroll',update,{passive:true});update();
@@ -146,31 +550,145 @@ then suggest one improvement.</code></pre></div>
   function line(a,b,c,d,o){g.globalAlpha=o;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
   function draw(){
     const W=cv.width,H=cv.height,top=H*.68;
-    g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle='#38bdf8';t=(t+.003)%1;
-    for(let i=0;i<12;i++){const d=((i+t)/12)**2;line(0,top+d*(H-top),W,top+d*(H-top),d*.28)}
-    for(let i=-10;i<=10;i++)line(W/2+i*W*.02,top,W/2+i*W*.2,H,.12);
+    g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle='#0d9488';t=(t+.003)%1;
+    for(let i=0;i<12;i++){const d=((i+t)/12)**2;line(0,top+d*(H-top),W,top+d*(H-top),d*.22)}
+    for(let i=-10;i<=10;i++)line(W/2+i*W*.02,top,W/2+i*W*.2,H,.1);
     pts.forEach((p,i)=>{
       p.x=(p.x+p.a*.001+1)%1;p.y=(p.y+p.b*.001+1)%1;
-      g.fillStyle=i%2?'#2dd4bf':'#f59e0b';g.globalAlpha=.55;g.fillRect(p.x*W-1.5,p.y*H-1.5,3,3);
-      g.strokeStyle='#38bdf8';
-      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot((p.x-q.x)*W,(p.y-q.y)*H);if(d<130)line(p.x*W,p.y*H,q.x*W,q.y*H,(1-d/130)*.24)}
+      g.fillStyle=i%2?'#2dd4bf':'#5eead4';g.globalAlpha=.45;g.fillRect(p.x*W-1.5,p.y*H-1.5,3,3);
+      g.strokeStyle='#0d9488';
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot((p.x-q.x)*W,(p.y-q.y)*H);if(d<130)line(p.x*W,p.y*H,q.x*W,q.y*H,(1-d/130)*.18)}
     });
   }
   addEventListener('resize',size);size();
   if(!still)(function loop(){draw();requestAnimationFrame(loop)})();
 }
 const $=id=>document.getElementById(id);
-const info={ai:['AI tools','Asking clear questions and checking the answers before using them.','Explain this error and suggest a fix.'],py:['Python','A readable language for scripts and data tasks.','names = ["asha", "ravi"]\nprint([n.title() for n in names])'],sql:['SQL','The language for asking databases questions.','SELECT name FROM students\nWHERE marks > 80;'],html:['HTML','The structure behind every web page.','<h1>Hello</h1>\n<p>My first page.</p>']};
+const info={
+  ai:['AI tools','Asking clear questions and checking the answers before using them.','Explain this error and suggest a fix.'],
+  py:['Python','A readable language for scripts and data tasks.','names = ["asha", "ravi"]\nprint([n.title() for n in names])'],
+  sql:['SQL','The language for asking databases questions.','SELECT name FROM students\nWHERE marks > 80;'],
+  html:['HTML','The structure behind every web page.','<h1>Hello</h1>\n<p>My first page.</p>']
+};
 const tabs=document.querySelectorAll('[data-s]');
 function show(k){[$('st').textContent,$('sd').textContent,$('sc').textContent]=info[k];tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))}
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));show('ai');
-$('q').addEventListener('input',e=>{let n=0;for(const r of $('rows').children){r.hidden=!r.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());if(!r.hidden)n++}$('count').textContent=n+(n===1?' result':' results')});
-function link(){$('send').href='https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@Gmail.com&su='+encodeURIComponent('Portfolio enquiry '+$('who').value)+'&body='+encodeURIComponent($('msg').value)}
+const pyQ=[
+  {q:'What does this print?',c:'print(2 + 3 * 4)',opts:['14','20','24','11'],a:0,why:'Multiplication first: 3×4=12, then 2+12=14.'},
+  {q:'What is the type of x?',c:'x = "hello"',opts:['int','str','list','bool'],a:1,why:'Text in quotes is a string (str).'},
+  {q:'What does this print?',c:'print(len("Python"))',opts:['5','6','7','Error'],a:1,why:'P-y-t-h-o-n has 6 characters.'},
+  {q:'Which line creates a list?',c:'',opts:['nums = (1, 2, 3)','nums = {1, 2, 3}','nums = [1, 2, 3]','nums = 1, 2, 3'],a:2,why:'Square brackets make a list.'},
+  {q:'What does this print?',c:'print("hi" * 3)',opts:['hihihi','hi 3','Error','hihi'],a:0,why:'A string times a number repeats it.'},
+  {q:'What is the output?',c:'a = 10\nb = 3\nprint(a // b)',opts:['3.33','3','4','1'],a:1,why:'// is integer division: 10÷3 = 3.'},
+  {q:'Which is a valid variable name?',c:'',opts:['2name','my-name','my_name','my name'],a:2,why:'Letters, numbers, underscore only. No spaces or hyphens.'},
+  {q:'What does this print?',c:'nums = [10, 20, 30]\nprint(nums[0])',opts:['10','20','30','Error'],a:0,why:'Index 0 is the first item.'},
+  {q:'What does this print?',c:'x = 5\nif x > 3:\n    print("yes")\nelse:\n    print("no")',opts:['yes','no','Error','nothing'],a:0,why:'5 is greater than 3, so the if branch runs.'},
+  {q:'What does this print?',c:'for i in range(3):\n    print(i)',opts:['1 2 3','0 1 2','0 1 2 3','1 2'],a:1,why:'range(3) gives 0, 1, 2.'},
+  {q:'What does this print?',c:'s = "code"\nprint(s.upper())',opts:['code','CODE','Code','Error'],a:1,why:'.upper() turns letters uppercase.'},
+  {q:'What is True or False here?',c:'print(5 == 5)',opts:['True','False','5','Error'],a:0,why:'== checks equality. 5 equals 5.'},
+  {q:'What does this print?',c:'print(10 % 3)',opts:['3','1','0','3.33'],a:1,why:'% is remainder: 10÷3 leaves 1.'},
+  {q:'How do you add an item to a list?',c:'items = ["a", "b"]',opts:['items.add("c")','items.append("c")','items + "c"','items.push("c")'],a:1,why:'Use .append() to add to the end.'},
+  {q:'What does this print?',c:'name = "Sanjay"\nprint(name[0:3])',opts:['San','jay','Sanj','Error'],a:0,why:'Slice 0 to 3: S-a-n.'}
+];
+const winWords=['Nailed it!','Clean code!','Sharp!','Yes!','On fire!','Perfect!','Pro move!'];
+const loseWords=['Almost!','Not this time','Close…','Keep going','Try the next'];
+let deck=[],qi=0,score=0,streak=0,cur=null,locked=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function react(ok,el){
+  const fl=$('flash');
+  fl.className='flash '+(ok?'good':'bad')+' on';
+  setTimeout(()=>fl.classList.remove('on'),220);
+  const box=$('gamebox');
+  if(ok){box.classList.remove('shake');box.classList.add('pulse-win');setTimeout(()=>box.classList.remove('pulse-win'),500)}
+  else{box.classList.add('shake');setTimeout(()=>box.classList.remove('shake'),400)}
+  const words=ok?winWords:loseWords;
+  const label=words[Math.floor(Math.random()*words.length)];
+  const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const bits=ok?['+10','★','✓','◆','✦','+']:['×','·','•'];
+  for(let i=0;i<(ok?12:6);i++){
+    const s=document.createElement('span');
+    s.className='burst';
+    s.textContent=i===0?label:bits[i%bits.length];
+    const ang=Math.random()*Math.PI*2,dist=60+Math.random()*120;
+    s.style.left=cx+'px';s.style.top=cy+'px';
+    s.style.color=ok?(i%2?'#86efac':'#2dd4bf'):'#fca5a5';
+    s.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');
+    s.style.setProperty('--dy',(Math.sin(ang)*dist-40)+'px');
+    s.style.fontSize=i===0?'1.25rem':'1rem';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),900);
+  }
+}
+function showQ(){
+  locked=false;$('pfb').textContent='';$('pfb').className='';
+  $('pnext').hidden=true;$('prestart').hidden=true;
+  cur=deck[qi];
+  $('pnum').textContent=String(qi+1);
+  $('pq').textContent=cur.q;
+  $('pc').textContent=cur.c||'(no code — pick the best option)';
+  const box=$('opts');box.innerHTML='';
+  cur.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=o;b.className='opt-btn';
+    b.style.background='rgba(12,22,32,.75)';
+    b.addEventListener('click',()=>answer(i,b));
+    box.appendChild(b);
+  });
+}
+function answer(i,btn){
+  if(locked)return;locked=true;
+  const ok=i===cur.a;
+  [...$('opts').children].forEach((b,j)=>{
+    b.disabled=true;
+    if(j===cur.a)b.classList.add('correct');
+    if(j===i&&!ok)b.classList.add('wrong');
+  });
+  if(ok){
+    streak++;score+=10+Math.min(streak-1,5)*2;
+    $('pscore').textContent=String(score);
+    $('pstreak').textContent=String(streak);
+    $('pfb').textContent=winWords[Math.floor(Math.random()*winWords.length)]+' '+cur.why;
+    $('pfb').className='win';
+  }else{
+    streak=0;$('pstreak').textContent='0';
+    $('pfb').textContent=loseWords[Math.floor(Math.random()*loseWords.length)]+' '+cur.why;
+    $('pfb').className='lose';
+  }
+  react(ok,btn);
+  if(qi>=deck.length-1){
+    $('prestart').hidden=false;
+    $('pfb').textContent+=' Final score: '+score+'.';
+  }else{
+    $('pnext').hidden=false;
+  }
+}
+function startGame(){
+  deck=shuffle(pyQ.slice());
+  qi=0;score=0;streak=0;
+  $('pscore').textContent='0';$('pstreak').textContent='0';
+  $('gstart').hidden=true;$('gplay').hidden=false;
+  showQ();
+}
+$('pstart').addEventListener('click',startGame);
+$('pnext').addEventListener('click',()=>{qi++;showQ()});
+$('prestart').addEventListener('click',()=>{
+  $('gplay').hidden=true;$('gstart').hidden=false;
+});
+function link(){
+  $('send').href='https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@gmail.com&su='+
+    encodeURIComponent('Portfolio enquiry '+$('who').value)+'&body='+encodeURIComponent($('msg').value);
+}
 $('who').addEventListener('input',link);$('msg').addEventListener('input',link);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-['{ }','</>','\u2726','SQL','\u25CB','Py'].forEach((t,i)=>{const s=document.createElement('span');s.className='float';s.textContent=t;s.setAttribute('aria-hidden','true');s.style.cssText=`left:${8+i*16}%;top:${i%2?15:70}%;animation-delay:-${i}s`;document.body.appendChild(s)});
+['{ }','</>','\u2726','SQL','\u25CB','Py'].forEach((t,i)=>{
+  const s=document.createElement('span');
+  s.className='float';s.textContent=t;s.setAttribute('aria-hidden','true');
+  s.style.cssText=`left:${8+i*16}%;top:${i%2?15:70}%;animation-delay:-${i}s`;
+  document.body.appendChild(s);
+});
 if(!calm&&'IntersectionObserver' in window){
-  const arrow='<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;right:-14px;bottom:-14px"><path d="M2 2l7 18 3-8 8-3z" fill="#f59e0b" stroke="#0b1324" stroke-width="1.5"/></svg>';
+  const arrow='<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;right:-14px;bottom:-14px"><path d="M2 2l7 18 3-8 8-3z" fill="#2dd4bf" stroke="#0a1218" stroke-width="1.5"/></svg>';
   function carry(slot,i){
     const r=slot.getBoundingClientRect();
     if(!r.width||r.bottom<0||r.top>innerHeight){slot.style.visibility='';return}
