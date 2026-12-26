@@ -27,7 +27,7 @@
   --pill-bg:rgba(13, 148, 136, 0.12);
   --ok:#22c55e;
   --err:#ef4444;
-  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
   --radius:1.15rem;
   color-scheme:dark;
@@ -67,23 +67,23 @@ body.is-loading{overflow:hidden}
     linear-gradient(180deg, #09121a 0%, var(--bg) 52%, #04080d 100%);
 }
 .orb{
-  position:absolute;border-radius:50%;filter:blur(72px);opacity:.38;
-  will-change:transform;
+  position:absolute;border-radius:50%;opacity:.55;
+  will-change:transform;contain:strict;
 }
 .orb-1{
-  width:34rem;height:34rem;top:-8rem;right:-6rem;
-  background:radial-gradient(circle, rgba(45,212,191,.36), rgba(13,148,136,.08) 60%, transparent 72%);
-  animation:driftA 18s ease-in-out infinite alternate;
+  width:46rem;height:46rem;top:-14rem;right:-10rem;
+  background:radial-gradient(circle, rgba(45,212,191,.22) 0%, rgba(13,148,136,.09) 34%, rgba(13,148,136,.02) 56%, transparent 72%);
+  animation:driftA 20s ease-in-out infinite alternate;
 }
 .orb-2{
-  width:28rem;height:28rem;bottom:-6rem;left:-6rem;
-  background:radial-gradient(circle, rgba(14,165,233,.28), rgba(14,116,144,.06) 62%, transparent 74%);
-  animation:driftB 22s ease-in-out infinite alternate;
+  width:40rem;height:40rem;bottom:-12rem;left:-10rem;
+  background:radial-gradient(circle, rgba(14,165,233,.18) 0%, rgba(14,116,144,.07) 36%, rgba(14,116,144,.015) 58%, transparent 74%);
+  animation:driftB 24s ease-in-out infinite alternate;
 }
 .orb-3{
-  width:22rem;height:22rem;top:42%;left:45%;
-  background:radial-gradient(circle, rgba(20,184,166,.16), transparent 70%);
-  animation:driftC 26s ease-in-out infinite alternate;
+  width:34rem;height:34rem;top:36%;left:40%;
+  background:radial-gradient(circle, rgba(20,184,166,.12) 0%, rgba(20,184,166,.03) 42%, transparent 70%);
+  animation:driftC 28s ease-in-out infinite alternate;
 }
 @keyframes driftA{
   0%{transform:translate3d(0,0,0) scale(1)}
@@ -164,14 +164,13 @@ body.is-loading{overflow:hidden}
 }
 .loader-mark span{
   display:inline-block;opacity:0;
-  transform:translateY(28px) rotateX(-75deg) scale(.85);
-  filter:blur(6px);
+  transform:translate3d(0,28px,0) rotateX(-72deg) scale(.88);
   animation:
     letterFlip .65s var(--ease-spring) forwards,
     letterWave 2.2s ease-in-out infinite;
 }
 @keyframes letterFlip{
-  to{opacity:1;transform:translateY(0) rotateX(0deg) scale(1);filter:blur(0)}
+  to{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1)}
 }
 @keyframes letterWave{
   0%,100%{color:#fff;text-shadow:0 0 12px rgba(45,212,191,.22)}
@@ -218,10 +217,11 @@ body.is-loading{overflow:hidden}
 
 /* Scroll progress bar */
 #bar{
-  position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;
   background:linear-gradient(90deg,#0f766e,var(--acc-bright),var(--acc-glow));
-  box-shadow:0 0 14px rgba(45,212,191,.65);
-  transition:width .08s linear;
+  box-shadow:0 0 12px rgba(45,212,191,.6);
+  transform:scaleX(0);transform-origin:left center;
+  will-change:transform;
 }
 
 /* Topbar */
@@ -363,10 +363,10 @@ aside>p{
 .copy-email-btn:hover{border-color:var(--line-strong)!important;color:#fff!important}
 
 /* Sidebar intro stagger */
-.hero-intro{opacity:0;transform:translateY(22px);filter:blur(6px)}
+.hero-intro{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
 body.is-ready .hero-intro{
-  opacity:1;transform:none;filter:none;
-  transition:opacity .75s var(--ease-out), transform .75s var(--ease-out), filter .75s var(--ease-out);
+  opacity:1;transform:translate3d(0,0,0) scale(1);
+  transition:opacity .9s var(--ease-out), transform .9s var(--ease-out);
   transition-delay:var(--d, 0s);
 }
 
@@ -379,7 +379,7 @@ section::after{
   content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
   background:linear-gradient(90deg, transparent, rgba(45,212,191,.38) 25%, rgba(45,212,191,.38) 75%, transparent);
   transform:scaleX(0);transform-origin:center;
-  transition:transform 1s var(--ease-out);
+  transition:transform 1.15s var(--ease-out);
 }
 section.in-view::after{transform:scaleX(1)}
 section:last-child::after{display:none}
@@ -387,17 +387,17 @@ section>p{color:var(--mut);max-width:48rem;margin:.35rem 0 1rem}
 
 /* Scroll reveal system (fires once smoothly) */
 .reveal{
-  opacity:0;transform:translateY(28px);filter:blur(4px);
-  transition:opacity .75s var(--ease-out), transform .75s var(--ease-out), filter .75s var(--ease-out);
+  opacity:0;transform:translate3d(0,24px,0) scale(.982);
+  transition:opacity .82s var(--ease-out), transform .9s var(--ease-out);
   transition-delay:var(--delay,0s);
-  will-change:opacity,transform;
+  backface-visibility:hidden;
 }
-.reveal.reveal-scale{transform:translateY(20px) scale(.96)}
-.reveal.reveal-left{transform:translateX(-28px)}
-.reveal.from-top{transform:translateY(-26px);filter:blur(4px)}
-.reveal.reveal-scale.from-top{transform:translateY(-20px) scale(.96)}
-.reveal.reveal-left.from-top{transform:translateX(-28px)}
-.reveal.in-view{opacity:1;transform:none;filter:none}
+.reveal.reveal-scale{transform:translate3d(0,20px,0) scale(.962)}
+.reveal.reveal-left{transform:translate3d(-24px,0,0)}
+.reveal.from-top{transform:translate3d(0,-24px,0) scale(.982)}
+.reveal.reveal-scale.from-top{transform:translate3d(0,-20px,0) scale(.962)}
+.reveal.reveal-left.from-top{transform:translate3d(-24px,0,0)}
+.reveal.in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
 
 /* Conic rotating border beam card (Hero & Active Challenge) */
 .beam-card{
@@ -415,7 +415,6 @@ section>p{color:var(--mut);max-width:48rem;margin:.35rem 0 1rem}
   position:relative;z-index:1;border-radius:calc(1.25rem - 1px);
   background:linear-gradient(155deg, rgba(13,28,40,.94), rgba(7,14,22,.97));
   padding:2.1rem;
-  backdrop-filter:blur(12px);
 }
 .hero-headline{
   font-size:clamp(1.85rem,3.4vw,2.65rem);
@@ -499,7 +498,7 @@ button:active,.btn:active{transform:translateY(0) scale(.98)}
   border:1px solid var(--line);border-radius:var(--radius);
   padding:1.35rem;margin:.7rem 0;
   box-shadow:0 14px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.04);
-  transition:transform .28s var(--ease-out), border-color .28s ease, box-shadow .28s ease;
+  transition:transform .42s var(--ease-out), border-color .35s ease, box-shadow .42s var(--ease-out);
   transform-style:preserve-3d;
 }
 .grid-2 .box,.grid-3 .box{margin:0}
@@ -1568,13 +1567,16 @@ then suggest one improvement.</code></pre>
     setTimeout(typeLoop, 2000);
   }
 
-  /* 4b. Typing effect for EVERY heading (h1, h2, h3) with independent timers */
-  const headingTimers = new WeakMap();
+  /* 4b. Frame-synced rAF typing effect for EVERY heading (butter smooth 60/120fps) */
+  const headingRafs = new WeakMap();
   const headingDelayTimers = new WeakMap();
-  function typeTextEl(el, text, speed = 32, delay = 0) {
-    if (!el) return;
-    clearInterval(headingTimers.get(el));
+  function stopHeadingType(el) {
+    cancelAnimationFrame(headingRafs.get(el));
     clearTimeout(headingDelayTimers.get(el));
+  }
+  function typeTextEl(el, text, speed = 28, delay = 0) {
+    if (!el) return;
+    stopHeadingType(el);
     const full = String(text || '').trim();
     el.setAttribute('aria-label', full);
     if (calm || !full) {
@@ -1585,21 +1587,26 @@ then suggest one improvement.</code></pre>
     el.textContent = '';
     el.classList.remove('type-done');
     el.classList.add('type-heading', 'is-typing');
-    const start = () => {
-      let i = 0;
-      const timer = setInterval(() => {
-        i++;
-        el.textContent = full.slice(0, i);
-        if (i >= full.length) {
-          clearInterval(timer);
+    const begin = () => {
+      let lastLen = 0;
+      const tStart = performance.now();
+      const step = now => {
+        const count = Math.min(full.length, Math.floor((now - tStart) / speed) + 1);
+        if (count !== lastLen) {
+          lastLen = count;
+          el.textContent = full.slice(0, count);
+        }
+        if (count < full.length) {
+          headingRafs.set(el, requestAnimationFrame(step));
+        } else {
           el.classList.remove('is-typing');
           el.classList.add('type-done');
         }
-      }, speed);
-      headingTimers.set(el, timer);
+      };
+      headingRafs.set(el, requestAnimationFrame(step));
     };
-    if (delay > 0) headingDelayTimers.set(el, setTimeout(start, delay));
-    else start();
+    if (delay > 0) headingDelayTimers.set(el, setTimeout(begin, delay));
+    else begin();
   }
 
   let startVisibleHeadingTypes = () => {};
@@ -1616,8 +1623,7 @@ then suggest one improvement.</code></pre>
   function resetHeadingOutOfView(el) {
     if (el.dataset.inView === '0') return;
     el.dataset.inView = '0';
-    clearInterval(headingTimers.get(el));
-    clearTimeout(headingDelayTimers.get(el));
+    stopHeadingType(el);
     el.classList.remove('is-typing', 'type-done');
     el.textContent = '';
   }
@@ -1666,39 +1672,69 @@ then suggest one improvement.</code></pre>
     };
   }
 
-  /* 5. Scroll progress, topbar shadow, back-to-top & scroll-spy */
+  /* 5. Video-smooth scroll loop: GPU progress bar, cached spy & momentum parallax */
   const bar = $('bar'), up = $('top'), topbar = $('topbar');
   const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+  const dotLinks = [...document.querySelectorAll('.section-dots a')];
   const sections = [...document.querySelectorAll('main section')];
+  const orbs = [...document.querySelectorAll('.orb')];
+  let cachedGlyphs = [];
+  let lastActiveId = '';
+  let scrollQueued = false;
+  let smoothY = scrollY;
 
-  function updateScroll() {
+  function applyScrollUI() {
+    scrollQueued = false;
+    const sy = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-    topbar.classList.toggle('scrolled', scrollY > 18);
-    up.classList.toggle('show', scrollY > 420);
+    const ratio = max > 0 ? Math.min(1, Math.max(0, sy / max)) : 0;
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    topbar.classList.toggle('scrolled', sy > 18);
+    up.classList.toggle('show', sy > 420);
 
     let activeId = sections[0]?.id || 'about';
-    for (const s of sections) {
-      if (s.getBoundingClientRect().top < innerHeight * 0.38) activeId = s.id;
+    const cut = innerHeight * 0.38;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top < cut) activeId = sections[i].id;
     }
-    navLinks.forEach(a => a.classList.toggle('now', a.getAttribute('href') === '#' + activeId));
-    document.querySelectorAll('.section-dots a').forEach(a => a.classList.toggle('now', a.getAttribute('href') === '#' + activeId));
+    if (activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      const hash = '#' + activeId;
+      navLinks.forEach(a => a.classList.toggle('now', a.getAttribute('href') === hash));
+      dotLinks.forEach(a => a.classList.toggle('now', a.getAttribute('href') === hash));
+    }
     checkVisibleHeadings();
-    if (!calm) {
-      const sy = scrollY;
-      document.querySelectorAll('.orb').forEach((orb, idx) => {
-        const factor = (idx + 1) * 0.04;
-        orb.style.marginTop = `${-sy * factor}px`;
-      });
-      document.querySelectorAll('.float-glyph').forEach((g, idx) => {
-        const dir = idx % 2 ? 1 : -1;
-        g.style.marginTop = `${sy * dir * 0.045}px`;
-      });
+  }
+  function onScroll() {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(applyScrollUI);
     }
   }
-  addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  applyScrollUI();
   up.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Inertial GPU-only parallax loop (zero layout reflow!)
+  if (!calm) {
+    (function parallaxLoop() {
+      const target = scrollY;
+      const delta = target - smoothY;
+      if (Math.abs(delta) > 0.15) {
+        smoothY += delta * 0.11;
+        for (let i = 0; i < orbs.length; i++) {
+          orbs[i].style.translate = `0 ${(-smoothY * (i + 1) * 0.032).toFixed(2)}px`;
+        }
+        if (!cachedGlyphs.length) cachedGlyphs = [...document.querySelectorAll('.float-glyph')];
+        for (let i = 0; i < cachedGlyphs.length; i++) {
+          const dir = i % 2 ? 1 : -1;
+          cachedGlyphs[i].style.translate = `0 ${(smoothY * dir * 0.04).toFixed(2)}px`;
+        }
+      }
+      requestAnimationFrame(parallaxLoop);
+    })();
+  }
 
   /* 6. Bidirectional scroll reveal observer (replays scrolling DOWN & UP) */
   if (!calm && 'IntersectionObserver' in window) {
@@ -1716,7 +1752,7 @@ then suggest one improvement.</code></pre>
           }
         }
       });
-    }, { threshold: 0.05, rootMargin: '-12px 0px -12px 0px' });
+    }, { threshold: 0.04, rootMargin: '0px 0px -4px 0px' });
     document.querySelectorAll('.reveal, main section').forEach(el => revIO.observe(el));
   } else {
     document.querySelectorAll('.reveal, main section').forEach(el => el.classList.add('in-view'));
@@ -1725,7 +1761,7 @@ then suggest one improvement.</code></pre>
   /* 7. Mouse-reactive constellation canvas + perspective grid */
   const cv = $('net'), g = cv.getContext('2d');
   const mouse = { x: -9999, y: -9999, active: false };
-  const pts = Array.from({ length: 58 }, () => ({
+  const pts = Array.from({ length: 44 }, () => ({
     x: Math.random(), y: Math.random(),
     vx: (Math.random() - .5) * 0.0007,
     vy: (Math.random() - .5) * 0.0007,
@@ -1776,12 +1812,12 @@ then suggest one improvement.</code></pre>
 
       for (let j = i + 1; j < pts.length; j++) {
         const q = pts[j], qx = q.x * W, qy = q.y * H;
-        const d = Math.hypot(px - qx, py - qy);
-        if (d < 125) drawLine(px, py, qx, qy, (1 - d / 125) * 0.17);
+        const dx = px - qx, dy = py - qy, d2 = dx * dx + dy * dy;
+        if (d2 < 16900) drawLine(px, py, qx, qy, (1 - Math.sqrt(d2) / 130) * 0.16);
       }
       if (mouse.active) {
-        const dm = Math.hypot(px - mouse.x, py - mouse.y);
-        if (dm < 170) drawLine(px, py, mouse.x, mouse.y, (1 - dm / 170) * 0.36, '#5eead4');
+        const mx = px - mouse.x, my = py - mouse.y, m2 = mx * mx + my * my;
+        if (m2 < 28900) drawLine(px, py, mouse.x, mouse.y, (1 - Math.sqrt(m2) / 170) * 0.34, '#5eead4');
       }
     }
     g.globalAlpha = 1;
