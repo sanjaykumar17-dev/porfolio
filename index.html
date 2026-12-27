@@ -473,7 +473,11 @@ h2.kt{animation:floatUp 6s ease-in-out infinite}
 nav{position:fixed!important;top:0;left:0;right:0;z-index:60;padding:14px 56px!important;
  background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
  border-bottom:1px solid rgba(255,190,140,.14)}
-.btn-nav{top:12px!important}
+nav{min-height:64px;align-items:center}
+.links{gap:34px!important;align-items:center}
+.links a{font-size:16px!important;line-height:1}
+.btn-nav{top:50%!important;right:40px!important;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;line-height:1;text-align:center;height:38px!important;min-height:38px!important;padding:0 18px!important;font-size:14.5px!important;border-radius:999px}
+.btn-hero{display:inline-flex;align-items:center;justify-content:center;line-height:1;text-align:center}
 .copy{padding-top:118px!important}
 .drop{top:72px}
 nav .menu{top:5px}
@@ -522,9 +526,25 @@ section{padding:64px 0!important}
 .shot-steps{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
 .shot-steps span{border:1px solid rgba(255,194,74,.45);border-radius:999px;padding:5px 13px;color:#f7c69b;font-size:12.5px}
 .shot-steps i{color:#f28a2a;font-style:normal}
+
+/* nav: 5 links evenly spread, neat on mobile/tablet/laptop */
+nav{justify-content:center!important}
+.links{position:static!important;transform:none!important;display:flex!important;align-items:center;justify-content:space-evenly;width:min(820px,100%);margin:0 auto!important;height:auto!important;gap:4px!important;list-style:none}
+.links li{display:flex}
+.links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 14px;font-size:16px!important;line-height:1;white-space:nowrap;border-radius:999px}
+.links a:hover{background:rgba(238,127,32,.12)}
+nav .menu{display:none!important}
+@media(max-width:760px){
+ nav{padding:10px 8px!important;min-height:60px}
+ .links{width:100%;gap:0!important}
+ .links a{min-height:42px;padding:11px 7px;font-size:14.5px!important}
+}
+@media(max-width:380px){
+ .links a{padding:11px 5px;font-size:13.5px!important}
+}
 </style>
 </head>
-<body></div>
+<body>
 <div id="floatLayer"><div class="orb a" data-depth="18"></div><div class="orb b" data-depth="34"></div><div class="orb c" data-depth="26"></div></div><div id="cursorGlow"></div>
 
 <header class="hero" id="home">
@@ -532,11 +552,10 @@ section{padding:64px 0!important}
   <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b4b7e033-b082-4f09-8ec4-2fabca30c4b4.webp" alt="">
   <video id="vid" muted loop playsinline preload="auto" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/48106c12-33c9-4cea-9780-4a080477405e.mp4"></video>
  </div>
- <nav>
+ <nav aria-label="Main">
   <ul class="links"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#projects">Projects</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn btn-nav" href="#contact">Get in Touch</a>
   <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
-  <div class="drop" id="drop"><a href="#about">About</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#contact" style="color:#f28a2a">Get in Touch</a></div>
+  <div class="drop" id="drop"><a href="#about">About</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#faq">FAQ</a></div>
  </nav>
  <div class="copy">
   <div class="badge"><span class="dot"></span>Available · AI · Python · SQL · HTML</div>
@@ -593,7 +612,7 @@ GROUP BY city;</pre></article>
 </div><div><h3>Time, in 3D</h3><p>A live clock built with plain HTML, CSS and JavaScript. Every second flips in 3D, no library, no image.</p><p class="cap-use">Use: shows your current time and date, updating every second. Watch the seconds tile flip.</p></div></article>
   <article class="cap-card"><div class="cap-stage widget">
  <label class="w-label">Your numbers (comma separated)</label>
- <input type="text" id="insInput" value="72, 88, 95, 61, 84">
+ <input type="text" inputmode="decimal" id="insInput" value="72, 88, 95, 61, 84">
  <button type="button" class="w-btn" id="insBtn">Analyze →</button>
  <p class="w-out" id="insOut">Click Analyze to get an insight.</p>
 </div><div><h3>Actionable Insights</h3><p>Turn complex data into clear decisions with instant, intelligent analysis.</p><p class="cap-use">Use: turn raw numbers into a decision. Type your numbers and click Analyze.</p></div></article>
@@ -673,7 +692,7 @@ GROUP BY city;</pre></article>
 <section id="contact" class="contact"><div class="wrap">
  <p class="kicker reveal">06 · Connect</p><h2 class="kt">Got an idea? Let's talk.</h2>
  <p class="lead reveal">Tell me what you want to build or fix. A few lines are enough to start.</p>
- <input class="field reveal" id="cName" placeholder="Your name"><textarea class="field reveal" id="cMsg" rows="4" placeholder="Message — what you want to build or fix"></textarea>
+ <input class="field reveal" id="cName" placeholder="Your name" aria-label="Your name" autocomplete="name"><textarea class="field reveal" id="cMsg" rows="4" placeholder="Message — what you want to build or fix" aria-label="Your message"></textarea>
  <div class="cta reveal" style="justify-content:center">
   <a class="btn btn-hero primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjaykumar17june@gmail.com&su=Project%20enquiry" target="_blank" rel="noopener" id="gmailBtn">Open in Gmail →</a>
   <button class="btn btn-hero outline" id="copyBtn" type="button">Copy email</button>
@@ -961,7 +980,7 @@ document.querySelectorAll('.btn,.track').forEach(function(el){
 var el=function(id){return document.getElementById(id)};
 // Actionable Insights
 el('insBtn').addEventListener('click',function(){
- var nums=el('insInput').value.split(/[,\s]+/).map(Number).filter(function(n){return !isNaN(n)});
+ var nums=el('insInput').value.split(/[,\s]+/).filter(function(s){return s.trim()!==''}).map(Number).filter(function(n){return isFinite(n)});
  if(!nums.length){el('insOut').textContent='Type some numbers first, like 72, 88, 95.';return}
  var sum=nums.reduce(function(a,b){return a+b},0),avg=sum/nums.length;
  var mx=Math.max.apply(null,nums),mn=Math.min.apply(null,nums);
@@ -970,6 +989,7 @@ el('insBtn').addEventListener('click',function(){
   ' · '+above+' of '+nums.length+' above average. '+
   (mx-mn>30?'Big spread: check the lowest value first.':'Tight spread: consistent performance.');
 });
+el('insInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();el('insBtn').click();}});
 })();
 </script>
 
