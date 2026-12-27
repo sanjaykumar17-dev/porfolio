@@ -467,6 +467,62 @@ h2.kt{animation:floatUp 6s ease-in-out infinite}
  .flip{min-width:46px!important;font-size:24px!important}
 }
 </style>
+
+<style id="improved">
+/* sticky nav */
+nav{position:fixed!important;top:0;left:0;right:0;z-index:60;padding:14px 56px!important;
+ background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid rgba(255,190,140,.14)}
+.btn-nav{top:12px!important}
+.copy{padding-top:118px!important}
+.drop{top:72px}
+nav .menu{top:5px}
+html{scroll-padding-top:84px}
+@media(max-width:680px){nav{padding:12px 20px!important;min-height:64px}.copy{padding-top:96px!important}}
+/* sharp headings */
+h2,h2.kt,.cap-h{color:#fff!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+.cap-h .amber{color:#f28a2a!important;background:none!important;-webkit-text-fill-color:#f28a2a!important;filter:none!important}
+/* tighter spacing */
+section{padding:64px 0!important}
+#challenge{padding:48px 0!important}
+.grid{margin-top:30px}
+.stats{margin-top:30px}
+.card{padding:24px}
+.cap-grid{margin-top:32px}
+.cap-stage.widget{min-height:230px}
+.qbox{margin-top:20px}
+@media(max-width:760px){section{padding:48px 0!important}}
+/* project preview panels (inline mock screenshots) */
+.shot{margin-top:18px;border:1px solid rgba(238,127,32,.28);border-radius:14px;overflow:hidden;
+ background:linear-gradient(180deg,#140c06,#0a0705);font-family:"JetBrains Mono",monospace}
+.shot-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.045);
+ border-bottom:1px solid rgba(255,190,140,.14)}
+.shot-bar i{width:10px;height:10px;border-radius:50%;background:#3a2a1c}
+.shot-bar i:first-child{background:#f28a2a}
+.shot-bar span{margin-left:8px;font-size:12px;color:#bcbcbe;letter-spacing:.04em}
+.shot-body{padding:16px 18px 18px;font-size:13.5px;line-height:1.75;color:#e8e2d8;min-height:158px}
+.shot-nav{display:flex;justify-content:space-between;color:#9a9aa0;font-size:12px;margin-bottom:14px}
+.shot-nav b{color:#f28a2a}
+.shot-hero{font-family:Inter,system-ui,sans-serif;font-size:21px;font-weight:750;line-height:1.25;color:#fff}
+.shot-hero em{font-style:normal;color:#f28a2a}
+.shot-row{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.shot-btn{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:650;color:#fff;
+ background:linear-gradient(180deg,#f28a2a,#ec7a1c);border-radius:999px;padding:7px 14px}
+.shot-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.shot-tick{color:#9a9aa0;font-size:11.5px;border-top:1px solid rgba(255,190,140,.14);padding-top:10px}
+.shot-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-line.dim{color:#bcbcbe}
+.shot-line.ok,.shot-steps .ok{color:#2dd4bf}
+.shot-line.err{color:#f87171}
+.shot-prompt{color:#f28a2a;font-weight:700}
+.shot-table{display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:12px;margin:7px 0;color:#e8e2d8}
+.shot-table b{color:#FFC24A;text-align:right}
+.shot-meter{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.shot-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c96a12,#FFC24A)}
+.shot-steps{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.shot-steps span{border:1px solid rgba(255,194,74,.45);border-radius:999px;padding:5px 13px;color:#f7c69b;font-size:12.5px}
+.shot-steps i{color:#f28a2a;font-style:normal}
+</style>
 </head>
 <body></div>
 <div id="floatLayer"><div class="orb a" data-depth="18"></div><div class="orb b" data-depth="34"></div><div class="orb c" data-depth="26"></div></div><div id="cursorGlow"></div>
@@ -526,9 +582,9 @@ GROUP BY city;</pre></article>
 
 
 <section id="capabilities"><div class="wrap">
- <div class="cap-strip"><span class="left cap-anim">01<span class="cap-rule"></span></span><span class="cap-anim">// Capabilities</span><span class="cap-anim">Full Visibility</span></div>
- <h2 class="cap-h"><span class="amber">Clarity</span> across every layer</h2>
- <p class="cap-lede">A unified view of your infrastructure. Detect patterns, anticipate issues, and optimize performance before problems arise.</p>
+ <div class="cap-strip"><span class="left cap-anim">01<span class="cap-rule"></span></span><span class="cap-anim">// Capabilities</span><span class="cap-anim">Live demos</span></div>
+ <h2 class="cap-h"><span class="amber">Small tools,</span> working live</h2>
+ <p class="cap-lede">Two things I built with plain HTML, CSS and JavaScript — try them right here. No library, no build step, just code that runs.</p>
  <div class="cap-grid">
   <article class="cap-card"><div class="cap-stage widget">
       <div class="clock3d" aria-label="Current time">
@@ -558,13 +614,10 @@ GROUP BY city;</pre></article>
  <p class="kicker reveal">04 · Work</p><h2 class="kt">Selected projects</h2>
  <p class="lead reveal">Practical builds, from web experiences to automation and data.</p>
  <div class="grid g2">
-  <article class="card reveal"><p class="num">01 / WEB EXPERIENCE</p><h3>This portfolio</h3><p>A one-page site built with plain HTML, CSS and JavaScript, with interactive animation and a practice challenge.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
-  <article class="card reveal"><p class="num">02 / AUTOMATION</p><h3>Python file renamer</h3><p>Batch-renames files in a folder using a simple naming pattern. Useful for tidying downloads and photo sets.</p><pre>photo_01.jpg → image_001.jpg
-✓ Preview complete</pre><div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div></article>
-  <article class="card reveal"><p class="num">03 / DATA REPORTING</p><h3>SQL student summary</h3><p>Queries that group and summarise student marks by city and subject, so reports generate quickly.</p><pre>Chennai    86.5
-Coimbatore 91.0</pre><div class="tags"><span class="tag">SQL</span><span class="tag">Data</span></div></article>
-  <article class="card reveal"><p class="num">04 / AI WORKFLOW</p><h3>AI-assisted debugging</h3><p>A short workflow using AI tools to explain errors, suggest fixes, and verify results before applying them.</p><pre>Error → Explain → Test
-✓ Verify before applying</pre><div class="tags"><span class="tag">AI tools</span><span class="tag">Process</span></div></article>
+  <article class="card reveal"><p class="num">01 / WEB EXPERIENCE</p><h3>This portfolio</h3><p>A one-page site built with plain HTML, CSS and JavaScript, with interactive animation and a practice challenge.</p><div class="shot" aria-hidden="true"><div class="shot-bar"><i></i><i></i><i></i><span>sanjay — portfolio</span></div><div class="shot-body"><div class="shot-nav"><b>SK</b><span>About&nbsp;&nbsp;Skills&nbsp;&nbsp;Projects</span></div><div class="shot-hero">I turn messy problems<br>into <em>working tools.</em></div><div class="shot-row"><span class="shot-btn">Explore Projects</span><span class="shot-btn ghost">Get in Touch</span></div><div class="shot-tick">AI Tools · Python · SQL · HTML · Prompt Design</div></div></div><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+  <article class="card reveal"><p class="num">02 / AUTOMATION</p><h3>Python file renamer</h3><p>Batch-renames files in a folder using a simple naming pattern. Useful for tidying downloads and photo sets.</p><div class="shot" aria-hidden="true"><div class="shot-bar"><i></i><i></i><i></i><span>rename.py — terminal</span></div><div class="shot-body"><div class="shot-line"><span class="shot-prompt">$</span> python rename.py photos/</div><div class="shot-line dim">photo_01.jpg&nbsp;&nbsp;→&nbsp;&nbsp;image_001.jpg</div><div class="shot-line dim">photo_02.jpg&nbsp;&nbsp;→&nbsp;&nbsp;image_002.jpg</div><div class="shot-line dim">IMG_4419.jpg&nbsp;&nbsp;→&nbsp;&nbsp;image_003.jpg</div><div class="shot-line ok">✓ Preview complete — 128 files ready</div></div></div><div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div></article>
+  <article class="card reveal"><p class="num">03 / DATA REPORTING</p><h3>SQL student summary</h3><p>Queries that group and summarise student marks by city and subject, so reports generate quickly.</p><div class="shot" aria-hidden="true"><div class="shot-bar"><i></i><i></i><i></i><span>student_summary.sql</span></div><div class="shot-body"><div class="shot-line"><span class="shot-prompt">SQL</span> SELECT city, AVG(marks) … GROUP BY city;</div><div class="shot-table"><span>Chennai</span><span class="shot-meter"><i style="width:86%"></i></span><b>86.5</b></div><div class="shot-table"><span>Coimbatore</span><span class="shot-meter"><i style="width:91%"></i></span><b>91.0</b></div><div class="shot-table"><span>Madurai</span><span class="shot-meter"><i style="width:78%"></i></span><b>78.2</b></div><div class="shot-line ok">✓ Report generated in 0.4s</div></div></div><div class="tags"><span class="tag">SQL</span><span class="tag">Data</span></div></article>
+  <article class="card reveal"><p class="num">04 / AI WORKFLOW</p><h3>AI-assisted debugging</h3><p>A short workflow using AI tools to explain errors, suggest fixes, and verify results before applying them.</p><div class="shot" aria-hidden="true"><div class="shot-bar"><i></i><i></i><i></i><span>debug workflow</span></div><div class="shot-body"><div class="shot-line err">✕ TypeError: unsupported operand</div><div class="shot-steps"><span>Error</span><i>→</i><span>Explain</span><i>→</i><span>Test</span><i>→</i><span class="ok">✓ Verify</span></div><div class="shot-line dim">AI explains the cause, suggests a fix,</div><div class="shot-line dim">I test it before applying anything.</div><div class="shot-line ok">✓ Fix verified — output checked</div></div></div><div class="tags"><span class="tag">AI tools</span><span class="tag">Process</span></div></article>
  </div>
 </div></section>
 
@@ -587,23 +640,6 @@ Coimbatore 91.0</pre><div class="tags"><span class="tag">SQL</span><span class="
 <button id="soundBtn" aria-label="Toggle sound" title="Sound on">🔊</button>
 
 
-<section id="snippets"><div class="wrap">
- <p class="kicker reveal">Snippets</p><h2 class="kt">Code examples</h2>
- <div class="grid g4">
-  <article class="card reveal"><p class="num">PYTHON</p><h3>Total a list</h3><pre>marks = [72, 88, 95]
-print(sum(marks) / len(marks))</pre></article>
-  <article class="card reveal"><p class="num">SQL</p><h3>Count by group</h3><pre>SELECT city, COUNT(*)
-FROM students
-GROUP BY city;</pre></article>
-  <article class="card reveal"><p class="num">HTML</p><h3>A list</h3><pre>&lt;ul&gt;
-  &lt;li&gt;Python&lt;/li&gt;
-  &lt;li&gt;SQL&lt;/li&gt;
-&lt;/ul&gt;</pre></article>
-  <article class="card reveal"><p class="num">AI PROMPT</p><h3>Explain + improve</h3><pre>Explain this query line
-by line, then suggest
-one improvement.</pre></article>
- </div>
-</div></section>
 <section id="standards"><div class="wrap">
  <p class="kicker reveal">Standards</p><h2 class="kt">Using AI tools well</h2>
  <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="stdGrid">
@@ -678,8 +714,8 @@ function upd(){tick=false;if(scrollY===lastY||reduced)return;lastY=scrollY;var v
   if(r.bottom<-60||r.top>vh+60)continue;
   var c=(vh-r.top)/(vh+r.height);c=c<0?0:c>1?1:c;
   var cen=1-Math.abs(c-.5)*2,d=+h.dataset.dir,sc=(.96+cen*.05).toFixed(3);
-  h.style.transform="translate3d("+((c-.5)*56*d).toFixed(1)+"px,0,0) skewX("+((c-.5)*-5*d).toFixed(2)+"deg) scale("+sc+")";
-  h.style.opacity=(.45+cen*.55).toFixed(2);}}
+  h.style.transform="none";
+  h.style.opacity="1";}}
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener("resize",function(){lastY=-1;upd()});upd();
 })();
@@ -934,8 +970,8 @@ el('insBtn').addEventListener('click',function(){
   ' · '+above+' of '+nums.length+' above average. '+
   (mx-mn>30?'Big spread: check the lowest value first.':'Tight spread: consistent performance.');
 });
-
-
+})();
+</script>
 
 <script id="scrollbtn">
 (function(){
