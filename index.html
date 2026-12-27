@@ -428,8 +428,48 @@ h2.kt{animation:floatUp 6s ease-in-out infinite}
 .clock3d{justify-content:center;margin:auto 0}
 .flip{min-width:72px;font-size:38px;padding:16px 0}
 </style>
+
+
+<style id="mobilefix">
+@media(max-width:760px){
+ html,body{overflow-x:hidden!important}
+ .wrap{padding-left:20px!important;padding-right:20px!important;width:100%!important;max-width:100%!important}
+ section{padding-top:64px!important;padding-bottom:64px!important}
+ h1{font-size:clamp(38px,11vw,54px)!important;line-height:1.08!important}
+ h2,.cap-h{font-size:clamp(32px,9vw,44px)!important;line-height:1.12!important}
+ .my-name{font-size:clamp(26px,8vw,38px)!important}
+ .lead,.cap-lede{font-size:17px!important;line-height:1.65!important}
+ .grid,.g2,.g4,.g5,.cap-grid,.stats{grid-template-columns:1fr!important;gap:14px!important}
+ .card,.cap-card{padding:22px!important;border-radius:18px!important}
+ .cta{flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ .cta .btn{width:100%!important;justify-content:center!important;text-align:center}
+ .badge{font-size:13px!important;height:auto!important;padding:10px 16px!important;text-align:center}
+ .tracks{flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}
+ .track{padding:10px 16px!important;font-size:15px!important}
+ .qbox{padding:20px!important}
+ #qText{font-size:19px!important}
+ #qOpts{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+ .opt{width:100%!important;text-align:left!important;padding:14px 16px!important;font-size:16px!important}
+ pre{font-size:13.5px!important;padding:14px!important;overflow-x:auto!important}
+ .field{width:100%!important;max-width:100%!important;font-size:16px!important}
+ .flip{min-width:54px!important;font-size:28px!important;padding:12px 0!important}
+ .clock3d{gap:6px!important}
+ .load-name{font-size:clamp(24px,8vw,40px)!important;flex-wrap:wrap;justify-content:center}
+ .rings{width:118px!important;height:118px!important}
+ #storyCap{left:20px!important;right:20px!important}
+ footer .wrap{display:flex!important;flex-direction:column!important;gap:8px!important;text-align:left!important}
+ details summary{font-size:17px!important}
+ .tags{flex-wrap:wrap!important}
+}
+@media(max-width:420px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ .card,.cap-card{padding:18px!important}
+ .flip{min-width:46px!important;font-size:24px!important}
+}
+</style>
 </head>
-<body><div id="floatLayer"><div class="orb a" data-depth="18"></div><div class="orb b" data-depth="34"></div><div class="orb c" data-depth="26"></div></div><div id="cursorGlow"></div>
+<body></div>
+<div id="floatLayer"><div class="orb a" data-depth="18"></div><div class="orb b" data-depth="34"></div><div class="orb c" data-depth="26"></div></div><div id="cursorGlow"></div>
 
 <header class="hero" id="home">
  <div class="scene" aria-hidden="true">
@@ -930,4 +970,5 @@ function tick(){
 tick();setInterval(tick,250);
 })();
 </script>
+
 </body></html>
